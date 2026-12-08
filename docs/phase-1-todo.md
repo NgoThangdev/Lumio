@@ -19,20 +19,20 @@ Việc "có code" khác với "đã xác minh". Hãy phân biệt: có trong sou
 
 ## Todo
 
-`T01`–`T08` là **ĐỀ XUẤT** từ đợt audit refactor ngày 12/11/2026. Chưa mục nào được duyệt để sửa code.
+`T01`–`T08` là **ĐỀ XUẤT** từ đợt audit refactor ngày 12/11/2026. Mới có T02 và T03 được duyệt làm.
 
 | Mã | Việc | Trạng thái | Phụ thuộc |
 |---|---|---|---|
 | T01 | Chốt phạm vi đợt refactor đầu và làm baseline: xác minh branch, chạy unit test và e2e trên DB cách ly | ĐỀ XUẤT, chưa bắt đầu | – |
-| T02 | Phân loại tài liệu hiện hành và tài liệu lịch sử. Trích checklist acceptance còn giá trị, thêm index, rồi mới archive. Không xoá migration, contract, spec gốc | ĐỀ XUẤT, chưa bắt đầu | T01 |
-| T03 | Sửa cảnh báo React Effect / draft-state theo từng flow, không ghi đè input của người dùng | Đang làm qua Orca: **BrowserPushSection đã merge** (`89a41e0`). **NotificationPreferencesSection xong**, chờ merge. Còn ShoppingPage, StockCheckPanel | T01 |
+| T02 | Phân loại tài liệu hiện hành và tài liệu lịch sử. Trích checklist acceptance còn giá trị, thêm index, rồi mới archive. Không xoá migration, contract, spec gốc | Gần xong trên nhánh `chore/cleanup` (08/12/2026): đã xoá 9 doc slice/design lịch sử, chuyển checklist chưa thử sang T10 và quy tắc deep link sang `NOTIFICATIONS_CONTRACT.md`, sửa câu lỗi thời trong `AGENTS.md`, `conventions.md`, `design-system.md`; xoá code thừa (`DisabledPushTransport`, type `RecentActivity`, devDependency `source-map-support`). Còn: index/README gốc | T01 |
+| T03 | Sửa cảnh báo React Effect / draft-state theo từng flow, không ghi đè input của người dùng | Đang làm qua Orca: **BrowserPushSection đã merge** (`26ef4dd`). **NotificationPreferencesSection xong**, chờ merge. Còn ShoppingPage, StockCheckPanel | T01 |
 | T04 | Tách dần `InventoryService` theo Use/Open/Restock/Create. Giữ transaction, lock, order, API | ĐỀ XUẤT | T01, test FEFO và concurrency |
 | T05 | Tách dần `ShoppingService` theo import/entry/Finish/archive. Giữ snapshot, Move, idempotency | ĐỀ XUẤT | T01, T04 |
 | T06 | Tách `HouseholdsService` theo access/settings/invite/deletion. Giữ gate pending và purge an toàn | ĐỀ XUẤT | T01 |
 | T07 | Thử chuẩn hoá contract FE–BE trên một flow trước khi chọn shared types hay OpenAPI client (`packages/shared` đang trống) | ĐỀ XUẤT | T01, contract ổn định |
 | T08 | Đo bundle rồi cân nhắc lazy-load route. Không đổi chỉ vì có warning | ĐỀ XUẤT | T01 |
 | T09 | Cho phép đổi tracking mode sau khi đã tạo item. Cần quyết định nghiệp vụ cho từng hướng chuyển (batch, history, shopping) trước khi viết migration hay code | ĐÃ CHỐT nhu cầu, chưa triển khai. `ITEM_LIFECYCLE_CONTRACT.md` vẫn ghi Edit không đổi mode | quyết định sản phẩm |
-| T10 | Hoàn thiện acceptance trên trình duyệt: auth/role, invite, offline, Push, Add Item expiry, Shopping Move, stock-check stale/batch/multi-location. Xem checklist trong `docs/frontend/refactor-plan.temporary.md`; kiểm tra nhánh nào đã thử sau 26/10/2026 | Xong một phần | fixture, tài khoản thử |
+| T10 | Hoàn thiện acceptance trên trình duyệt: auth/role, invite, offline, Push, Add Item expiry, Shopping Move, stock-check stale/batch/multi-location. Các nhánh chưa thử trong lượt acceptance 26/10/2026: role Admin/Member, invite và session hết hạn, offline, đăng ký Push, Shopping cho item không phải quantity, Move/carryover, snapshot gợi ý không rỗng, lỗi 409 thô của Check Location, `BATCH_DETAIL_REQUIRED`, cô lập nhiều location, sửa tồn kho từ Item Detail. Add Item: hạn dùng hiện trên form nhưng đọc lại thành null, chưa rõ mất ở đâu. Kiểm tra nhánh nào đã thử sau 26/10/2026 | Xong một phần | fixture, tài khoản thử |
 | T11 | Xác minh deploy live: migration trên Neon, proxy `/api` và cookie trên Cloudflare, API và notification trên Render | Xong một phần. Chưa có kiểm tra live | quyền truy cập platform |
 | T12 | Quyết định có bật Render Cron để purge household không. Chạy dry-run trước; cần duyệt riêng trước khi chạy `--execute` | Xong một phần. CLI có trong source | T11 |
 | T13 | Thử Push end-to-end trên thiết bị thật và bật automation production có kiểm soát. Không tự bật | Xong một phần | T11, VAPID |
@@ -51,14 +51,6 @@ Việc "có code" khác với "đã xác minh". Hãy phân biệt: có trong sou
 
 ## Vấn đề đang mở (ĐỀ XUẤT, chưa duyệt)
 
-- Archive các tài liệu slice lịch sử, sau khi đã tách phần quyết định còn hiệu lực:
-  - `docs/specs/check-location-slice.md`
-  - `docs/specs/five-level-presence-backend.md`
-  - `docs/specs/shopping-trip-slice.md`
-  - `docs/specs/technical-design.md`
-  - `docs/frontend/refactor-plan.temporary.md`
-
-  Một số câu trong các file này đã lỗi thời, ví dụ "mode state chưa có Shopping".
 - `packages/shared` đang trống, FE tự khai báo API types. Chưa chọn giữa shared schemas và OpenAPI client.
 - Generated Prisma đang được track trong git, gây churn diff. Chỉ cân nhắc untrack khi CI, build và deploy đều tự generate lại được.
 - Thêm README ở gốc repo.

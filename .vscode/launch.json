@@ -3,14 +3,13 @@
     "configurations": [
         {
             "name": "React: Debug Frontend",
-            "type": "pwa-chrome",
+            "type": "chrome",
             "request": "launch",
             "url": "http://localhost:5173",
             "webRoot": "${workspaceFolder}/apps/web",
             "sourceMaps": true,
             "sourceMapPathOverrides": {
-                "/src/*": "${workspaceFolder}/apps/web/src/*",
-                "webpack:///./*": "${workspaceFolder}/apps/web/*"
+                "/src/*": "${workspaceFolder}/apps/web/src/*"
             }
         }
     ]
