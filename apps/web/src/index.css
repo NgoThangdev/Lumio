@@ -2204,6 +2204,12 @@ details[open] > .action-summary .disclosure-arrow {
 .entry-summary-meta .eyebrow {
   margin: 0;
 }
+.entry-summary-quantity {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
 .entry-decision-status {
   border-radius: 12px;
   padding: 3px 8px;
