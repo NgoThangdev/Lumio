@@ -9,6 +9,7 @@ import { ArchivedItems } from './ArchivedItems';
 import { InventoryFilters } from './InventoryFilters';
 import { InventoryInsights } from './InventoryInsights';
 import { InventoryResults } from './InventoryResults';
+import { getInventoryIntent } from './inventoryIntent';
 import { useInventoryFilters } from './useInventoryFilters';
 import { useInventoryQueries } from './useInventoryQueries';
 
@@ -16,6 +17,19 @@ export function InventoryPage() {
   const household = useHousehold();
   const location = useLocation();
   const navigate = useNavigate();
+  const intent = getInventoryIntent(new URLSearchParams(location.search));
+  const clearIntent = () => {
+    const params = new URLSearchParams(location.search);
+    params.delete('intent');
+    void navigate(
+      {
+        pathname: location.pathname,
+        search: params.toString(),
+        hash: location.hash,
+      },
+      { state: location.state },
+    );
+  };
   const initialAddItemScrollHandled = useRef(false);
   const addItemButton = useRef<HTMLAnchorElement>(null);
   const closeAddItemButton = useRef<HTMLButtonElement>(null);
@@ -200,7 +214,22 @@ export function InventoryPage() {
               </button>
             </div>
           )}
+          {intent && (
+            <div className="inventory-active-location">
+              <span>
+                {tr(
+                  intent === 'use'
+                    ? 'inventory:chooseItemUse'
+                    : 'inventory:chooseItemRestock',
+                )}
+              </span>
+              <button type="button" onClick={clearIntent}>
+                {tr('inventory:clearIntent')}
+              </button>
+            </div>
+          )}
           <InventoryResults
+            intent={intent}
             inventory={inventory.data}
             isPending={inventory.isPending}
             error={inventory.error}

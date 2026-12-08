@@ -1,14 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLocation, useParams } from 'react-router';
 import { useHousehold } from '@/shared/household/HouseholdContext';
 import { api } from '@/shared/api/client';
 import { keys } from '@/shared/api/keys';
-import type {
-  CatalogOption,
-  Item,
-  User,
-} from '@/shared/api/types';
+import type { CatalogOption, Item, User } from '@/shared/api/types';
 import { Card, Notice } from '@/shared/ui/primitives';
 import { ItemLifecyclePanel } from './ItemLifecyclePanel';
 import { ItemDetailIdentity } from './ItemDetailIdentity';
@@ -72,6 +68,38 @@ export function ItemDetailPage() {
     onNotice: setNotice,
   });
   const item = itemQuery.data;
+  const actionContainerRef = useRef<HTMLDivElement>(null);
+  const appliedActionFor = useRef<string | null>(null);
+  useEffect(() => {
+    if (!item || itemQuery.isError || itemQuery.isPending) return;
+    const itemKey = `${household.id}/${itemId}`;
+    if (appliedActionFor.current === itemKey) return;
+    appliedActionFor.current = itemKey;
+
+    const action = new URLSearchParams(location.search).get('action');
+    if (item.archivedAt || (action !== 'use' && action !== 'restock')) return;
+    const target = actionContainerRef.current?.querySelector<HTMLElement>(
+      `[data-item-action="${action}"]`,
+    );
+    if (!target) return;
+    if (target instanceof HTMLDetailsElement) target.open = true;
+    target.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
+      block: 'center',
+    });
+    (target.querySelector<HTMLInputElement>('input') ?? target).focus({
+      preventScroll: true,
+    });
+  }, [
+    household.id,
+    itemId,
+    item,
+    itemQuery.isError,
+    itemQuery.isPending,
+    location.search,
+  ]);
   const locationName = (
     locationId: string,
     relation?: { name: string } | null,
@@ -164,7 +192,7 @@ export function ItemDetailPage() {
     <>
       <ItemDetailIdentity item={item} assessment={assessment} />
       {!item.archivedAt && item.trackingMode === 'QUANTITY' && (
-        <div className="stack detail-actions">
+        <div ref={actionContainerRef} className="stack detail-actions">
           <QuantityStockActions
             item={item}
             actions={quantityActions}
@@ -186,6 +214,7 @@ export function ItemDetailPage() {
       )}
       {!item.archivedAt && item.trackingMode !== 'QUANTITY' && (
         <StateModeActions
+          actionContainerRef={actionContainerRef}
           householdId={household.id}
           item={item}
           recommendedAction={assessment?.recommendedAction}

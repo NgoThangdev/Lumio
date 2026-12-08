@@ -1925,6 +1925,25 @@ summary::-webkit-details-marker {
 .action-body > :last-child {
   margin-bottom: 0;
 }
+.use-quantity-field {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.use-quantity-field label {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+.use-quantity-chip {
+  min-width: 44px;
+  min-height: 44px;
+}
+.state-level-actions:focus-visible {
+  outline: 2px solid var(--green-deep);
+  outline-offset: 4px;
+}
 details[open] > .action-summary .disclosure-arrow {
   transform: rotate(180deg);
 }

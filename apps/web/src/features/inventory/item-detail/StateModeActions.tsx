@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { RefObject } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { api } from '@/shared/api/client';
 import { STOCK_LEVELS } from '@/shared/api/types';
@@ -13,11 +14,13 @@ import { localizedError, localizedEnum, tr } from '@/shared/i18n';
 import { useItemUndoAction } from './useItemUndoAction';
 
 export function StateModeActions({
+  actionContainerRef,
   householdId,
   item,
   recommendedAction,
   onRefresh,
 }: {
+  actionContainerRef: RefObject<HTMLDivElement | null>;
   householdId: string;
   item: Item;
   recommendedAction?: Assessment['recommendedAction'];
@@ -80,7 +83,10 @@ export function StateModeActions({
   const busy = action.isPending || undoAction.isPending;
 
   return (
-    <div className="stack detail-actions state-actions">
+    <div
+      ref={actionContainerRef}
+      className="stack detail-actions state-actions"
+    >
       <Card className="action-card plain-action-card">
         <p className="eyebrow">{tr('common:quickAction')}</p>
         <h2>
@@ -124,6 +130,9 @@ export function StateModeActions({
         )}
         {item.trackingMode === 'FIVE_LEVEL' ? (
           <div
+            data-item-action="use"
+            tabIndex={-1}
+            role="group"
             className="state-level-actions"
             aria-label={tr('item-detail:setCurrentLevel')}
           >
@@ -149,7 +158,13 @@ export function StateModeActions({
             ))}
           </div>
         ) : (
-          <div className="state-level-actions">
+          <div
+            data-item-action="use"
+            tabIndex={-1}
+            role="group"
+            aria-label={tr('item-detail:updateCurrentItem')}
+            className="state-level-actions"
+          >
             <Button
               type="button"
               variant={item.isPresent === true ? 'primary' : 'secondary'}
@@ -183,6 +198,7 @@ export function StateModeActions({
           </div>
         )}
         <form
+          data-item-action="restock"
           className="backup-action"
           onSubmit={(event) => {
             event.preventDefault();

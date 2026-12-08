@@ -1,4 +1,6 @@
 {
+  "useOne": "Use 1",
+  "useTwo": "Use 2",
   "setTargetEnable": ". Set a target to enable purchase quantities.",
   "littlePartHome": "A little part of your home",
   "addLittle": "Add a little more",
