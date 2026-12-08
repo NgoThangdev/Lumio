@@ -27,7 +27,7 @@ export function InventoryPage() {
         search: params.toString(),
         hash: location.hash,
       },
-      { state: location.state },
+      { replace: true, state: location.state },
     );
   };
   const initialAddItemScrollHandled = useRef(false);
@@ -157,32 +157,17 @@ export function InventoryPage() {
           <InventoryFilters
             base={base}
             search={filters.search}
-            onSearchChange={(value) => {
-              filters.setSearch(value);
-              filters.setInventoryParam('q', value.trim(), '');
-            }}
+            onSearchChange={filters.setSearch}
             status={filters.status}
-            onStatusChange={(value) => {
-              filters.setStatus(value);
-              filters.setInventoryParam('status', value, 'ALL');
-            }}
+            onStatusChange={filters.setStatus}
             groupBy={filters.groupBy}
-            onGroupByChange={(value) => {
-              filters.setGroupBy(value);
-              filters.setInventoryParam('groupBy', value, 'location');
-            }}
+            onGroupByChange={filters.setGroupBy}
             categoryId={filters.categoryId}
-            onCategoryChange={(value) => {
-              filters.setCategoryId(value);
-              filters.setInventoryParam('categoryId', value, '');
-            }}
+            onCategoryChange={filters.setCategoryId}
             locationId={filters.locationId}
             onLocationChange={filters.setLocationId}
             tagId={filters.tagId}
-            onTagChange={(value) => {
-              filters.setTagId(value);
-              filters.setInventoryParam('tagId', value, '');
-            }}
+            onTagChange={filters.setTagId}
             hasAdvancedFilters={filters.hasAdvancedFilters}
             categories={categories}
             locations={locations}
