@@ -29,6 +29,7 @@ Chạy từ thư mục gốc Lumio. Trong Git Bash, chạy trước `export PATH
 node G:/MainProject/Tools/orca/orca.js triage "<yêu cầu, tiếng Anh>"   # tạo .orca/tasks/<id>.json
 node G:/MainProject/Tools/orca/orca.js run <id>                        # worktree trên nhánh orca/<id>
 node G:/MainProject/Tools/orca/orca.js report <id>
+node G:/MainProject/Tools/orca/orca.js watch                           # bảng theo dõi, chạy ở terminal riêng
 node G:/MainProject/Tools/orca/orca.js merge <id>                      # commit, squash merge, dọn worktree
 node G:/MainProject/Tools/orca/orca.js clean <id> --discard            # bỏ task
 ```
