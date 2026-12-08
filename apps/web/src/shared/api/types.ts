@@ -361,7 +361,6 @@ export type RecentActivityEvent = {
   reversesEventId: string | null;
   reversesType: RecentActivityEvent['type'] | null;
 };
-export type RecentActivity = { items: RecentActivityEvent[] };
 export type Config = Pick<
   Item,
   | 'minimumStock'

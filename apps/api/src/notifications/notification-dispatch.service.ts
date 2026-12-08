@@ -24,17 +24,6 @@ export class RetryablePushError extends Error {}
 export class PermanentPushError extends Error {}
 export class InvalidPushSubscriptionError extends PermanentPushError {}
 
-@Injectable()
-export class DisabledPushTransport implements PushTransport {
-  isAvailable() {
-    return false;
-  }
-
-  async send(): Promise<void> {
-    throw new Error('PUSH_TRANSPORT_DISABLED');
-  }
-}
-
 const retryDelayMs = 5 * 60 * 1000;
 const claimUnknownAfterMs = 5 * 60 * 1000;
 const maxAttempts = 3;

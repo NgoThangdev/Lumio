@@ -49,7 +49,3 @@ Follow master prompt section 3 (friendly, calm, mobile-first, low information de
 6. Check the screen at an actual 390 CSS px and a desktop width, including expanded forms and long names. Browser zoom can make an emulated device width differ from `innerWidth`; record the actual value.
 
 Atomic Design remains a composition guideline: primitives compose into feature sections and pages inside `app/features/shared`. No atoms/molecules folder hierarchy or additional UI dependency is required for this style.
-
-## Integration boundary at the time of the visual refresh (historical)
-
-Home Needs Attention and Inventory search/filter/grouping use the backend read contract. `status=OPENED` is supported for positive opened quantity; the Inventory quick filter uses this API result. The Shopping UI offers all three modes under `SHOPPING_CONTRACT.md`; backup purchases use whole numbers and have no expiry field. Do not copy unsupported controls from the reference images. Undo and PWA have since been implemented in separate slices; consult current source and contracts for their status.

@@ -41,12 +41,21 @@ function decodePublicKey(value: string) {
 
 export function BrowserPushSection({ user }: { user: User }) {
   const [permission, setPermission] = useState(permissionState);
+  const [checkedUserId, setCheckedUserId] = useState(user.id);
   const [browserSubscription, setBrowserSubscription] =
     useState<PushSubscription | null>(null);
   const [registrationStatus, setRegistrationStatus] =
-    useState<PushRegistrationStatus>('checking');
+    useState<PushRegistrationStatus>(() =>
+      supportedPush() ? 'checking' : 'unregistered',
+    );
   const [pushBusy, setPushBusy] = useState(false);
   const [pushMessage, setPushMessage] = useState<PushMessage>(null);
+  if (checkedUserId !== user.id) {
+    setCheckedUserId(user.id);
+    setBrowserSubscription(null);
+    setRegistrationStatus(supportedPush() ? 'checking' : 'unregistered');
+    setPushMessage(null);
+  }
   const publicKeyQuery = useQuery({
     queryKey: ['user', user.id, 'push-public-key'],
     queryFn: () => api<PushPublicKey>('/me/push-public-key'),
@@ -61,14 +70,8 @@ export function BrowserPushSection({ user }: { user: User }) {
   }, []);
 
   useEffect(() => {
+    if (!supportedPush()) return;
     let active = true;
-    setBrowserSubscription(null);
-    setRegistrationStatus('checking');
-    setPushMessage(null);
-    if (!supportedPush()) {
-      setRegistrationStatus('unregistered');
-      return;
-    }
     void navigator.serviceWorker
       .getRegistration('/')
       .then(async (registration) => {
