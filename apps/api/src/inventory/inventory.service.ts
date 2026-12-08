@@ -404,16 +404,18 @@ export class InventoryService {
       }
       if (item.archivedAt && membership.role !== 'ADMIN')
         throw new ForbiddenException('HOUSEHOLD_ADMIN_REQUIRED');
-      const assessment = item.archivedAt
+      const intelligence = item.archivedAt
         ? null
-        : ((
-            await this.intelligence.assessInTransaction(
-              tx,
-              actorId,
-              householdId,
-            )
-          ).assessments.find((entry) => entry.itemId === item.id) ?? null);
-      return { ...withOpenedStock(item), assessment };
+        : await this.intelligence.assessInTransaction(tx, actorId, householdId);
+      const assessment =
+        intelligence?.assessments.find((entry) => entry.itemId === item.id) ??
+        null;
+      return {
+        ...withOpenedStock(item),
+        assessment,
+        shoppingDate:
+          assessment && intelligence ? intelligence.shoppingDate : null,
+      };
     });
   }
 

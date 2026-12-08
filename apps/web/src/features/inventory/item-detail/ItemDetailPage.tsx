@@ -6,7 +6,6 @@ import { api } from '@/shared/api/client';
 import { keys } from '@/shared/api/keys';
 import type {
   CatalogOption,
-  Intelligence,
   Item,
   User,
 } from '@/shared/api/types';
@@ -38,11 +37,6 @@ export function ItemDetailPage() {
   const itemQuery = useQuery({
     queryKey: keys.item(household.id, itemId),
     queryFn: () => api<Item>(`/households/${household.id}/items/${itemId}`),
-  });
-  const intelligence = useQuery({
-    queryKey: keys.intelligence(household.id, ''),
-    queryFn: () =>
-      api<Intelligence>(`/households/${household.id}/stock-intelligence`),
   });
   const locations = useQuery({
     queryKey: keys.catalog(household.id, 'locations'),
@@ -134,9 +128,7 @@ export function ItemDetailPage() {
   const hasMissingStateLocation =
     item?.trackingMode !== 'QUANTITY' &&
     (!item?.currentLocationId || !item?.backupLocationId);
-  const assessment = intelligence.data?.assessments.find(
-    (entry) => entry.itemId === itemId,
-  );
+  const assessment = item?.assessment ?? undefined;
   const showReasonExplanations = shouldShowReasonExplanations(assessment);
   const signedInUser = queryClient.getQueryData<User>(keys.session);
 
@@ -208,12 +200,6 @@ export function ItemDetailPage() {
             {localizedError(quantityActions.undoAction.error)}
           </Notice>
         )}
-      {intelligence.isError && (
-        <Notice kind="error">
-          {tr('item-detail:assessmentLoaded')}{' '}
-          {localizedError(intelligence.error)}
-        </Notice>
-      )}
       <div className="detail-grid">
         <div className="stack detail-overview">
           <ItemDetailStockSummary
@@ -226,8 +212,8 @@ export function ItemDetailPage() {
           <ItemDetailAssessment
             item={item}
             assessment={assessment}
-            shoppingDate={intelligence.data?.shoppingDate}
-            isPending={intelligence.isPending}
+            shoppingDate={item.shoppingDate ?? undefined}
+            isPending={itemQuery.isPending}
             showReasonExplanations={showReasonExplanations}
           />
         </div>

@@ -29,19 +29,6 @@ export function HomePage() {
     queryKey: keys.needsAttention(household.id),
     queryFn: () => api<NeedsAttention>(`${base}/home/needs-attention`),
   });
-  const stock = useQuery({
-    queryKey: keys.inventoryRead(household.id, 'groupBy=none'),
-    queryFn: async () => {
-      const result = await api<InventoryRead | Item[]>(
-        `${base}/items?groupBy=none`,
-      );
-      if (Array.isArray(result) || !result || !Array.isArray(result.items)) {
-        throw new Error(tr('home:inventoryResponseMissing'));
-      }
-      return result;
-    },
-    enabled: !!attention.data?.items.length,
-  });
   const snapshot = useQuery({
     queryKey: keys.inventoryRead(household.id, 'groupBy=location'),
     queryFn: async () => {
@@ -105,7 +92,7 @@ export function HomePage() {
         </button>
       </form>
 
-      <HomeAttentionSection base={base} attention={attention} stock={stock} />
+      <HomeAttentionSection base={base} attention={attention} />
       <HomeQuickActions base={base} />
       <HomeTripSection base={base} trips={trips} nextTrip={nextTrip} />
       <HomeSnapshotSection base={base} snapshot={snapshot} />

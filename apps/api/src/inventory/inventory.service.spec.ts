@@ -43,7 +43,10 @@ describe('InventoryService item read assessment', () => {
           .mockResolvedValue({ id: 'item', archivedAt, batches: [] }),
       },
     };
-    const assessInTransaction = vi.fn().mockResolvedValue({ assessments });
+    const assessInTransaction = vi.fn().mockResolvedValue({
+      assessments,
+      shoppingDate: '2026-12-15',
+    });
     const service = new InventoryService(
       {
         $transaction: (run: (client: typeof tx) => unknown) => run(tx),
@@ -66,7 +69,9 @@ describe('InventoryService item read assessment', () => {
       assessment,
     ]);
 
-    expect((await read()).assessment).toBe(assessment);
+    const result = await read();
+    expect(result.assessment).toBe(assessment);
+    expect(result.shoppingDate).toBe('2026-12-15');
     expect(assessInTransaction).toHaveBeenCalledWith(tx, 'actor', 'household');
     expect(assessInTransaction.mock.calls[0][0]).toBe(tx);
   });
@@ -74,13 +79,17 @@ describe('InventoryService item read assessment', () => {
   it('returns null for an archived item without assessing', async () => {
     const { assessInTransaction, read } = setup(new Date(), []);
 
-    expect((await read()).assessment).toBeNull();
+    const result = await read();
+    expect(result.assessment).toBeNull();
+    expect(result.shoppingDate).toBeNull();
     expect(assessInTransaction).not.toHaveBeenCalled();
   });
 
   it('returns null when an active item has no assessment', async () => {
     const { read } = setup(null, [{ itemId: 'other' }]);
 
-    expect((await read()).assessment).toBeNull();
+    const result = await read();
+    expect(result.assessment).toBeNull();
+    expect(result.shoppingDate).toBeNull();
   });
 });

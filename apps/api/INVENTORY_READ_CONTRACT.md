@@ -77,3 +77,5 @@ This addition covers live assessments and Home only. Existing HTTP error `messag
 ## Item read assessment
 
 `GET /api/households/:householdId/items/:itemId` adds `assessment` to the item response. It is the same object that `GET /stock-intelligence` returns in `assessments[]` for this item with the default shopping date (no `shoppingDate` query), computed in the same transaction as the item read. It is `null` for an archived item (readable by an Admin only) and when no assessment exists for the item. Existing item fields and authorization are unchanged.
+
+The response also includes top-level `shoppingDate`, a `YYYY-MM-DD` string identifying the shopping date used to compute `assessment`, taken directly from the same stock-intelligence result. It is `null` exactly when `assessment` is `null`, including for archived items.

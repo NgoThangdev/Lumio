@@ -174,6 +174,8 @@ export type ItemLocationStockCheck = {
 export type Item = {
   id: string;
   name: string;
+  assessment: Assessment | null;
+  shoppingDate: string | null;
   archivedAt?: string | null;
   categoryId?: string | null;
   category?: CatalogOption | null;
@@ -290,6 +292,9 @@ export type NeedsAttention = {
   items: {
     itemId: string;
     name: string;
+    primaryUnit: string;
+    eligibleStock: string | null;
+    backupCount: number | null;
     trackingMode: TrackingMode;
     lowStockRisk: Assessment['lowStockRisk'];
     expiryRisk: Assessment['expiryRisk'];

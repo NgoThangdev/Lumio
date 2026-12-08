@@ -37,5 +37,11 @@
   "shoppingTripCompleted": "Đã hoàn tất chuyến mua sắm",
   "stockObservationUpdated": "Đã cập nhật ghi nhận tồn kho",
   "searchItemPrompt": "Tìm mặt hàng…",
-  "searchInventory": "Tìm kiếm kho"
+  "searchInventory": "Tìm kiếm kho",
+  "mustBuyItem": "{{count}} mặt hàng phải mua",
+  "mustBuyItems": "{{count}} mặt hàng phải mua",
+  "shouldBuyItem": "{{count}} mặt hàng nên mua",
+  "shouldBuyItems": "{{count}} mặt hàng nên mua",
+  "attentionItem": "{{count}} mặt hàng cần chú ý",
+  "attentionItems": "{{count}} mặt hàng cần chú ý"
 }

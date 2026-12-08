@@ -32,22 +32,39 @@ export function HomeSnapshotSection({
         </Notice>
       ) : locationGroups.length ? (
         <div className="home-snapshot-list">
-          {locationGroups.slice(0, 3).map((group) => (
-            <Link
-              className="home-snapshot-row"
-              key={group.id}
-              to={`${base}/inventory?locationId=${encodeURIComponent(group.id)}`}
-            >
-              <strong>{group.name}</strong>
-              <span>
-                {formatNumber(group.entries.length)}{' '}
-                {tr(
-                  group.entries.length === 1 ? 'common:item' : 'common:items',
-                )}
-              </span>
-              <span aria-hidden="true">›</span>
-            </Link>
-          ))}
+          {locationGroups.slice(0, 3).map((group) => {
+            const attentionCount = group.entries.filter(
+              (entry) =>
+                entry.lowStockRisk !== 'OK' || entry.expiryRisk === 'USE_SOON',
+            ).length;
+            return (
+              <Link
+                className="home-snapshot-row"
+                key={group.id}
+                to={`${base}/inventory?locationId=${encodeURIComponent(group.id)}`}
+              >
+                <strong>{group.name}</strong>
+                <span>
+                  {formatNumber(group.entries.length)}{' '}
+                  {tr(
+                    group.entries.length === 1 ? 'common:item' : 'common:items',
+                  )}
+                  {attentionCount > 0 && (
+                    <>
+                      {' · '}
+                      {tr(
+                        attentionCount === 1
+                          ? 'home:attentionItem'
+                          : 'home:attentionItems',
+                        { count: formatNumber(attentionCount) },
+                      )}
+                    </>
+                  )}
+                </span>
+                <span aria-hidden="true">›</span>
+              </Link>
+            );
+          })}
         </div>
       ) : (
         <p className="muted">{tr('home:itemsNamedLocations')}</p>
