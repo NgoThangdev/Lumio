@@ -108,25 +108,50 @@ export class ShoppingService {
       );
   }
 
+  private async withEntryCounts<T extends { id: string }>(
+    tx: Prisma.TransactionClient,
+    trips: T[],
+  ) {
+    const groups = await tx.shoppingEntry.groupBy({
+      by: ['tripId', 'priority'],
+      where: { tripId: { in: trips.map((trip) => trip.id) } },
+      _count: { _all: true },
+    });
+    const counts = new Map(
+      trips.map((trip) => [
+        trip.id,
+        { MUST_BUY: 0, SHOULD_BUY: 0, OPTIONAL: 0 },
+      ]),
+    );
+    for (const group of groups)
+      counts.get(group.tripId)![group.priority] = group._count._all;
+    return trips.map((trip) => ({
+      ...trip,
+      entryCounts: counts.get(trip.id)!,
+    }));
+  }
+
   async list(actorId: string, householdId: string) {
     return this.prisma.$transaction(async (tx) => {
       await requireActiveHousehold(tx, actorId, householdId);
-      return tx.shoppingTrip.findMany({
+      const trips = await tx.shoppingTrip.findMany({
         where: { householdId, archivedAt: null },
         include: { _count: { select: { entries: true } } },
         orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
       });
+      return this.withEntryCounts(tx, trips);
     });
   }
 
   async listArchived(actorId: string, householdId: string) {
     return this.prisma.$transaction(async (tx) => {
       await requireActiveHousehold(tx, actorId, householdId);
-      return tx.shoppingTrip.findMany({
+      const trips = await tx.shoppingTrip.findMany({
         where: { householdId, archivedAt: { not: null } },
         include: { _count: { select: { entries: true } } },
         orderBy: [{ archivedAt: 'desc' }, { id: 'desc' }],
       });
+      return this.withEntryCounts(tx, trips);
     });
   }
 

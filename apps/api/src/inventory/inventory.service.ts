@@ -18,6 +18,7 @@ import {
   planUse,
 } from './plan-use.js';
 import { addCalendarDays } from './stock-intelligence.js';
+import { StockIntelligenceService } from './stock-intelligence.service.js';
 import { MAX_QUANTITY, parseQuantity } from './quantity-validation.js';
 import { parseAddItem } from './add-item-input.js';
 import type { AddItemFields } from './add-item-input.js';
@@ -123,7 +124,10 @@ function settingDecimal(value: unknown, label: string) {
 
 @Injectable()
 export class InventoryService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly intelligence: StockIntelligenceService,
+  ) {}
 
   async createItem({
     actorId,
@@ -400,7 +404,16 @@ export class InventoryService {
       }
       if (item.archivedAt && membership.role !== 'ADMIN')
         throw new ForbiddenException('HOUSEHOLD_ADMIN_REQUIRED');
-      return withOpenedStock(item);
+      const assessment = item.archivedAt
+        ? null
+        : ((
+            await this.intelligence.assessInTransaction(
+              tx,
+              actorId,
+              householdId,
+            )
+          ).assessments.find((entry) => entry.itemId === item.id) ?? null);
+      return { ...withOpenedStock(item), assessment };
     });
   }
 

@@ -60,6 +60,10 @@ export function rankNeedsAttention(assessments: Assessment[]) {
         itemId: assessment.itemId,
         name: assessment.name,
         trackingMode: assessment.trackingMode,
+        primaryUnit: assessment.primaryUnit,
+        eligibleStock: assessment.eligibleStock,
+        backupCount:
+          'backupCount' in assessment ? assessment.backupCount : null,
         lowStockRisk: assessment.lowStockRisk,
         expiryRisk: assessment.expiryRisk,
         priority,
