@@ -35,6 +35,8 @@ The user-provided kawaii SVGs now replace the shared placeholder where a matchin
 - **Item Detail:** item name and illustration lead, followed immediately by the active item's daily actions on mobile and desktop. Quantity Use / Restock disclosures and applicable opened-stock actions stay together; forms expand only when needed. Five-level and presence/backup items show their mode-specific state actions and backup addition in the same position; Open refill appears only when the assessment recommends it. Current stock/state and assessment follow the actions. Batch breakdown and activity remain in a disclosure below them; Admin stock settings remain secondary and collapsed. Show a batch location name only when the detail response supplies one.
 - **Auth, households, Shopping:** reuse the ivory canvas, warm surfaces, green actions, type scale, focus ring, and responsive spacing while retaining existing workflows.
 
+Primary navigation is Home, Inventory, Shopping, and Households; Settings is the gear link in the top bar. This intentionally differs from the master prompt's “More / Settings” tab (owner decision, 2026-12-08); the Households tab may later become a broader menu.
+
 Below 700px, the main content uses a single-column layout and shared navigation moves to the bottom with safe-area padding. Home keeps its two-column attention/quick-action card layout on phones. The top bar is sticky; it shows the tagline at the top and hides it only in the compact scrolled state. Main content reserves space for fixed navigation and scroll targets account for the sticky header. Quantity Use / Restock buttons share a row when closed and expand to full width for forms. Treat 320 and 390 CSS px as review widths. Touch targets should remain roughly 44 px or more. Inventory uses the queried read response for search, filtering, and location/category groups; named location groups and per-location stock come from the API.
 
 ## Adding a screen or component
@@ -47,5 +49,15 @@ Follow master prompt section 3 (friendly, calm, mobile-first, low information de
 4. Loading, empty and unavailable states must remain distinct from healthy stock. Error messages must not imply a saved mutation. Disabled forms should explain missing prerequisites.
 5. Status text is an explicit display mapping (e.g. API `USE_SOON` → “Use soon”). Never derive expiry risk, shopping quantity or priority from dates/counts in CSS or JSX.
 6. Check the screen at an actual 390 CSS px and a desktop width, including expanded forms and long names. Browser zoom can make an emulated device width differ from `innerWidth`; record the actual value.
+
+## UI review standard
+
+Review UI changes with the project skill `.claude/skills/web-design-guidelines` (Vercel Web Interface Guidelines, pinned snapshot in `references/command.md`). Precedence: master prompt → this guide and [conventions](conventions.md) → the skill. When a skill rule conflicts with an approved decision here, keep the decision and do not report it as a defect:
+
+- Card layout, radii, the sage/ivory palette, Nunito, and the kawaii illustrations are approved identity; the skill has no rule on them and must not be used to restyle them.
+- Copy rules for Title Case and `&` do not apply; EN and VI copy follow the locale files.
+- URL state follows conventions: filters, selected IDs, and deep-link context go in the URL; temporary input and disclosure state stays local.
+- Hydration rules do not apply (Vite SPA, no SSR). Virtualize a list only when a measured list size justifies it.
+- The skill does not check color contrast or touch-target size. Check both in the browser against the rules above (44px targets, status text not carried by color alone).
 
 Atomic Design remains a composition guideline: primitives compose into feature sections and pages inside `app/features/shared`. No atoms/molecules folder hierarchy or additional UI dependency is required for this style.
