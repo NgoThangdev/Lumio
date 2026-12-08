@@ -53,5 +53,6 @@
   "invitationAcceptFailed": "Không thể chấp nhận lời mời. Hãy kiểm tra trạng thái hoặc nhờ Quản trị viên hộ gia đình hỗ trợ.",
   "invitationAcceptUncertain": "Chưa xác định được kết quả. Hãy kiểm tra danh sách hộ gia đình trước khi thử lại.",
   "invitationCouldNotAccept": "Không thể chấp nhận lời mời.",
-  "householdExample": "VD: Nhà của chúng tôi"
+  "householdExample": "VD: Nhà của chúng tôi",
+  "memberRemoved": "Đã xóa thành viên."
 }

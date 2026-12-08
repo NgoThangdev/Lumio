@@ -115,7 +115,6 @@
   "loadingHousehold": "Đang tải hộ gia đình…",
   "loadingInventory": "Đang tải kho đồ…",
   "loadingItemDetail": "Đang tải chi tiết mặt hàng…",
-  "loadingLocations": "Đang tải vị trí…",
   "loadingLocations2": "Đang tải vị trí…",
   "loadingStockAssessment": "Đang tải đánh giá tồn kho…",
   "loadingStock": "Đang tải tồn kho…",
@@ -296,5 +295,6 @@
   "lumioHouseholdsTitle": "H? gia ??nh Lumio",
   "householdSectionsTitle": "Các mục hộ gia đình",
   "preferred": "ưu tiên",
-  "server": "máy chủ"
+  "server": "máy chủ",
+  "skipToContent": "Bỏ qua đến nội dung"
 }

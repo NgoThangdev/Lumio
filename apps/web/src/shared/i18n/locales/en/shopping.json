@@ -169,5 +169,10 @@
   "enterActualQuantityPrompt": "Enter actual quantity",
   "enterWholeBackupUnits": "Enter whole backup units",
   "moveSavedNotice": "Move saved for {{item}}. It will move when this trip is finished.",
-  "itemRemovedNotice": "{{item}} removed from this trip."
+  "itemRemovedNotice": "{{item}} removed from this trip.",
+  "purchaseSaved": "Purchase saved.",
+  "tripCreated": "Trip created.",
+  "suggestedCycleHint": "Suggested from this household's {{days}}-day cycle in Asia/Ho_Chi_Minh. You can change both fields.",
+  "defaultsLoadFailed": "Shopping defaults could not be loaded: {{error}}. Enter the store and date yourself, or try loading the defaults again.",
+  "retryDefaultsButton": "Retry defaults"
 }

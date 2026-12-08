@@ -1,6 +1,5 @@
-import { useNavigate } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import type { User } from '@/shared/api/types';
-import { Button } from '@/shared/ui/primitives';
 import { tr } from '@/shared/i18n';
 import { AppearanceLanguageSection } from './AppearanceLanguageSection';
 import { BrowserPushSection } from './BrowserPushSection';
@@ -17,7 +16,8 @@ export function SettingsPage({
   user: User;
   onSignOut: () => Promise<void>;
 }) {
-  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const householdId = searchParams.get('householdId');
 
   return (
     <section className="settings-page narrow">
@@ -27,9 +27,16 @@ export function SettingsPage({
           <h1>{tr('common:settings')}</h1>
           <p className="muted">{tr('settings:manageHouseholdShopping')}</p>
         </div>
-        <Button variant="secondary" onClick={() => navigate(-1)}>
+        <Link
+          className="secondary"
+          to={
+            householdId
+              ? `/households/${encodeURIComponent(householdId)}/home`
+              : '/households'
+          }
+        >
           {tr('common:back')}
-        </Button>
+        </Link>
       </div>
       <nav
         className="settings-jump-links"
@@ -40,9 +47,9 @@ export function SettingsPage({
         <a href="#pending-deletions-settings">
           {tr('settings:pendingHouseholdDeletions')}
         </a>
+        <a href="#offline-settings">{tr('settings:offlineApp')}</a>
         <a href="#notification-settings">{tr('notifications:notifications')}</a>
         <a href="#push-settings">{tr('notifications:browserPush')}</a>
-        <a href="#offline-settings">{tr('settings:offlineApp')}</a>
       </nav>
       <AppearanceLanguageSection />
       <HouseholdSettingsSection user={user} />

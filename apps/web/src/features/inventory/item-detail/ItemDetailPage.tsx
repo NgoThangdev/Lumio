@@ -143,23 +143,30 @@ export function ItemDetailPage() {
   if (itemQuery.isPending)
     return (
       <Card>
-        <p className="muted">{tr('common:loadingItemDetail')}</p>
+        <h1 className="sr-only">{tr('common:itemDetail')}</h1>
+        <p className="muted" role="status">
+          {tr('common:loadingItemDetail')}
+        </p>
       </Card>
     );
   if (itemQuery.isError)
     return (
       <>
+        <h1 className="sr-only">{tr('common:itemDetail')}</h1>
         {notice && <Notice kind="success">{notice}</Notice>}
         <Notice kind="error">
           {notice
-            ? `The item was saved, but its latest detail could not be refreshed. Check Inventory or retry opening this item. ${localizedError(itemQuery.error)}`
+            ? `${tr('item-detail:savedDetailRefreshFailed')} ${localizedError(itemQuery.error)}`
             : localizedError(itemQuery.error)}
         </Notice>
       </>
     );
   if (!item)
     return (
-      <Notice kind="error">{tr('item-detail:itemDetailUnavailable')}</Notice>
+      <>
+        <h1 className="sr-only">{tr('common:itemDetail')}</h1>
+        <Notice kind="error">{tr('item-detail:itemDetailUnavailable')}</Notice>
+      </>
     );
   return (
     <>

@@ -73,11 +73,11 @@ export function ItemLifecyclePanel({
       setPreferredId(saved.preferredRestockLocationId ?? '');
       const action =
         method === 'PATCH'
-          ? 'Changes saved'
+          ? tr('item-detail:changesSaved')
           : path.endsWith('/archive')
-            ? 'Item archived'
-            : 'Item restored';
-      setNotice(`${action}.`);
+            ? tr('item-detail:itemArchived')
+            : tr('item-detail:itemRestored');
+      setNotice(action);
       if (!(await refreshItemLifecycle(queryClient, householdId, item.id))) {
         setError(tr('item-detail:lifecycleSavedRefreshWarning'));
       }

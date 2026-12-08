@@ -24,6 +24,16 @@ export function SignedInShell({ user }: { user: User }) {
 
   return (
     <div className="shell">
+      <a
+        className="skip-link"
+        href="#main-content"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById('main-content')?.focus();
+        }}
+      >
+        {tr('common:skipToContent')}
+      </a>
       <header className={`topbar${compactHeader ? ' is-compact' : ''}`}>
         <Link
           className="brand"
@@ -49,7 +59,7 @@ export function SignedInShell({ user }: { user: User }) {
           </Link>
         </div>
       </header>
-      <main className="content">
+      <main className="content" id="main-content" tabIndex={-1}>
         <Outlet />
       </main>
     </div>

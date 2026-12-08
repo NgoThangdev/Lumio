@@ -112,5 +112,7 @@
   "rowArchiveStillActive": "The item is still active. Review its current state before choosing Archive again.",
   "rowDeleted": "{{name}} was permanently deleted.",
   "rowDeleteReconciled": "{{name}} is no longer available; checking Item Detail and Archived Items confirmed the result.",
-  "lifecycleRefreshWarning": "Some views could not refresh. Reload Inventory or Home to verify."
+  "lifecycleRefreshWarning": "Some views could not refresh. Reload Inventory or Home to verify.",
+  "itemsSuggestedOne": "{{amount}} item suggested",
+  "itemsSuggestedOther": "{{amount}} items suggested"
 }

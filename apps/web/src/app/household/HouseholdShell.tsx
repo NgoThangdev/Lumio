@@ -30,19 +30,19 @@ export function HouseholdShell({ children }: { children: ReactNode }) {
               {tr('common:households3')}
             </Link>
             <p className="eyebrow">{household.name}</p>
-            <h1>
-              {home
-                ? tr('common:home')
-                : shopping
-                  ? tr('common:shopping2')
-                  : item
-                    ? tr('common:itemDetail')
+            {!item && (
+              <h1>
+                {home
+                  ? tr('common:home')
+                  : shopping
+                    ? tr('common:shopping2')
                     : locationCheck
                       ? tr('common:locationCheck')
                       : members
                         ? tr('common:membersInvites')
                         : tr('common:inventory')}
-            </h1>
+              </h1>
+            )}
             {!item && (
               <p className="page-subtitle">
                 {home

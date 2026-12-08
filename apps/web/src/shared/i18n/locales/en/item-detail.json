@@ -80,7 +80,7 @@
   "undoFinishedAction": "Undo finished action",
   "undoHistory": "Undo history",
   "undoStateChange": "Undo state change",
-  "undoingAction": "Undoing action...",
+  "undoingAction": "Undoing action…",
   "updateCurrentItem": "Update current item",
   "updateCurrentLevel": "Update current level",
   "updatingOpenedStock": "Updating opened stock…",
@@ -120,5 +120,11 @@
   "deleteBlockedStockAction": "This item has stock actions beyond its initial stock. Permanent deletion is blocked; its history was left intact.",
   "deleteBlockedStockProvenance": "The item has stock records whose origin does not meet the deletion contract. Permanent deletion is blocked; all records were left intact.",
   "deleteNotificationInFlight": "A notification for this item is being processed. Permanent deletion is blocked for now; check again after it finishes.",
-  "deleteReferenceChanged": "A linked record changed while deletion was being checked. Nothing was removed. Refresh the item and review its history before trying again."
+  "deleteReferenceChanged": "A linked record changed while deletion was being checked. Nothing was removed. Refresh the item and review its history before trying again.",
+  "changesSaved": "Changes saved.",
+  "itemArchived": "Item archived.",
+  "itemRestored": "Item restored.",
+  "stockRulesSaved": "Stock rules saved.",
+  "backupAddedNotice": "Backup added.",
+  "savedDetailRefreshFailed": "The item was saved, but its latest detail could not be refreshed. Check Inventory or retry opening this item."
 }

@@ -160,7 +160,7 @@ export function QuickPurchasePage() {
         freeze: freezeDate,
         ...(mode === 'QUANTITY' && locationId ? { locationId } : {}),
       });
-      setSaved('Purchase saved.');
+      setSaved(tr('shopping:purchaseSaved'));
       setAmount('');
       setExpiryDate('');
       setPurchaseDate('');
@@ -202,7 +202,7 @@ export function QuickPurchasePage() {
         freeze: freezeDate,
         locationId,
       });
-      setSaved('Purchase saved.');
+      setSaved(tr('shopping:purchaseSaved'));
       setAmount('');
       setExpiryDate('');
       setPurchaseDate('');

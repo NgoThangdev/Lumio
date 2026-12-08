@@ -584,10 +584,6 @@ em {
   height: 126px;
   flex: 0 0 126px;
 }
-.workspace-heading-detail h1 {
-  font-size: 21px;
-  letter-spacing: -0.4px;
-}
 .workspace-heading-detail {
   margin-bottom: 4px;
 }
@@ -821,6 +817,20 @@ em {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 40;
+  padding: 12px 18px;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font-weight: 800;
+  transform: translateY(calc(-100% - 16px));
+}
+.skip-link:focus {
+  transform: none;
 }
 .home-page {
   display: grid;
@@ -2516,9 +2526,6 @@ details[open] > .action-summary .disclosure-arrow {
     line-height: 1.15;
     margin: 0;
   }
-  .workspace-heading-detail h1 {
-    font-size: 20px;
-  }
   .workspace-heading-detail .secondary {
     font-size: 13px;
     padding: 12px 15px;
@@ -3814,4 +3821,36 @@ details[open] > .action-summary .disclosure-arrow {
   .swipe-reveal-main {
     transition: none;
   }
+}
+
+/* Touch, typography and dialog refinements. */
+button,
+a,
+summary,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+.count,
+.stock-amount,
+.stock-summary,
+.inventory-amount,
+.inventory-group-count,
+.home-attention-stock,
+.home-snapshot-row,
+.home-trip-copy,
+.stock-check-progress,
+.location-check-progress,
+.location-check-stock {
+  font-variant-numeric: tabular-nums;
+}
+.inventory-lifecycle-dialog,
+.household-delete-dialog {
+  overscroll-behavior: contain;
 }

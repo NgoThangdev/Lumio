@@ -120,5 +120,11 @@
   "deleteBlockedStockAction": "Mặt hàng này có thao tác tồn kho ngoài lần nhập ban đầu. Không thể xóa vĩnh viễn; lịch sử vẫn được giữ nguyên.",
   "deleteBlockedStockProvenance": "Nguồn gốc của bản ghi tồn kho không đáp ứng điều kiện xóa. Không thể xóa vĩnh viễn; mọi bản ghi vẫn được giữ nguyên.",
   "deleteNotificationInFlight": "Một thông báo của mặt hàng này đang được xử lý. Tùy chọn xóa vĩnh viễn tạm thời bị chặn; hãy kiểm tra lại sau khi xử lý xong.",
-  "deleteReferenceChanged": "Một bản ghi liên kết đã thay đổi trong lúc kiểm tra xóa. Không có dữ liệu nào bị xóa. Hãy làm mới mặt hàng và kiểm tra lịch sử trước khi thử lại."
+  "deleteReferenceChanged": "Một bản ghi liên kết đã thay đổi trong lúc kiểm tra xóa. Không có dữ liệu nào bị xóa. Hãy làm mới mặt hàng và kiểm tra lịch sử trước khi thử lại.",
+  "changesSaved": "Đã lưu thay đổi.",
+  "itemArchived": "Đã lưu trữ mặt hàng.",
+  "itemRestored": "Đã khôi phục mặt hàng.",
+  "stockRulesSaved": "Đã lưu quy tắc tồn kho.",
+  "backupAddedNotice": "Đã thêm đồ dự phòng.",
+  "savedDetailRefreshFailed": "Mặt hàng đã được lưu nhưng chưa thể tải lại chi tiết mới nhất. Hãy kiểm tra trong Kho hoặc thử mở lại mặt hàng này."
 }

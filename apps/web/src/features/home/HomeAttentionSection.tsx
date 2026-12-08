@@ -46,8 +46,8 @@ export function HomeAttentionSection({
               ? match.item.trackingMode === 'QUANTITY'
                 ? match.assessment.eligibleStock === null
                   ? tr('home:stockUnavailable')
-                  : `${formatNumber(match.assessment.eligibleStock)} ${match.item.primaryUnit} ${tr('common:available')}`
-                : `${formatNumber(match.item.backupCount)} ${tr(match.item.backupCount === 1 ? 'common:backup' : 'common:backups2')}`
+                  : `${formatNumber(match.assessment.eligibleStock)} ${match.item.primaryUnit} ${tr('common:available')}`
+                : `${formatNumber(match.item.backupCount)} ${tr(match.item.backupCount === 1 ? 'common:backup' : 'common:backups2')}`
               : stock.isPending
                 ? tr('common:loadingStock')
                 : tr('home:stockUnavailable');

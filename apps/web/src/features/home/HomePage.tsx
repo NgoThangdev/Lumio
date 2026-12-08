@@ -72,6 +72,7 @@ export function HomePage() {
 
   return (
     <div className="home-page">
+      <h1 className="sr-only">{tr('common:home')}</h1>
       <form
         className="home-search"
         role="search"
@@ -88,6 +89,8 @@ export function HomePage() {
         <input
           id="home-search-input"
           type="search"
+          enterKeyHint="search"
+          autoComplete="off"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           placeholder={tr('home:searchItemPrompt')}

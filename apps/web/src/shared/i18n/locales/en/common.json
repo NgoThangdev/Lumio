@@ -115,7 +115,6 @@
   "loadingHousehold": "Loading household…",
   "loadingInventory": "Loading inventory…",
   "loadingItemDetail": "Loading item detail…",
-  "loadingLocations": "Loading locations...",
   "loadingLocations2": "Loading locations…",
   "loadingStockAssessment": "Loading stock assessment…",
   "loadingStock": "Loading stock…",
@@ -296,5 +295,6 @@
   "lumioHouseholdsTitle": "Lumio households",
   "householdSectionsTitle": "Household sections",
   "preferred": "preferred",
-  "server": "server"
+  "server": "server",
+  "skipToContent": "Skip to content"
 }

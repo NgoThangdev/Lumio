@@ -112,5 +112,7 @@
   "rowArchiveStillActive": "Mặt hàng vẫn đang hoạt động. Hãy kiểm tra trạng thái hiện tại trước khi chọn Lưu trữ lại.",
   "rowDeleted": "Đã xóa vĩnh viễn {{name}}.",
   "rowDeleteReconciled": "Không còn truy cập được {{name}}; đã kiểm tra Chi tiết mặt hàng và Mặt hàng đã lưu trữ để xác nhận kết quả.",
-  "lifecycleRefreshWarning": "Không thể làm mới một số màn hình. Hãy tải lại Kho hoặc Trang chủ để kiểm tra."
+  "lifecycleRefreshWarning": "Không thể làm mới một số màn hình. Hãy tải lại Kho hoặc Trang chủ để kiểm tra.",
+  "itemsSuggestedOne": "Gợi ý {{amount}} mặt hàng",
+  "itemsSuggestedOther": "Gợi ý {{amount}} mặt hàng"
 }

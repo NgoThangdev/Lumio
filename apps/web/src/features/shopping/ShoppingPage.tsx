@@ -2,7 +2,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useHousehold } from '@/shared/household/HouseholdContext';
-import { api } from '../../shared/api/client';
 import { keys } from '../../shared/api/keys';
 import { Notice } from '../../shared/ui/primitives';
 import {
@@ -168,7 +167,9 @@ export function ShoppingPage() {
       )}
       {tripId && tripQuery.isPending ? (
         <section className="card">
-          <p className="muted">{tr('common:loadingTrip')}</p>
+          <p className="muted" role="status">
+            {tr('common:loadingTrip')}
+          </p>
         </section>
       ) : tripId && tripQuery.isError ? (
         <Notice kind="error">{localizedError(tripQuery.error)}</Notice>
@@ -181,11 +182,6 @@ export function ShoppingPage() {
           store={store}
           plannedDate={plannedDate}
           busy={busy}
-          onOpen={(entry) =>
-            void run(async () =>
-              showTrip(await api<Trip>(`${base}/${entry.id}`)),
-            )
-          }
           onCreate={() =>
             void run(async () => {
               const created = await createTrip.mutateAsync({
@@ -196,7 +192,7 @@ export function ShoppingPage() {
               await queryClient.invalidateQueries({
                 queryKey: keys.trips(householdId),
               });
-              setNotice('Trip created.');
+              setNotice(tr('shopping:tripCreated'));
             })
           }
           onStoreChange={setStoreDraft}

@@ -53,5 +53,6 @@
   "invitationAcceptFailed": "We could not accept this invitation. Check its status or ask a household Admin for help.",
   "invitationAcceptUncertain": "The result is uncertain. Check your household list before trying again.",
   "invitationCouldNotAccept": "The invitation could not be accepted.",
-  "householdExample": "e.g. Our home"
+  "householdExample": "e.g. Our home",
+  "memberRemoved": "Member removed."
 }

@@ -186,7 +186,11 @@ export function StateModeActions({
           className="backup-action"
           onSubmit={(event) => {
             event.preventDefault();
-            submit('backups', { count: Number(backupCount) }, 'Backup added.');
+            submit(
+              'backups',
+              { count: Number(backupCount) },
+              tr('item-detail:backupAddedNotice'),
+            );
           }}
         >
           <label>

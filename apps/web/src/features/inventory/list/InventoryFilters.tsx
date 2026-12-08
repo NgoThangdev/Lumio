@@ -64,6 +64,8 @@ export function InventoryFilters({
         <span className="sr-only">{tr('inventory:searchItems')}</span>
         <input
           type="search"
+          enterKeyHint="search"
+          autoComplete="off"
           value={search}
           onChange={(event) => onSearchChange(event.target.value)}
           placeholder={tr('inventory:searchItemsPrompt')}
@@ -187,7 +189,7 @@ export function InventoryFilters({
             </div>
           ) : locations.isPending ? (
             <p className="muted" role="status">
-              {tr('common:loadingLocations')}
+              {tr('common:loadingLocations2')}
             </p>
           ) : locations.isError ? (
             <Notice kind="error">
