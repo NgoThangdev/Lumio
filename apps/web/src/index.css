@@ -43,7 +43,6 @@
   --brand-strong: #395b40;
   --brand-soft: #e5eedf;
   --brand-soft-hover: #e1ead7;
-  --brand-border: #e0e8d7;
   --border: #e6e8df;
   --border-control: #858b82;
   --border-subtle: rgba(230, 232, 223, 0.55);
@@ -51,6 +50,10 @@
   --control-placeholder: #67736c;
   --icon-muted: #7d877a;
   --shadow: 0 8px 30px rgba(65, 73, 45, 0.045);
+  --shadow-nav: 0 -3px 20px rgba(50, 65, 40, 0.03);
+  --shadow-raised: 0 6px 24px rgba(65, 73, 45, 0.09);
+  --shadow-control: 0 2px 10px rgba(65, 73, 45, 0.025);
+  --scrim: rgba(21, 32, 25, 0.7);
   --status-ok-fg: #42693f;
   --status-ok-bg: #eaf2e4;
   --status-low-fg: #8c631c;
@@ -73,7 +76,6 @@
   --status-stale-fg: #8b3e2c;
   --status-stale-bg: #fff0df;
   --status-expiring-fg: #9a601e;
-  --status-expiring-bg: #fffaf1;
   --status-expiring-border: #f1e0c8;
   --status-use-soon-border: #f1dfbc;
   --status-priority-fg: #945c23;
@@ -147,7 +149,6 @@
   --brand-strong: #b9d8b5;
   --brand-soft: #2d4533;
   --brand-soft-hover: #36513b;
-  --brand-border: #526b56;
   --border: #48594c;
   --border-control: #7b8d7f;
   --border-subtle: #3a4b3e;
@@ -155,6 +156,9 @@
   --control-placeholder: #b0beb3;
   --icon-muted: #b5c2b7;
   --shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+  --shadow-nav: 0 -3px 20px rgba(0, 0, 0, 0.3);
+  --shadow-raised: 0 6px 24px rgba(0, 0, 0, 0.35);
+  --shadow-control: 0 2px 10px rgba(0, 0, 0, 0.2);
   --status-ok-fg: #b6e4bb;
   --status-ok-bg: #24392a;
   --status-low-fg: #f2d68d;
@@ -177,7 +181,6 @@
   --status-stale-fg: #ffb39c;
   --status-stale-bg: #402b25;
   --status-expiring-fg: #ffc58e;
-  --status-expiring-bg: #3c3022;
   --status-expiring-border: #70583a;
   --status-use-soon-border: #70583a;
   --status-priority-fg: #ffc58e;
@@ -851,7 +854,7 @@ em {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
-  box-shadow: 0 -3px 20px rgba(50, 65, 40, 0.03);
+  box-shadow: var(--shadow-nav);
 }
 .home-nav a {
   flex-direction: column;
@@ -1255,7 +1258,7 @@ em {
 }
 .settings-jump-links a:focus-visible,
 .settings-disclosure > summary:focus-visible {
-  outline: 3px solid var(--green);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 .settings-scope {
@@ -1629,7 +1632,7 @@ em {
   font-size: 21px;
 }
 .inventory-row:hover {
-  box-shadow: 0 6px 24px rgba(65, 73, 45, 0.09);
+  box-shadow: var(--shadow-raised);
   border-color: var(--surface-row-hover-border);
 }
 .inventory-row .location-note {
@@ -1941,7 +1944,7 @@ summary::-webkit-details-marker {
   min-height: 44px;
 }
 .state-level-actions:focus-visible {
-  outline: 2px solid var(--green-deep);
+  outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
 details[open] > .action-summary .disclosure-arrow {
@@ -2589,7 +2592,7 @@ details[open] > .action-summary .disclosure-arrow {
     padding: 5px 12px calc(5px + env(safe-area-inset-bottom));
     background: var(--surface-nav);
     border-top: 1px solid var(--border);
-    box-shadow: 0 -3px 20px rgba(50, 65, 40, 0.03);
+    box-shadow: var(--shadow-nav);
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 4px;
@@ -3101,7 +3104,7 @@ details[open] > .action-summary .disclosure-arrow {
   border-radius: 33px;
   border-color: var(--border-control);
   background: var(--surface-control);
-  box-shadow: 0 2px 10px rgba(65, 73, 45, 0.025);
+  box-shadow: var(--shadow-control);
 }
 .inventory-search .inventory-search-icon {
   position: absolute;
@@ -3297,7 +3300,7 @@ details[open] > .action-summary .disclosure-arrow {
     justify-content: center;
     padding: calc(10px + env(safe-area-inset-top)) 10px
       calc(10px + env(safe-area-inset-bottom));
-    background: rgba(21, 32, 25, 0.7);
+    background: var(--scrim);
   }
   .inventory-add-dialog-content {
     width: min(100%, 560px);
@@ -3707,12 +3710,12 @@ details[open] > .action-summary .disclosure-arrow {
   font-weight: 800;
 }
 .swipe-reveal-archive {
-  background: #2f9e59;
-  color: #fff;
+  background: var(--green);
+  color: var(--text-on-brand);
 }
 .swipe-reveal-archive:hover:not(:disabled) {
-  background: #27834a;
-  color: #fff;
+  background: var(--green-deep);
+  color: var(--text-on-brand);
 }
 .swipe-reveal-delete {
   background: var(--status-error-bg);

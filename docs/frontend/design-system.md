@@ -43,7 +43,7 @@ Below 700px, the main content uses a single-column layout and shared navigation 
 
 Follow master prompt section 3 (friendly, calm, mobile-first, low information density) and the user-approved Home / Inventory / Item Detail references. The images guide presentation; they do not establish API support for depicted actions.
 
-1. Reuse tokens, primitives and the shared illustration mapping. Do not introduce another palette, card radius, font family or icon set per feature.
+1. Reuse tokens, primitives and the shared illustration mapping. Do not introduce another palette, card radius, font family or icon set per feature. Write colors, shadows and overlays as `var(--token)`, not hex or `rgba` literals; add a token only when it is used in two or more places or needs its own dark-mode value, and define it in both the light `:root` and `:root[data-theme='dark']` blocks unless one value fits both themes.
 2. Lead with the next useful action and essential stock/state. Put history, batch detail and settings behind native disclosures. Keep labels next to decorative images.
 3. Use semantic buttons/links and visible focus. Targets should be at least 44px, with 48px or more for main actions; support reduced motion.
 4. Loading, empty and unavailable states must remain distinct from healthy stock. Error messages must not imply a saved mutation. Disabled forms should explain missing prerequisites.
