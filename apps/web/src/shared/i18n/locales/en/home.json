@@ -31,7 +31,6 @@
   "stockUnavailable": "Stock unavailable",
   "undone": "Undone",
   "unknownMember": "Unknown member",
-  "inventoryResponseMissing": "API response did not include the queried Inventory data.",
   "locationGroupsMissing": "API response did not include Inventory location groups.",
   "reversalRecorded": "Reversal recorded",
   "shoppingTripCompleted": "Shopping trip completed",

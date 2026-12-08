@@ -123,7 +123,7 @@ export function HouseholdMembersPage({ user }: { user: User }) {
       setRevokeTargetId(null);
       setNotice(
         result.revoked
-          ? 'Invitation revoked.'
+          ? tr('households:invitationRevokedNotice')
           : tr('households:invitationAlreadyRevoked'),
       );
       await refreshList('invitations');

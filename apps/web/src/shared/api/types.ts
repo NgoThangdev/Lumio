@@ -174,8 +174,9 @@ export type ItemLocationStockCheck = {
 export type Item = {
   id: string;
   name: string;
-  assessment: Assessment | null;
-  shoppingDate: string | null;
+  /** Present on the item detail read only. */
+  assessment?: Assessment | null;
+  shoppingDate?: string | null;
   archivedAt?: string | null;
   categoryId?: string | null;
   category?: CatalogOption | null;

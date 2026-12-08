@@ -31,7 +31,6 @@
   "stockUnavailable": "Không có thông tin tồn kho",
   "undone": "Đã hoàn tác",
   "unknownMember": "Thành viên không xác định",
-  "inventoryResponseMissing": "Phản hồi API không có dữ liệu Kho theo truy vấn.",
   "locationGroupsMissing": "Phản hồi API không có nhóm vị trí trong Kho.",
   "reversalRecorded": "Đã ghi nhận thao tác hoàn tác.",
   "shoppingTripCompleted": "Đã hoàn tất chuyến mua sắm",

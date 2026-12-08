@@ -43,6 +43,7 @@
   "inviteLinkCopied": "Link copied. Share it manually with the person you want to invite.",
   "inviteLinkCopyUnavailable": "Copy was unavailable. Select and copy the link above manually.",
   "invitationAlreadyRevoked": "The invitation was already revoked.",
+  "invitationRevokedNotice": "Invitation revoked.",
   "invitationAvailable": "This invitation is available. Confirm to join the household.",
   "invitationExpiredHelp": "This invitation has expired. Ask a household Admin for a new link.",
   "invitationRevokedHelp": "This invitation was revoked. Ask a household Admin for a new link.",

@@ -92,7 +92,7 @@ export function ItemLifecyclePanel({
             : isMutationOutcomeUnknown(cause)
               ? tr('item-detail:lifecycleOutcomeUncertain')
               : cause instanceof Error
-                ? `Change was not saved: ${localizedError(cause)}`
+                ? `${tr('item-detail:lifecycleChangeRejected')} ${localizedError(cause)}`
                 : tr('item-detail:lifecycleChangeRejected'),
         );
       }
