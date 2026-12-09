@@ -24,7 +24,7 @@ export function HomeSnapshotSection({
       </div>
       {snapshot.isPending ? (
         <p className="muted" role="status">
-          {tr('common:loadingLocations2')}
+          {tr('common:loadingLocations')}
         </p>
       ) : snapshot.isError ? (
         <Notice kind="error">

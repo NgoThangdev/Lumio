@@ -139,13 +139,28 @@ export function TripArchiveControl({
           {error && <Notice kind="error">{error}</Notice>}
           {blockingTripIds.length > 0 && (
             <ul className="trip-archive-blocking-list">
-              {blockingTripIds.map((tripIdValue) => (
+              {blockingTripIds.map((tripIdValue, index) => (
                 <li key={tripIdValue}>
                   <Link to={`${routeBase}/${tripIdValue}`}>
-                    {tr('shopping:openBlockingMoveTrip')}{' '}
                     {tripSummaries.find(
                       (candidate) => candidate.id === tripIdValue,
-                    )?.store ?? tripIdValue}
+                    )?.store ? (
+                      <>
+                        {tr('shopping:openBlockingMoveTrip')}{' '}
+                        {
+                          tripSummaries.find(
+                            (candidate) => candidate.id === tripIdValue,
+                          )?.store
+                        }
+                      </>
+                    ) : (
+                      tr(
+                        blockingTripIds.length === 1
+                          ? 'item-detail:openBlockingTrip'
+                          : 'item-detail:openBlockingTripNumbered',
+                        { number: index + 1 },
+                      )
+                    )}
                   </Link>
                 </li>
               ))}

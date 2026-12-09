@@ -131,7 +131,7 @@
   "defaultShoppingDate": "The default shopping date could not be loaded:",
   "purchaseAddsBackups": "The purchase adds backups. It leaves the current level or presence unchanged.",
   "stockCheckLoad": "The stock check could not load:",
-  "draftAlreadyHas": "This draft already has its first suggestions snapshot. A stock check cannot refresh that snapshot, so no recheck or re-import action is offered here.",
+  "draftAlreadyHas": "Suggestions reflect your stock when they were added to this draft.",
   "itemTracksUnopened": "This item tracks unopened stock by whole package count.",
   "itemSTracking": "This item’s tracking mode is unavailable. Refresh Inventory before saving a purchase.",
   "moveTripFinished": "Will move when this trip is finished",

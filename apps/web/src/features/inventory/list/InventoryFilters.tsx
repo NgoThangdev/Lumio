@@ -189,7 +189,7 @@ export function InventoryFilters({
             </div>
           ) : locations.isPending ? (
             <p className="muted" role="status">
-              {tr('common:loadingLocations2')}
+              {tr('common:loadingLocations')}
             </p>
           ) : locations.isError ? (
             <Notice kind="error">
@@ -210,7 +210,7 @@ export function InventoryFilters({
         .filter((result) => result.isError)
         .map((result, index) => (
           <Notice kind="error" key={index}>
-            {tr('inventory:catalogFilterLoad')} {result.error?.message}
+            {tr('inventory:catalogFilterLoad')} {localizedError(result.error)}
           </Notice>
         ))}
     </>
