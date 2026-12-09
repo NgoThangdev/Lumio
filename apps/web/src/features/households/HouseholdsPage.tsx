@@ -8,7 +8,7 @@ import { Doodle } from '../../shared/ui/Doodle';
 import { Button, Card, Notice } from '../../shared/ui/primitives';
 import { HouseholdSwipeCard } from './HouseholdSwipeCard';
 
-import { tr } from '../../shared/i18n';
+import i18n, { tr } from '../../shared/i18n';
 import { localizedError } from '../../shared/i18n';
 export function HouseholdsPage({
   onDeleteHousehold,
@@ -39,7 +39,10 @@ export function HouseholdsPage({
       : 'success';
   const create = useMutation({
     mutationFn: () =>
-      api<{ id: string; name: string }>('/households', 'POST', { name }),
+      api<{ id: string; name: string }>('/households', 'POST', {
+        name,
+        locale: i18n.resolvedLanguage === 'vi' ? 'vi' : 'en',
+      }),
     onSuccess: async (entry) => {
       await queryClient.invalidateQueries({ queryKey: keys.households });
       setName('');

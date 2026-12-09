@@ -26,9 +26,9 @@ If the register or sign-in request carries a well-formed session token, that old
 
 ## Create household
 
-`POST /api/households` with `{ name }` requires a session. `name` must be a non-blank string and is trimmed. The household and the caller's `ADMIN` membership are created together. Success is `201` `{ id, name }`.
+`POST /api/households` with `{ name, locale? }` requires a session. `name` must be a non-blank string and is trimmed. Optional `locale` accepts `vi` or `en` and defaults to `en` when omitted. The household, the caller's `ADMIN` membership, and the [default catalog](CATALOG_CONTRACT.md#default-catalog) are created in the same transaction. Success is `201` `{ id, name }`.
 
-Errors: `400` `Household name is required.`; `401` `Sign in to continue.`
+Errors: `400` `Household name is required.` or `INVALID_LOCALE`; `401` `Sign in to continue.`
 
 ## Readiness
 
@@ -42,5 +42,5 @@ Paths are under `apps/api/src`.
 - Sessions: `auth/auth.service.ts:21-23` (hash), `:83-99` (create, replace old), `:147-155` (expiry).
 - Auth routes, bodies and responses: `auth/auth.controller.ts:25-84`; `201` for `POST` and `200` for `GET` are the NestJS defaults.
 - Auth validation and errors: `auth/auth.service.ts:35-50` (`400`), `:119-121` (`409`), `:138-140` (`401` sign-in), `auth/session.guard.ts:23` (`401` session).
-- `POST /api/households`: `households/households.controller.ts:16-18,31-37`, `households/households.service.ts:591-602` (`name`, `400`, membership, response).
+- `POST /api/households`: `households/households.controller.ts:16-18,31-37`, `households/households.service.ts` (`name`, `locale`, errors, membership, catalog, response).
 - `GET /api/ready`: `app.controller.ts:26-48`.
