@@ -1,14 +1,10 @@
 import { request } from '@playwright/test';
+import { testDatabaseUrl } from './test-db';
 
-export const LOCAL_WEB_ORIGIN = 'http://127.0.0.1:5173';
+export const LOCAL_WEB_ORIGIN = 'http://127.0.0.1:5174';
 
 export async function verifyLocalTarget(): Promise<void> {
-  // Check consent before even creating a request context. Never write here.
-  if (process.env.LUMIO_E2E_ALLOW_LOCAL !== '1') {
-    throw new Error(
-      'E2E refused: set LUMIO_E2E_ALLOW_LOCAL=1 only after confirming the local API uses lumio_local.',
-    );
-  }
+  testDatabaseUrl();
 
   const probe = await request.newContext({ baseURL: LOCAL_WEB_ORIGIN });
   try {
@@ -28,10 +24,9 @@ export async function verifyLocalTarget(): Promise<void> {
     ) {
       throw new Error('GET /api/ready did not return { status: "ok" }');
     }
-    // The readiness contract exposes no database name. Operators must verify it.
   } catch (cause) {
     throw new Error(
-      `E2E refused: local readiness check failed at ${LOCAL_WEB_ORIGIN}/api/ready. Confirm the dev servers and lumio_local target.`,
+      `E2E refused: readiness check failed at ${LOCAL_WEB_ORIGIN}/api/ready. Confirm the isolated API on port 3100 and Vite proxy on port 5174 started successfully.`,
       { cause },
     );
   } finally {
