@@ -1,5 +1,9 @@
 import { Prisma } from '../generated/prisma/browser.js';
-import { assessItem, IntelligenceItem } from './stock-intelligence.js';
+import {
+  assessItem,
+  IntelligenceItem,
+  usageAfterModeChange,
+} from './stock-intelligence.js';
 
 const d = (value: string) => new Prisma.Decimal(value);
 const at = new Date('2026-10-09T03:00:00.000Z'); // 10:00 in Ho Chi Minh City
@@ -332,5 +336,29 @@ describe('quantity stock intelligence', () => {
     expect(wholeGap.suggestion?.reason).toContain(
       'Buy 1 box to meet or exceed the target of 2.',
     );
+  });
+});
+
+describe('mode-change prediction cutoff', () => {
+  it('excludes usage at or before the latest change and preserves unchanged items', () => {
+    const actions = [
+      { quantity: d('14'), createdAt: date('2026-10-01'), type: 'USE' },
+      { quantity: d('14'), createdAt: date('2026-10-08'), type: 'USE' },
+      { quantity: d('1'), createdAt: date('2026-10-09'), type: 'USE' },
+    ];
+    const input = item({ predictionEnabled: true, actions });
+    expect(usageAfterModeChange(actions)).toEqual(actions);
+    expect(usageAfterModeChange(actions, date('2026-10-08'))).toEqual([
+      actions[2],
+    ]);
+    expect(
+      assessItem(input, at, '2026-10-16').prediction.projectedNeed,
+    ).not.toBeNull();
+    const after = assessItem(
+      { ...input, modeChangedAt: date('2026-10-08') },
+      at,
+      '2026-10-16',
+    );
+    expect(after.prediction.projectedNeed).toBeNull();
   });
 });

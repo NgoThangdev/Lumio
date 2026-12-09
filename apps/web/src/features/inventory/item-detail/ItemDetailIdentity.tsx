@@ -13,7 +13,7 @@ export function ItemDetailIdentity({
     <div className="detail-intro">
       <div>
         <p className="eyebrow">{tr('item-detail:littlePartHome')}</p>
-        <h2 className="detail-title">{item.name}</h2>
+        <h1 className="detail-title">{item.name}</h1>
         {item.archivedAt && (
           <p className="muted">{tr('item-detail:archivedStockHistory')}</p>
         )}

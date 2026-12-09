@@ -26,4 +26,4 @@ These are Lumio maintenance choices for `apps/web`, not universal React rules or
 
 ## Verification decisions
 
-For a scoped change, inspect the shared worktree, run build, lint, `format:check`, `i18n:check` when locale files change, and `git diff --check`; browser-check affected flows and report unobserved states. The web workspace currently has no FE test framework or test script, and this guide does not choose one. Automated FE tests and a CI provider remain separate decisions based on the next useful coverage and deployment needs.
+For a scoped change, inspect the shared worktree, run build, lint, `format:check`, `i18n:check` when locale files change, and `git diff --check`; browser-check affected flows and report unobserved states. The web workspace currently has no FE test framework or test script, and this guide does not choose one. GitHub Actions (`.github/workflows/pr-checks.yml`) runs web lint, `i18n:check`, and build, plus API lint, test, and build, on pull requests to `develop` and `main`; it does not run `format:check` or e2e tests.

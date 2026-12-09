@@ -125,6 +125,13 @@ Set `VAPID_SUBJECT` to a real `mailto:` contact or public `https:` contact URL, 
 
 The real transport uses `web-push` with a 10-second request timeout and a 300-second push-service TTL. It passes VAPID details per request rather than setting global library state. Its payload contains only `title`, a generic `body`, and a same-origin relative `url`; it sends no stock counts or subscription secrets. Immediate item alerts link to `/households/:householdId/inventory/:itemId`. Digests link to `/attention`, where FE should fetch the current attention response across households.
 
+### Deep links and privacy
+
+- A notification grants no authorization. The opened route still goes through the session and household-membership guards, and the API rechecks access.
+- The service worker (`apps/web/public/sw.js`, `approvedAppUrl`) accepts only same-origin `/attention`, item (`/households/:householdId/inventory/:itemId`) and trip (`/households/:householdId/shopping/:tripId`) URLs and ignores anything else. A tap navigates and focuses an existing Lumio window when possible, otherwise opens a new one. Notification action buttons are not required.
+- The displayed notification text is generic and localized in the service worker; it never shows member emails, stock counts, or subscription data.
+- Sign-in preserves the protected path, query, and hash (`authReturnPath`), so a deep link survives authentication. An inaccessible household redirects to `/households`; an unreadable item shows an unavailable notice rather than unrelated content.
+
 A 2xx push-service response marks the delivery `ACCEPTED`, never read. Definite 408, 429, and 5xx responses are retryable. A 404 or 410 marks that delivery `FAILED` and removes only the exact subscription registration that was attempted; another device is unaffected. Other definite 4xx responses mark only that delivery `FAILED` without deleting the subscription. A network error without a response has an unknown acknowledgement and remains `CLAIMED`, later `UNKNOWN`, with no automatic resend. Response bodies, endpoints, and keys are never logged or stored on the delivery record.
 
 Configuring VAPID alone does not start automatic delivery. The scheduler remains off unless explicitly enabled with the configuration below. There is no public dispatch route. The isolated manual Rice device smoke was accepted by the push service and its browser display and tap-through were verified; this does not verify automatic delivery.

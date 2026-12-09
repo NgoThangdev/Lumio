@@ -51,7 +51,12 @@ export function InventoryInsights({
             <p className="eyebrow">{tr('common:shoppingSuggestions')}</p>
             <h2>
               {data
-                ? `${data.suggestions.length} ${tr(data.suggestions.length === 1 ? 'common:item' : 'common:items')} suggested`
+                ? tr(
+                    data.suggestions.length === 1
+                      ? 'inventory:itemsSuggestedOne'
+                      : 'inventory:itemsSuggestedOther',
+                    { amount: data.suggestions.length },
+                  )
                 : '—'}
             </h2>
           </div>
@@ -71,7 +76,9 @@ export function InventoryInsights({
           </p>
         )}
         {isPending ? (
-          <p className="muted">{tr('common:loadingStockAssessment')}</p>
+          <p className="muted" role="status">
+            {tr('common:loadingStockAssessment')}
+          </p>
         ) : error ? (
           <Notice kind="error">{localizedError(error)}</Notice>
         ) : data?.suggestions.length === 0 ? (

@@ -1,8 +1,7 @@
-﻿import { useEffect, useState } from 'react';
+﻿import { useMemo, useState, type SetStateAction } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useHousehold } from '@/shared/household/HouseholdContext';
-import { api } from '../../shared/api/client';
 import { keys } from '../../shared/api/keys';
 import { Notice } from '../../shared/ui/primitives';
 import {
@@ -23,6 +22,8 @@ import { useShoppingTripMutations } from './useShoppingTripMutations';
 import { createShoppingEntryActions } from './shoppingEntryActionHandlers';
 import { useShoppingFinishActions } from './useShoppingFinishActions';
 import type { PurchaseDraft, Trip } from './shoppingTypes';
+
+const NO_EDITS: Record<string, PurchaseDraft> = {};
 
 export function ShoppingPage() {
   const householdId = useHousehold().id;
@@ -48,7 +49,11 @@ export function ShoppingPage() {
       ? plannedDateFromCycle(shoppingSettings.data.defaultShoppingCycleDays)
       : '');
   const [manualItemId, setManualItemId] = useState('');
-  const [drafts, setDrafts] = useState<Record<string, PurchaseDraft>>({});
+  // Only the entries the shopper edited are kept; every other draft follows the latest trip read.
+  const [draftEdits, setDraftEdits] = useState<{
+    tripId: string | null;
+    entries: Record<string, PurchaseDraft>;
+  }>({ tripId: null, entries: {} });
   const [moveDestinationByEntry, setMoveDestinationByEntry] = useState<
     Record<string, string>
   >({});
@@ -56,6 +61,33 @@ export function ShoppingPage() {
     Set<string>
   >(() => new Set());
   const trip = tripQuery.data ?? null;
+  const serverDrafts = useMemo(
+    () => (trip ? createPurchaseDrafts(trip) : {}),
+    [trip],
+  );
+  const editedEntries =
+    trip && draftEdits.tripId === trip.id ? draftEdits.entries : NO_EDITS;
+  const drafts = useMemo(
+    () => ({ ...serverDrafts, ...editedEntries }),
+    [serverDrafts, editedEntries],
+  );
+  function setDrafts(action: SetStateAction<Record<string, PurchaseDraft>>) {
+    if (!trip) return;
+    setDraftEdits((current) => {
+      const currentEntries =
+        current.tripId === trip.id ? current.entries : NO_EDITS;
+      const next =
+        typeof action === 'function'
+          ? action({ ...serverDrafts, ...currentEntries })
+          : action;
+      const entries = Object.fromEntries(
+        Object.entries(next).filter(
+          ([entryId, draft]) => draft !== serverDrafts[entryId],
+        ),
+      );
+      return { tripId: trip.id, entries };
+    });
+  }
   const {
     busy,
     error,
@@ -68,13 +100,9 @@ export function ShoppingPage() {
     run,
   } = useShoppingActionFeedback(householdId);
 
-  useEffect(() => {
-    if (trip) setDrafts(createPurchaseDrafts(trip));
-  }, [trip?.id]);
-
   function showTrip(next: Trip) {
     queryClient.setQueryData(keys.trip(householdId, next.id), next);
-    setDrafts(createPurchaseDrafts(next));
+    setDraftEdits({ tripId: next.id, entries: {} });
     void navigate(`${routeBase}/${next.id}`);
   }
 
@@ -135,7 +163,7 @@ export function ShoppingPage() {
           className="primary quick-purchase-entry"
           to={`${routeBase}/quick-purchase`}
         >
-          <span aria-hidden="true">ï¼‹</span> {tr('shopping:quickPurchase')}{' '}
+          <span aria-hidden="true">+</span> {tr('shopping:quickPurchase')}{' '}
           <small>{tr('shopping:saveUnplannedPurchase')}</small>
         </Link>
       )}
@@ -168,7 +196,9 @@ export function ShoppingPage() {
       )}
       {tripId && tripQuery.isPending ? (
         <section className="card">
-          <p className="muted">{tr('common:loadingTrip')}</p>
+          <p className="muted" role="status">
+            {tr('common:loadingTrip')}
+          </p>
         </section>
       ) : tripId && tripQuery.isError ? (
         <Notice kind="error">{localizedError(tripQuery.error)}</Notice>
@@ -181,11 +211,6 @@ export function ShoppingPage() {
           store={store}
           plannedDate={plannedDate}
           busy={busy}
-          onOpen={(entry) =>
-            void run(async () =>
-              showTrip(await api<Trip>(`${base}/${entry.id}`)),
-            )
-          }
           onCreate={() =>
             void run(async () => {
               const created = await createTrip.mutateAsync({
@@ -196,7 +221,7 @@ export function ShoppingPage() {
               await queryClient.invalidateQueries({
                 queryKey: keys.trips(householdId),
               });
-              setNotice('Trip created.');
+              setNotice(tr('shopping:tripCreated'));
             })
           }
           onStoreChange={setStoreDraft}

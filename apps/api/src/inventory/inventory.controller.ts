@@ -159,6 +159,21 @@ export class InventoryController {
     );
   }
 
+  @Put(':itemId/tracking-mode')
+  changeTrackingMode(
+    @Req() request: AuthenticatedRequest,
+    @Param('householdId') householdId: string,
+    @Param('itemId') itemId: string,
+    @Body() body: Record<string, unknown>,
+  ) {
+    return this.lifecycle.changeTrackingMode(
+      request.actorId,
+      householdId,
+      itemId,
+      body,
+    );
+  }
+
   @Post(':itemId/archive')
   archive(
     @Req() request: AuthenticatedRequest,

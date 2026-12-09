@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, api } from '../../shared/api/client';
 import { keys } from '../../shared/api/keys';
@@ -95,9 +95,21 @@ function StockCheckEntry({
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [stockConflict, setStockConflict] = useState(false);
+  const [stockConflict, setStockConflict] = useState(entry.status === 'STALE');
 
-  useEffect(() => {
+  // Reset the form when the server revision or status changes (React's adjust-state-during-render pattern).
+  const [seenRevision, setSeenRevision] = useState({
+    stockRevision: entry.stockRevision,
+    status: entry.status,
+  });
+  if (
+    seenRevision.stockRevision !== entry.stockRevision ||
+    seenRevision.status !== entry.status
+  ) {
+    setSeenRevision({
+      stockRevision: entry.stockRevision,
+      status: entry.status,
+    });
     setQuantity(entry.trackingMode === 'QUANTITY' ? entry.stock.quantity : '');
     setCurrentLevel(
       entry.trackingMode !== 'QUANTITY' ? (entry.stock.currentLevel ?? '') : '',
@@ -115,7 +127,7 @@ function StockCheckEntry({
     setBatchDetailRequired(false);
     setStockConflict(entry.status === 'STALE');
     if (entry.status === 'STALE') setNotice('');
-  }, [entry.stockRevision, entry.status]);
+  }
 
   async function save(
     decision: 'CONFIRM' | 'CORRECT',

@@ -57,7 +57,9 @@ export function HouseholdsPage({
       {routeNotice && <Notice kind={routeNoticeKind}>{routeNotice}</Notice>}
       {households.isPending ? (
         <Card>
-          <p className="muted">{tr('common:loadingHouseholds')}</p>
+          <p className="muted" role="status">
+            {tr('common:loadingHouseholds')}
+          </p>
         </Card>
       ) : households.isError ? (
         <Notice kind="error">{localizedError(households.error)}</Notice>

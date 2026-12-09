@@ -123,7 +123,7 @@ export function HouseholdMembersPage({ user }: { user: User }) {
       setRevokeTargetId(null);
       setNotice(
         result.revoked
-          ? 'Invitation revoked.'
+          ? tr('households:invitationRevokedNotice')
           : tr('households:invitationAlreadyRevoked'),
       );
       await refreshList('invitations');
@@ -146,7 +146,7 @@ export function HouseholdMembersPage({ user }: { user: User }) {
     try {
       await api<{ removed: true }>(`${base}/members/${id}`, 'DELETE');
       setRemoveTargetId(null);
-      setNotice('Member removed.');
+      setNotice(tr('households:memberRemoved'));
       await queryClient.invalidateQueries({ queryKey: keys.households });
       if (id === user.id) {
         void navigate('/households', { replace: true });

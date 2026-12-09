@@ -43,7 +43,6 @@
   --brand-strong: #395b40;
   --brand-soft: #e5eedf;
   --brand-soft-hover: #e1ead7;
-  --brand-border: #e0e8d7;
   --border: #e6e8df;
   --border-control: #858b82;
   --border-subtle: rgba(230, 232, 223, 0.55);
@@ -51,6 +50,10 @@
   --control-placeholder: #67736c;
   --icon-muted: #7d877a;
   --shadow: 0 8px 30px rgba(65, 73, 45, 0.045);
+  --shadow-nav: 0 -3px 20px rgba(50, 65, 40, 0.03);
+  --shadow-raised: 0 6px 24px rgba(65, 73, 45, 0.09);
+  --shadow-control: 0 2px 10px rgba(65, 73, 45, 0.025);
+  --scrim: rgba(21, 32, 25, 0.7);
   --status-ok-fg: #42693f;
   --status-ok-bg: #eaf2e4;
   --status-low-fg: #8c631c;
@@ -73,7 +76,6 @@
   --status-stale-fg: #8b3e2c;
   --status-stale-bg: #fff0df;
   --status-expiring-fg: #9a601e;
-  --status-expiring-bg: #fffaf1;
   --status-expiring-border: #f1e0c8;
   --status-use-soon-border: #f1dfbc;
   --status-priority-fg: #945c23;
@@ -147,7 +149,6 @@
   --brand-strong: #b9d8b5;
   --brand-soft: #2d4533;
   --brand-soft-hover: #36513b;
-  --brand-border: #526b56;
   --border: #48594c;
   --border-control: #7b8d7f;
   --border-subtle: #3a4b3e;
@@ -155,6 +156,9 @@
   --control-placeholder: #b0beb3;
   --icon-muted: #b5c2b7;
   --shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+  --shadow-nav: 0 -3px 20px rgba(0, 0, 0, 0.3);
+  --shadow-raised: 0 6px 24px rgba(0, 0, 0, 0.35);
+  --shadow-control: 0 2px 10px rgba(0, 0, 0, 0.2);
   --status-ok-fg: #b6e4bb;
   --status-ok-bg: #24392a;
   --status-low-fg: #f2d68d;
@@ -177,7 +181,6 @@
   --status-stale-fg: #ffb39c;
   --status-stale-bg: #402b25;
   --status-expiring-fg: #ffc58e;
-  --status-expiring-bg: #3c3022;
   --status-expiring-border: #70583a;
   --status-use-soon-border: #70583a;
   --status-priority-fg: #ffc58e;
@@ -584,10 +587,6 @@ em {
   height: 126px;
   flex: 0 0 126px;
 }
-.workspace-heading-detail h1 {
-  font-size: 21px;
-  letter-spacing: -0.4px;
-}
 .workspace-heading-detail {
   margin-bottom: 4px;
 }
@@ -822,6 +821,20 @@ em {
   white-space: nowrap;
   border: 0;
 }
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 40;
+  padding: 12px 18px;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font-weight: 800;
+  transform: translateY(calc(-100% - 16px));
+}
+.skip-link:focus {
+  transform: none;
+}
 .home-page {
   display: grid;
   gap: 28px;
@@ -841,7 +854,7 @@ em {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
-  box-shadow: 0 -3px 20px rgba(50, 65, 40, 0.03);
+  box-shadow: var(--shadow-nav);
 }
 .home-nav a {
   flex-direction: column;
@@ -1227,11 +1240,19 @@ em {
 }
 .settings-jump-links {
   display: flex;
-  flex-wrap: wrap;
   gap: 8px;
-  margin: -4px 0 2px;
+  margin: -6px -4px 0;
+  padding: 6px 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.settings-jump-links::-webkit-scrollbar {
+  display: none;
 }
 .settings-jump-links a {
+  flex: 0 0 auto;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -1245,7 +1266,7 @@ em {
 }
 .settings-jump-links a:focus-visible,
 .settings-disclosure > summary:focus-visible {
-  outline: 3px solid var(--green);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 .settings-scope {
@@ -1386,6 +1407,92 @@ em {
 }
 .settings-disclosure-content > .muted {
   margin: 0;
+}
+/* Section cards placed in a disclosure lose their own frame; the summary names them. */
+.settings-disclosure-content > .card {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.settings-disclosure-content > .card > :is(h2, h3):first-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.settings-disclosure > summary::after {
+  content: '+';
+  flex: 0 0 auto;
+  margin-left: 12px;
+  font-size: 22px;
+  line-height: 1;
+}
+.settings-disclosure[open] > summary::after {
+  content: '−';
+}
+.settings-unit-default {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.settings-danger > summary {
+  color: var(--status-error-fg);
+}
+.appearance-choice {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+.appearance-choice legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 800;
+}
+.appearance-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-soft);
+}
+.appearance-option {
+  position: relative;
+  margin: 0;
+}
+.appearance-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.appearance-option span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: var(--green-deep);
+  font-weight: 800;
+  text-align: center;
+}
+.appearance-option input:checked + span {
+  background: var(--green);
+  color: var(--text-on-brand);
+}
+.appearance-option input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 .settings-page > .card,
 .settings-scope,
@@ -1619,7 +1726,7 @@ em {
   font-size: 21px;
 }
 .inventory-row:hover {
-  box-shadow: 0 6px 24px rgba(65, 73, 45, 0.09);
+  box-shadow: var(--shadow-raised);
   border-color: var(--surface-row-hover-border);
 }
 .inventory-row .location-note {
@@ -1915,6 +2022,25 @@ summary::-webkit-details-marker {
 .action-body > :last-child {
   margin-bottom: 0;
 }
+.use-quantity-field {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.use-quantity-field label {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+.use-quantity-chip {
+  min-width: 44px;
+  min-height: 44px;
+}
+.state-level-actions:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
 details[open] > .action-summary .disclosure-arrow {
   transform: rotate(180deg);
 }
@@ -2174,6 +2300,12 @@ details[open] > .action-summary .disclosure-arrow {
 }
 .entry-summary-meta .eyebrow {
   margin: 0;
+}
+.entry-summary-quantity {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 .entry-decision-status {
   border-radius: 12px;
@@ -2516,9 +2648,6 @@ details[open] > .action-summary .disclosure-arrow {
     line-height: 1.15;
     margin: 0;
   }
-  .workspace-heading-detail h1 {
-    font-size: 20px;
-  }
   .workspace-heading-detail .secondary {
     font-size: 13px;
     padding: 12px 15px;
@@ -2557,7 +2686,7 @@ details[open] > .action-summary .disclosure-arrow {
     padding: 5px 12px calc(5px + env(safe-area-inset-bottom));
     background: var(--surface-nav);
     border-top: 1px solid var(--border);
-    box-shadow: 0 -3px 20px rgba(50, 65, 40, 0.03);
+    box-shadow: var(--shadow-nav);
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 4px;
@@ -3069,7 +3198,7 @@ details[open] > .action-summary .disclosure-arrow {
   border-radius: 33px;
   border-color: var(--border-control);
   background: var(--surface-control);
-  box-shadow: 0 2px 10px rgba(65, 73, 45, 0.025);
+  box-shadow: var(--shadow-control);
 }
 .inventory-search .inventory-search-icon {
   position: absolute;
@@ -3265,7 +3394,7 @@ details[open] > .action-summary .disclosure-arrow {
     justify-content: center;
     padding: calc(10px + env(safe-area-inset-top)) 10px
       calc(10px + env(safe-area-inset-bottom));
-    background: rgba(21, 32, 25, 0.7);
+    background: var(--scrim);
   }
   .inventory-add-dialog-content {
     width: min(100%, 560px);
@@ -3675,12 +3804,12 @@ details[open] > .action-summary .disclosure-arrow {
   font-weight: 800;
 }
 .swipe-reveal-archive {
-  background: #2f9e59;
-  color: #fff;
+  background: var(--green);
+  color: var(--text-on-brand);
 }
 .swipe-reveal-archive:hover:not(:disabled) {
-  background: #27834a;
-  color: #fff;
+  background: var(--green-deep);
+  color: var(--text-on-brand);
 }
 .swipe-reveal-delete {
   background: var(--status-error-bg);
@@ -3814,4 +3943,42 @@ details[open] > .action-summary .disclosure-arrow {
   .swipe-reveal-main {
     transition: none;
   }
+}
+
+/* Touch, typography and dialog refinements. */
+button,
+a,
+summary,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+/* Plain disclosure summaries get a 44px target; classed summaries keep their own sizing. */
+:where(details > summary) {
+  min-height: 44px;
+  padding-block: 10px;
+  box-sizing: border-box;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+.count,
+.stock-amount,
+.stock-summary,
+.inventory-amount,
+.inventory-group-count,
+.home-attention-stock,
+.home-snapshot-row,
+.home-trip-copy,
+.stock-check-progress,
+.location-check-progress,
+.location-check-stock {
+  font-variant-numeric: tabular-nums;
+}
+.inventory-lifecycle-dialog,
+.household-delete-dialog {
+  overscroll-behavior: contain;
 }

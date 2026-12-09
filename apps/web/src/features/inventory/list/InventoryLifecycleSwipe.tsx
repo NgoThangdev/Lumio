@@ -308,10 +308,15 @@ export function InventoryLifecycleSwipe({
             {error && <Notice kind="error">{error}</Notice>}
             {blockingTrips.length > 0 && (
               <ul>
-                {blockingTrips.map((tripId) => (
+                {blockingTrips.map((tripId, index) => (
                   <li key={tripId}>
                     <Link to={`/households/${householdId}/shopping/${tripId}`}>
-                      {tr('item-detail:openBlockingTrip')} {tripId}
+                      {tr(
+                        blockingTrips.length === 1
+                          ? 'item-detail:openBlockingTrip'
+                          : 'item-detail:openBlockingTripNumbered',
+                        { number: index + 1 },
+                      )}
                     </Link>
                   </li>
                 ))}

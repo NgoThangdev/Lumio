@@ -402,3 +402,89 @@ vi.mock('../households/active-household.js', () => ({
   checkActiveHousehold: vi.fn(),
   requireActiveHousehold: vi.fn(),
 }));
+
+describe('Shopping trip entry counts', () => {
+  const entries = [
+    { tripId: 'a', priority: 'MUST_BUY', status: 'PENDING' },
+    { tripId: 'a', priority: 'MUST_BUY', status: 'PURCHASED' },
+    { tripId: 'a', priority: 'MUST_BUY', status: 'SKIPPED' },
+    { tripId: 'a', priority: 'OPTIONAL', status: 'MOVED' },
+    { tripId: 'b', priority: 'SHOULD_BUY', status: 'PENDING' },
+    { tripId: 'unlisted', priority: 'MUST_BUY', status: 'PENDING' },
+  ];
+
+  it.each(['list', 'listArchived'] as const)(
+    '%s counts every status by priority per trip with one query',
+    async (method) => {
+      const groupBy = vi.fn(
+        async ({ where }: { where: { tripId: { in: string[] } } }) => {
+          const groups = new Map<
+            string,
+            { tripId: string; priority: string; _count: { _all: number } }
+          >();
+          for (const { tripId, priority } of entries) {
+            if (!where.tripId.in.includes(tripId)) continue;
+            const key = `${tripId}:${priority}`;
+            const group = groups.get(key) ?? {
+              tripId,
+              priority,
+              _count: { _all: 0 },
+            };
+            group._count._all += 1;
+            groups.set(key, group);
+          }
+          return [...groups.values()];
+        },
+      );
+      const tx = {
+        $queryRaw: vi
+          .fn()
+          .mockResolvedValue([{ id: 'house', deletionRequestId: null }]),
+        membership: {
+          findUnique: vi.fn().mockResolvedValue({ role: 'MEMBER' }),
+        },
+        shoppingTrip: {
+          findMany: vi.fn().mockResolvedValue([
+            { id: 'a', _count: { entries: 4 } },
+            { id: 'b', _count: { entries: 1 } },
+            { id: 'empty', _count: { entries: 0 } },
+          ]),
+        },
+        shoppingEntry: { groupBy },
+      };
+      const prisma = {
+        $transaction: (callback: (client: typeof tx) => unknown) =>
+          callback(tx),
+      };
+      const service = new ShoppingService(
+        prisma as never,
+        {} as never,
+        {} as never,
+        {} as never,
+      );
+
+      await expect(service[method]('actor', 'house')).resolves.toEqual([
+        {
+          id: 'a',
+          _count: { entries: 4 },
+          entryCounts: { MUST_BUY: 3, SHOULD_BUY: 0, OPTIONAL: 1 },
+        },
+        {
+          id: 'b',
+          _count: { entries: 1 },
+          entryCounts: { MUST_BUY: 0, SHOULD_BUY: 1, OPTIONAL: 0 },
+        },
+        {
+          id: 'empty',
+          _count: { entries: 0 },
+          entryCounts: { MUST_BUY: 0, SHOULD_BUY: 0, OPTIONAL: 0 },
+        },
+      ]);
+      expect(groupBy).toHaveBeenCalledExactlyOnceWith({
+        by: ['tripId', 'priority'],
+        where: { tripId: { in: ['a', 'b', 'empty'] } },
+        _count: { _all: true },
+      });
+    },
+  );
+});

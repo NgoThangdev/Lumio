@@ -31,11 +31,16 @@
   "stockUnavailable": "Stock unavailable",
   "undone": "Undone",
   "unknownMember": "Unknown member",
-  "inventoryResponseMissing": "API response did not include the queried Inventory data.",
   "locationGroupsMissing": "API response did not include Inventory location groups.",
   "reversalRecorded": "Reversal recorded",
   "shoppingTripCompleted": "Shopping trip completed",
   "stockObservationUpdated": "Stock observation updated",
-  "searchItemPrompt": "Search for an item...",
-  "searchInventory": "Search inventory"
+  "searchItemPrompt": "Search for an item…",
+  "searchInventory": "Search inventory",
+  "mustBuyItem": "{{count}} Must buy item",
+  "mustBuyItems": "{{count}} Must buy items",
+  "shouldBuyItem": "{{count}} Should buy item",
+  "shouldBuyItems": "{{count}} Should buy items",
+  "attentionItem": "{{count}} item needs attention",
+  "attentionItems": "{{count}} items need attention"
 }

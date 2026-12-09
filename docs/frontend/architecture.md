@@ -24,7 +24,7 @@ Contributor rules for the current frontend are in [frontend conventions](convent
 | Item Detail    | `features/inventory/item-detail/` owns route data and identity, stock summary, assessment, history, management, lifecycle (Archive/Restore and Admin-only permanent deletion for eligible archived items), quantity/opened/state actions, Undo, and configuration. Action eligibility and stock rules remain server-sourced. |
 | Shopping       | `ShoppingPage` owns route composition and coordinates focused query/mutation hooks, draft state, and presentation modules. The stock-check panel and Quick Purchase remain separate flow owners within the Shopping feature.                                                                                                 |
 | Check Location | `features/inventory/location-check/` owns `LocationStockCheckPage` location route/query scope, API order, progress and navigation; cards compose stock summaries, decisions, correction forms, and the API-provided batch editor. The decision hook owns per-item drafts and revision-aware Confirm/Correct state.           |
-| Settings       | `SettingsPage` owns section order and household selection context. Account preferences, browser Push, appearance/language, offline status, sign-out, household defaults, and catalog/category controls are composed from focused sections with their own scope and permissions.                                              |
+| Settings       | `SettingsPage` owns section order and household selection context. Account preferences, browser Push, appearance/language, offline status, sign-out, household name and defaults, household deletion and pending deletions, and catalog/category controls are composed from focused sections with their own scope and permissions. |
 
 These are code ownership boundaries, not new product or authorization rules. Prefer feature-local orchestration when refresh/error semantics differ; move code to `shared` only when multiple features use the same behavior with the same semantics.
 
@@ -42,6 +42,7 @@ These are code ownership boundaries, not new product or authorization rules. Pre
 | `/households/:householdId/shopping`                    | Shopping trips                              |
 | `/households/:householdId/shopping/:tripId`            | Trip detail and checklist                   |
 | `/households/:householdId/shopping/quick-purchase`     | Quick Purchase                              |
+| `/households/:householdId/shopping/archived`           | Archived shopping trips                     |
 | `/settings`, `/attention`                              | Preferences and cross-household attention   |
 
 `/households/:householdId` redirects to Home. Protected routes verify the session and household membership before rendering their feature route. A notification deep link still passes through those guards. `/invite/:secret` remains a public read-only preview; its route passes session identity to the feature, which accepts only after an explicit user action.

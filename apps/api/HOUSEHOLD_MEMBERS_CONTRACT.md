@@ -43,4 +43,4 @@ FE may prepend its own origin and let the Admin manually copy/share the link. Lu
 
 `DELETE /api/households/:householdId/members/:userId` requires a household Admin and returns `200 { "removed": true }`. Missing members return `404 MEMBER_NOT_FOUND`. Removing the last Admin returns `409 LAST_ADMIN`, including self-removal. Concurrent removals serialize on the household row so the last Admin remains. Admin status in one household grants no management rights in another; a missing session returns `401`, and a non-Admin returns `403 HOUSEHOLD_ADMIN_REQUIRED`.
 
-The invitation and membership tables already contain the required fields. This slice adds no migration. FE still needs to build the link-sharing, preview/sign-in/accept, and member settings screens; browser integration has not been verified by the API tests.
+The invitation and membership tables already contain the required fields. This slice adds no migration.

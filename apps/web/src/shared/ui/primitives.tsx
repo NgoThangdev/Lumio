@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
 import { Doodle, type IllustrationKey } from './Doodle';
-import { tr, type TranslationKey } from '../i18n';
+import { tr } from '../i18n';
 
 export { ExplanationText } from './ExplanationText';
 export { hasExplanationTranslation } from './ExplanationText';
@@ -37,7 +37,7 @@ export function Notice({
       className={`message ${kind}`}
       role={kind === 'error' ? 'alert' : 'status'}
     >
-      {typeof children === 'string' ? tr(children as TranslationKey) : children}
+      {children}
     </div>
   );
 }

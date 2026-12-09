@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import type { Household } from '@/shared/api/types';
 import { Doodle } from '@/shared/ui/Doodle';
 import { SwipeReveal } from '@/shared/ui/SwipeReveal';
@@ -11,13 +11,12 @@ export function HouseholdSwipeCard({
   household: Household;
   onDelete: (household: Household) => void;
 }) {
-  const navigate = useNavigate();
   const isAdmin = household.role === 'ADMIN';
   const row = (
-    <button
+    <Link
       className="row household-row-select"
-      type="button"
-      onClick={() => navigate(`/households/${household.id}/home`)}
+      to={`/households/${household.id}/home`}
+      draggable={false}
     >
       <Doodle kind="household" className="household-row-doodle" />
       <span className="item-identity">
@@ -25,7 +24,7 @@ export function HouseholdSwipeCard({
         <small>{isAdmin ? tr('common:admin') : tr('common:member')}</small>
       </span>
       <span aria-hidden="true">→</span>
-    </button>
+    </Link>
   );
 
   if (!isAdmin) return row;

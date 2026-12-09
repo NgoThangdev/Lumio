@@ -73,11 +73,11 @@ export function ItemLifecyclePanel({
       setPreferredId(saved.preferredRestockLocationId ?? '');
       const action =
         method === 'PATCH'
-          ? 'Changes saved'
+          ? tr('item-detail:changesSaved')
           : path.endsWith('/archive')
-            ? 'Item archived'
-            : 'Item restored';
-      setNotice(`${action}.`);
+            ? tr('item-detail:itemArchived')
+            : tr('item-detail:itemRestored');
+      setNotice(action);
       if (!(await refreshItemLifecycle(queryClient, householdId, item.id))) {
         setError(tr('item-detail:lifecycleSavedRefreshWarning'));
       }
@@ -92,7 +92,7 @@ export function ItemLifecyclePanel({
             : isMutationOutcomeUnknown(cause)
               ? tr('item-detail:lifecycleOutcomeUncertain')
               : cause instanceof Error
-                ? `Change was not saved: ${localizedError(cause)}`
+                ? `${tr('item-detail:lifecycleChangeRejected')} ${localizedError(cause)}`
                 : tr('item-detail:lifecycleChangeRejected'),
         );
       }
@@ -242,10 +242,15 @@ export function ItemLifecyclePanel({
       {error && <Notice kind="error">{error}</Notice>}
       {blockers.length > 0 && (
         <ul>
-          {blockers.map((tripId) => (
+          {blockers.map((tripId, index) => (
             <li key={tripId}>
               <Link to={`/households/${householdId}/shopping/${tripId}`}>
-                {tr('item-detail:openBlockingTrip')} {tripId}
+                {tr(
+                  blockers.length === 1
+                    ? 'item-detail:openBlockingTrip'
+                    : 'item-detail:openBlockingTripNumbered',
+                  { number: index + 1 },
+                )}
               </Link>
             </li>
           ))}

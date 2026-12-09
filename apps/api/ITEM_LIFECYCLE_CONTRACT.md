@@ -23,3 +23,41 @@ Archive checks all `DRAFT` and `SHOPPING` trip entries, including Purchased, Ski
 Deletion is allowed only for an archived item with no ShoppingEntry of any status or trip state, no trip/location stock check, no Undo, and no stock action after creation. The one `INITIAL_STOCK` action with its initial batch/allocation or one `INITIALIZE` state action is permitted. Metadata edits and Archive/Restore change records are permitted. Deletion removes only this item's permitted actions, allocations, batch, tag links, change records, item-specific notification intents, and item row. Any digest snapshot containing the item is scrubbed in the same transaction while retaining other items and households. Category, Location, Tag, Household, User, other items, and Shopping Trips are never deleted or rewritten.
 
 Errors: `400 INVALID_DELETE_CONFIRMATION` (missing/extra/wrongly typed request field), `400 DELETE_NAME_MISMATCH`, `403 HOUSEHOLD_ADMIN_REQUIRED`, `404 ITEM_NOT_FOUND` (including a foreign-household item), `409 ITEM_NOT_ARCHIVED`, `409 ITEM_HAS_SHOPPING_ENTRY`, `409 ITEM_HAS_STOCK_CHECK`, `409 ITEM_HAS_UNDO`, `409 ITEM_HAS_STOCK_ACTION`, `409 ITEM_HAS_UNEXPECTED_STOCK_PROVENANCE`, `409 ITEM_NOTIFICATION_IN_FLIGHT`, or `409 ITEM_REFERENCE_CHANGED` (a concurrent foreign-key reference appeared). The conflict check order is ShoppingEntry, stock check, Undo, stock action, unexpected provenance, then in-flight notification. Each failure leaves the archived item and all its data intact. An in-flight delivery is a transient conflict; retry after it resolves. A second DELETE after success returns `404`. Notification candidate insertion and immediate delivery take compatible item locks so a successful deletion cannot be followed by a stale item-specific intent or send.
+
+
+## Tracking mode change
+
+`PUT /:itemId/tracking-mode` is Admin-only. It returns `200` with the same item detail as GET, including `stockRevision`. All mutations, the item row lock, the change record, and the response detail read run in one transaction. The session supplies the actor.
+
+Every body requires `targetMode` (`QUANTITY`, `FIVE_LEVEL`, or `PRESENCE_BACKUP`) and `expectedStockRevision` (non-negative integer from the latest detail). Additional fields depend on the current and target mode:
+
+| From ? To | Additional body fields | Result |
+|---|---|---|
+| QUANTITY ? FIVE_LEVEL | `currentLevel`, `backupCount` | Set the level and backups; clear presence; zero all remaining batches. |
+| QUANTITY ? PRESENCE_BACKUP | `isPresent`, `backupCount` | Set presence and backups; clear level; zero all remaining batches. |
+| FIVE_LEVEL ? PRESENCE_BACKUP | None | EMPTY becomes absent; every other level becomes present. Clear level and retain backups. |
+| PRESENCE_BACKUP ? FIVE_LEVEL | `currentLevel` | Set level, clear presence, retain backups. |
+| Either state mode ? QUANTITY | `quantity`; optional `primaryUnit`, `expiryDate`, `locationId` | Create one unopened batch for positive stock; clear level/presence and set backups to zero. |
+
+Levels are `EMPTY`, `QUARTER`, `HALF`, `THREE_QUARTERS`, `FULL`. Presence is a boolean. Backups are a numeric integer from 0 through 2147483647. Quantity follows Add Item: positive decimal **string**, at most six fractional digits and at most `999999999999.999999`, or exactly `"0"`. Zero creates no batch and cannot have an expiry date. Expiry is a valid `YYYY-MM-DD` calendar date (null/empty means none). A supplied unit is trimmed and must be nonempty. A supplied location must be a nonempty ID in the household; omitted location means an unlocated batch. No `INITIAL_STOCK` or other inventory action is created.
+
+All fields not applicable to the transition are rejected. Other configuration stays untouched, including thresholds, level rules, opened tracking, secondary units/conversions, and configured locations. Changing `primaryUnit` does not convert existing thresholds; they retain their numeric values.
+
+Validation order and errors:
+
+1. Session (`401`), Admin/active household authorization (existing `403 HOUSEHOLD_ADMIN_REQUIRED`, household-not-found/pending-deletion errors).
+2. Request shape: unknown fields, invalid target, or missing/invalid revision ? `400 INVALID_TRACKING_MODE_CHANGE`.
+3. Lock the item; missing/foreign item ? `404 ITEM_NOT_FOUND`.
+4. Archived ? `409 ITEM_ARCHIVED`.
+5. Revision mismatch ? `409 STOCK_CHANGED`.
+6. Same mode ? `409` with message `This action would not change stock state.` (existing state no-op error).
+7. Any DRAFT/SHOPPING entry ? `409 { "code": "ACTIVE_TRIP_ENTRY", "tripIds": [...] }`, distinct sorted IDs, exactly like Archive, regardless of entry decision.
+8. Transition fields/types ? `400 INVALID_TRACKING_MODE_CHANGE`; positive-quantity decimal errors reuse Add Item/Restock messages; missing/foreign location ? `400 LOCATION_NOT_IN_HOUSEHOLD`.
+
+Each successful change increments `stockRevision` once and appends `InventoryItemChange` with `kind: "MODE_CHANGE"`, household/item/actor IDs and timestamp. `before` contains `{ trackingMode, currentLevel, isPresent, backupCount, primaryUnit, batches }`. When leaving QUANTITY, `batches` snapshots every non-zero batch as `{ id, quantity, expiryDate, locationId, openedAt }` (decimal string and ISO date/time strings or null); otherwise it is empty. Batch rows remain, with quantity set to zero; historical action allocations are not stock balances and stay untouched. `after` contains the new mode state and primary unit; for QUANTITY it also includes `quantity` and `batchId` (null for zero). No InventoryAction, InventoryStateAction, or Undo is created. This mode change is final and cannot be undone.
+
+Old Undo windows are invalid: while the mode differs they fail the existing supported-mode check (`UNDO_UNSUPPORTED`); after switching back they fail the revision check (`UNDO_STOCK_CHANGED`). Checked (non-pending) trip/location stock checks display `STALE` when their saved revision differs, as before. Pending checks keep their existing behavior: they show current stock in the new mode and are submitted against the current revision. Submissions with a pre-change revision fail `409 STOCK_CHANGED`; refreshing allows a new check against current stock. Location checks are still subject to location association and may leave the old location list after a mode change.
+
+Stock intelligence and prediction use only usage with `createdAt` strictly greater than the latest `MODE_CHANGE.createdAt`, in addition to existing rolling-window and undone-action rules. A single grouped maximum query supplies cutoffs for household assessments (including the assessment used by detail); items without mode changes retain prior behavior. History remains readable.
+
+Permanent deletion rules are unchanged: change kinds themselves do not block deletion, but retained batches/initial actions must still satisfy the existing mode-specific provenance checks. A mode change does not guarantee eligibility.

@@ -1,4 +1,7 @@
 {
+  "chooseItemUse": "Choose an item to use.",
+  "chooseItemRestock": "Choose an item to restock.",
+  "clearIntent": "Clear action",
   "overrideStockDefaults": "Override stock defaults for this item",
   "overrideStockDefaultsHint": "Leave a field blank to copy the compatible household or category default. These choices affect this item only.",
   "lumioSStock": "(from Lumio's stock assessment)",
@@ -25,10 +28,13 @@
   "checkLocationHint": "Open a stock checklist for a location. The Location filter above only changes this list.",
   "noCheckLocations": "No locations are available for a stock check yet.",
   "closeAddItem": "Close Add Item",
+  "chooseCategoryAndLocationToContinue": "Choose a category and a location to continue.",
+  "chooseCategoryToContinue": "Choose a category to continue.",
+  "chooseLocationToContinue": "Choose a location to continue.",
   "chooseCategory": "Choose a category",
   "choosePlaceStarting": "Choose its place and starting stock. Everything is saved together.",
   "clearLocation": "Clear location",
-  "expiring": "EXPIRING",
+  "expiring": "Expiring",
   "expiring2": "Expiring",
   "filterLow": "Low",
   "fiveLevels": "Five levels",
@@ -112,5 +118,7 @@
   "rowArchiveStillActive": "The item is still active. Review its current state before choosing Archive again.",
   "rowDeleted": "{{name}} was permanently deleted.",
   "rowDeleteReconciled": "{{name}} is no longer available; checking Item Detail and Archived Items confirmed the result.",
-  "lifecycleRefreshWarning": "Some views could not refresh. Reload Inventory or Home to verify."
+  "lifecycleRefreshWarning": "Some views could not refresh. Reload Inventory or Home to verify.",
+  "itemsSuggestedOne": "{{amount}} item suggested",
+  "itemsSuggestedOther": "{{amount}} items suggested"
 }

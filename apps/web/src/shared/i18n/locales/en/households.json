@@ -43,6 +43,7 @@
   "inviteLinkCopied": "Link copied. Share it manually with the person you want to invite.",
   "inviteLinkCopyUnavailable": "Copy was unavailable. Select and copy the link above manually.",
   "invitationAlreadyRevoked": "The invitation was already revoked.",
+  "invitationRevokedNotice": "Invitation revoked.",
   "invitationAvailable": "This invitation is available. Confirm to join the household.",
   "invitationExpiredHelp": "This invitation has expired. Ask a household Admin for a new link.",
   "invitationRevokedHelp": "This invitation was revoked. Ask a household Admin for a new link.",
@@ -53,5 +54,6 @@
   "invitationAcceptFailed": "We could not accept this invitation. Check its status or ask a household Admin for help.",
   "invitationAcceptUncertain": "The result is uncertain. Check your household list before trying again.",
   "invitationCouldNotAccept": "The invitation could not be accepted.",
-  "householdExample": "e.g. Our home"
+  "householdExample": "e.g. Our home",
+  "memberRemoved": "Member removed."
 }

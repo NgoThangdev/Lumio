@@ -29,7 +29,7 @@ export function AddItemForm({
           form.householdDefaults.isError
         ? tr('inventory:categoriesLocationsLoad')
         : !form.categoryId || !form.locationId
-          ? `Choose ${!form.categoryId && !form.locationId ? 'a category and a location' : !form.categoryId ? 'a category' : 'a location'} to continue. ${household.role === 'ADMIN' ? tr('inventory:ifThereOptions') : tr('inventory:askHouseholdAdmin')}`
+          ? `${tr(!form.categoryId && !form.locationId ? 'inventory:chooseCategoryAndLocationToContinue' : !form.categoryId ? 'inventory:chooseCategoryToContinue' : 'inventory:chooseLocationToContinue')} ${household.role === 'ADMIN' ? tr('inventory:ifThereOptions') : tr('inventory:askHouseholdAdmin')}`
           : tr('inventory:readyCheckDetails');
 
   return (

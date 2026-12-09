@@ -8,7 +8,13 @@ export function createPurchaseDrafts(
     trip.entries.map((entry) => [
       entry.id,
       {
-        quantity: entry.actualQuantity ?? '',
+        quantity:
+          entry.actualQuantity ??
+          (entry.item.trackingMode === 'QUANTITY' &&
+          !entry.item.openedTrackingEnabled &&
+          entry.suggestedQuantity !== null
+            ? String(entry.suggestedQuantity)
+            : ''),
         expiryDate: entry.expiryDate?.slice(0, 10) ?? '',
         purchaseDate:
           entry.purchaseDate?.slice(0, 10) ?? plannedDateFromCycle(0),
