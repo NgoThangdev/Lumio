@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ApiError,
@@ -55,10 +55,18 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
     queryFn: () => api<NotificationPreferences>('/me/notification-preferences'),
   });
   const [draft, setDraft] = useState<NotificationPreferences | null>(null);
-  const [quietHoursEnabled, setQuietHoursEnabled] = useState(false);
-  const [quietHoursDraft, setQuietHoursDraft] = useState(() =>
-    createQuietHoursDraft(null),
-  );
+  const [quietHoursEnabledDraft, setQuietHoursEnabledDraft] = useState<
+    boolean | null
+  >(null);
+  const [quietHoursDraftState, setQuietHoursDraftState] = useState<{
+    start: string;
+    end: string;
+  } | null>(null);
+  const form = draft ?? preferences.data ?? null;
+  const quietHoursEnabled =
+    quietHoursEnabledDraft ?? (form?.quietHours !== null && form !== null);
+  const quietHoursDraft =
+    quietHoursDraftState ?? createQuietHoursDraft(form?.quietHours ?? null);
   const quietStartInput = useRef<HTMLInputElement>(null);
   const quietEndInput = useRef<HTMLInputElement>(null);
   const [saved, setSaved] = useState(false);
@@ -77,31 +85,24 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
       ),
     onSuccess: (result) => {
       queryClient.setQueryData(preferenceKey, result);
-      setDraft(result);
-      setQuietHoursEnabled(result.quietHours !== null);
-      setQuietHoursDraft(createQuietHoursDraft(result.quietHours));
+      setDraft(null);
+      setQuietHoursEnabledDraft(null);
+      setQuietHoursDraftState(null);
       setSaved(true);
     },
   });
 
-  useEffect(() => {
-    if (!preferences.data) return;
-    setDraft(preferences.data);
-    setQuietHoursEnabled(preferences.data.quietHours !== null);
-    setQuietHoursDraft(createQuietHoursDraft(preferences.data.quietHours));
-  }, [preferences.data]);
-
   async function submit() {
-    if (!draft || save.isPending) return;
+    if (!form || save.isPending) return;
     setSaved(false);
     setRefreshWarning('');
     const body = {
-      expiryAlertsEnabled: draft.expiryAlertsEnabled,
-      lowStockAlertsEnabled: draft.lowStockAlertsEnabled,
-      shoppingRemindersEnabled: draft.shoppingRemindersEnabled,
-      dailyDigestEnabled: draft.dailyDigestEnabled,
-      digestTime: draft.digestTime,
-      householdEventsEnabled: draft.householdEventsEnabled,
+      expiryAlertsEnabled: form.expiryAlertsEnabled,
+      lowStockAlertsEnabled: form.lowStockAlertsEnabled,
+      shoppingRemindersEnabled: form.shoppingRemindersEnabled,
+      dailyDigestEnabled: form.dailyDigestEnabled,
+      digestTime: form.digestTime,
+      householdEventsEnabled: form.householdEventsEnabled,
       quietHours: quietHoursEnabled
         ? {
             start: quietStartInput.current?.value || quietHoursDraft.start,
@@ -110,7 +111,7 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
         : null,
     };
     try {
-      const result = await save.mutateAsync(body);
+      await save.mutateAsync(body);
       const refreshed = await queryClient
         .invalidateQueries(
           { queryKey: preferenceKey, exact: true, refetchType: 'active' },
@@ -120,7 +121,11 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
         .catch(() => false);
       if (!refreshed)
         setRefreshWarning(tr('notifications:preferencesSavedRefreshWarning'));
-      else setDraft(result);
+      else {
+        setDraft(null);
+        setQuietHoursEnabledDraft(null);
+        setQuietHoursDraftState(null);
+      }
     } catch {
       // The mutation error below distinguishes rejection, pre-send offline, and uncertain outcome.
     }
@@ -175,7 +180,7 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
                   })}
         </Notice>
       )}
-      {draft && (
+      {form && (
         <Card>
           <p className="eyebrow">{tr('settings:accountAcrossHouseholds')}</p>
           <h2>{tr('notifications:notifications')}</h2>
@@ -196,38 +201,36 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
               </span>
               <input
                 type="checkbox"
-                checked={draft[key]}
+                checked={form[key]}
                 disabled={save.isPending}
                 onChange={(event) => {
                   setSaved(false);
-                  setDraft((current) =>
-                    current
-                      ? { ...current, [key]: event.target.checked }
-                      : current,
-                  );
+                  setDraft((current) => ({
+                    ...(current ?? form),
+                    [key]: event.target.checked,
+                  }));
                 }}
               />
             </label>
           ))}
-          {draft.dailyDigestEnabled && (
+          {form.dailyDigestEnabled && (
             <label>
               {tr('notifications:dailyDigestTime')}
               <input
                 type="time"
-                value={draft.digestTime}
+                value={form.digestTime}
                 required
                 disabled={save.isPending}
                 onChange={(event) => {
                   setSaved(false);
-                  setDraft((current) =>
-                    current
-                      ? { ...current, digestTime: event.target.value }
-                      : current,
-                  );
+                  setDraft((current) => ({
+                    ...(current ?? form),
+                    digestTime: event.target.value,
+                  }));
                 }}
               />
               <small className="muted">
-                {tr('notifications:timezone')} {draft.timezone}
+                {tr('notifications:timezone')} {form.timezone}
               </small>
             </label>
           )}
@@ -242,9 +245,11 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
                 disabled={save.isPending}
                 onChange={(event) => {
                   setSaved(false);
-                  setQuietHoursEnabled(event.target.checked);
+                  setQuietHoursEnabledDraft(event.target.checked);
                   if (event.target.checked)
-                    setQuietHoursDraft(createQuietHoursDraft(draft.quietHours));
+                    setQuietHoursDraftState(
+                      createQuietHoursDraft(form.quietHours),
+                    );
                 }}
               />
             </label>
@@ -259,8 +264,8 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
                     disabled={save.isPending}
                     onChange={(event) => {
                       setSaved(false);
-                      setQuietHoursDraft((current) => ({
-                        ...current,
+                      setQuietHoursDraftState((current) => ({
+                        ...(current ?? quietHoursDraft),
                         start: event.target.value,
                       }));
                     }}
@@ -275,15 +280,15 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
                     disabled={save.isPending}
                     onChange={(event) => {
                       setSaved(false);
-                      setQuietHoursDraft((current) => ({
-                        ...current,
+                      setQuietHoursDraftState((current) => ({
+                        ...(current ?? quietHoursDraft),
                         end: event.target.value,
                       }));
                     }}
                   />
                 </label>
                 <p className="muted">
-                  {tr('notifications:timezone')} {draft.timezone}
+                  {tr('notifications:timezone')} {form.timezone}
                 </p>
               </div>
             )}
