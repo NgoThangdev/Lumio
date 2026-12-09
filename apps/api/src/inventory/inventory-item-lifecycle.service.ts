@@ -9,6 +9,10 @@ import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { requireActiveHousehold } from '../households/active-household.js';
 import { InventoryService } from './inventory.service.js';
+import {
+  parseTrackingModeShape,
+  parseTrackingModeTransition,
+} from './tracking-mode-input.js';
 
 const editableFields = new Set([
   'name',
@@ -167,6 +171,133 @@ export class InventoryItemLifecycleService {
     return this.inventory.readItem({ actorId, householdId, itemId });
   }
 
+  private async rejectActiveTrips(
+    tx: Client,
+    householdId: string,
+    itemId: string,
+  ) {
+    const blockers = await tx.shoppingEntry.findMany({
+      where: {
+        itemId,
+        trip: { householdId, status: { in: ['DRAFT', 'SHOPPING'] } },
+      },
+      select: { tripId: true },
+      orderBy: { tripId: 'asc' },
+    });
+    if (blockers.length)
+      throw new ConflictException({
+        code: 'ACTIVE_TRIP_ENTRY',
+        tripIds: [...new Set(blockers.map((entry) => entry.tripId))].sort(),
+      });
+  }
+
+  async changeTrackingMode(
+    actorId: string,
+    householdId: string,
+    itemId: string,
+    body: Record<string, unknown>,
+  ) {
+    return this.prisma.$transaction(async (tx) => {
+      await requireActiveHousehold(tx, actorId, householdId, 'ADMIN');
+      const targetMode = parseTrackingModeShape(body);
+      await this.lockItem(tx, householdId, itemId);
+      const item = await tx.inventoryItem.findUniqueOrThrow({
+        where: { id: itemId },
+      });
+      if (item.archivedAt) throw new ConflictException('ITEM_ARCHIVED');
+      if (body.expectedStockRevision !== item.stockRevision)
+        throw new ConflictException('STOCK_CHANGED');
+      if (targetMode === item.trackingMode)
+        throw new ConflictException(
+          'This action would not change stock state.',
+        );
+      await this.rejectActiveTrips(tx, householdId, itemId);
+      const input = parseTrackingModeTransition(item.trackingMode, body);
+      if (
+        input.locationId &&
+        !(await tx.location.findFirst({
+          where: { id: input.locationId, householdId },
+          select: { id: true },
+        }))
+      )
+        throw new BadRequestException('LOCATION_NOT_IN_HOUSEHOLD');
+      const batches =
+        item.trackingMode === 'QUANTITY'
+          ? await tx.stockBatch.findMany({
+              where: { itemId, quantity: { not: 0 } },
+              orderBy: { id: 'asc' },
+            })
+          : [];
+      const before = {
+        trackingMode: item.trackingMode,
+        currentLevel: item.currentLevel,
+        isPresent: item.isPresent,
+        backupCount: item.backupCount,
+        primaryUnit: item.primaryUnit,
+        batches: batches.map((batch) => ({
+          id: batch.id,
+          quantity: batch.quantity.toString(),
+          expiryDate: batch.expiryDate?.toISOString() ?? null,
+          locationId: batch.locationId,
+          openedAt: batch.openedAt?.toISOString() ?? null,
+        })),
+      };
+      if (item.trackingMode === 'QUANTITY')
+        await tx.stockBatch.updateMany({
+          where: { itemId, quantity: { not: 0 } },
+          data: { quantity: 0 },
+        });
+      const state = {
+        trackingMode: targetMode,
+        currentLevel: input.currentLevel,
+        isPresent:
+          targetMode === 'PRESENCE_BACKUP'
+            ? item.trackingMode === 'FIVE_LEVEL'
+              ? item.currentLevel !== 'EMPTY'
+              : input.isPresent
+            : null,
+        backupCount:
+          targetMode === 'QUANTITY'
+            ? 0
+            : item.trackingMode === 'QUANTITY'
+              ? input.backupCount
+              : item.backupCount,
+        primaryUnit: input.primaryUnit ?? item.primaryUnit,
+      };
+      const batch =
+        targetMode === 'QUANTITY' && input.quantity !== '0'
+          ? await tx.stockBatch.create({
+              data: {
+                itemId,
+                quantity: input.quantity,
+                expiryDate: input.expiryDate,
+                locationId: input.locationId ?? null,
+              },
+            })
+          : null;
+      await tx.inventoryItem.update({
+        where: { id: itemId },
+        data: { ...state, stockRevision: { increment: 1 } },
+      });
+      await tx.inventoryItemChange.create({
+        data: {
+          householdId,
+          itemId,
+          actorId,
+          kind: 'MODE_CHANGE',
+          before,
+          after: {
+            ...state,
+            ...(targetMode === 'QUANTITY'
+              ? { batchId: batch?.id ?? null, quantity: input.quantity }
+              : {}),
+          },
+        },
+      });
+      return this.inventory.readItem({ actorId, householdId, itemId }, tx);
+    });
+  }
+
   async archive(actorId: string, householdId: string, itemId: string) {
     await this.prisma.$transaction(async (tx) => {
       await requireActiveHousehold(tx, actorId, householdId, 'ADMIN');
@@ -177,19 +308,7 @@ export class InventoryItemLifecycleService {
         select: { archivedAt: true },
       });
       if (item.archivedAt) return;
-      const blockers = await tx.shoppingEntry.findMany({
-        where: {
-          itemId,
-          trip: { householdId, status: { in: ['DRAFT', 'SHOPPING'] } },
-        },
-        select: { tripId: true },
-        orderBy: { tripId: 'asc' },
-      });
-      if (blockers.length)
-        throw new ConflictException({
-          code: 'ACTIVE_TRIP_ENTRY',
-          tripIds: [...new Set(blockers.map((entry) => entry.tripId))],
-        });
+      await this.rejectActiveTrips(tx, householdId, itemId);
       const archivedAt = new Date();
       await tx.inventoryItem.update({
         where: { id: itemId },

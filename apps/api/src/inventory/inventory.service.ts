@@ -364,8 +364,11 @@ export class InventoryService {
     });
   }
 
-  async readItem({ actorId, householdId, itemId }: ReadItemInput) {
-    return this.prisma.$transaction(async (tx) => {
+  async readItem(
+    { actorId, householdId, itemId }: ReadItemInput,
+    client?: Prisma.TransactionClient,
+  ) {
+    const read = async (tx: Prisma.TransactionClient) => {
       const membership = await requireActiveHousehold(tx, actorId, householdId);
       const item = await tx.inventoryItem.findFirst({
         where: { id: itemId, householdId },
@@ -416,7 +419,8 @@ export class InventoryService {
         shoppingDate:
           assessment && intelligence ? intelligence.shoppingDate : null,
       };
-    });
+    };
+    return client ? read(client) : this.prisma.$transaction(read);
   }
 
   async listItems(actorId: string, householdId: string) {

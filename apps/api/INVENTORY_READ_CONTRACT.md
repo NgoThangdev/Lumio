@@ -20,6 +20,10 @@ All routes require the existing session cookie and scope data to the URL househo
 
 Opened/unopened quantities and effective batch expiry follow the [opened quantity contract](OPENED_QUANTITY_CONTRACT.md). Expiry-range, shopping-status, and physical stock-check filters remain unavailable. Unsupported filters return 400 instead of silently yielding misleading results. This endpoint does not add predictions or purchase suggestions.
 
+## Item detail
+
+`GET /api/households/:householdId/items/:itemId` includes the item's numeric `stockRevision` alongside its tracking mode, state, batches, and change history. This existing field is the concurrency token to send as `expectedStockRevision` to the Admin [tracking mode change command](ITEM_LIFECYCLE_CONTRACT.md#tracking-mode-change). A successful command returns the same detail shape with the incremented revision.
+
 ## Home
 
 `GET /api/households/:householdId/home/needs-attention` returns `{ items: [...] }`, at most four items. An empty list means the section can be hidden. Each entry supplies `itemId`, `name`, `trackingMode`, existing `lowStockRisk` and `expiryRisk`, server-owned `priority` (`CRITICAL`, `HIGH`, `MEDIUM`), `action` (`BUY`, `USE_SOON`, `OPEN_REFILL`, `VIEW_ITEM`), a primary `reason`, and all relevant `reasons`.

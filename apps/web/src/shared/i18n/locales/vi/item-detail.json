@@ -1,4 +1,11 @@
 {
+  "changeTrackingMode": "Đổi chế độ theo dõi",
+  "chooseTrackingMode": "Chọn chế độ theo dõi mới",
+  "trackingModeChangeHint": "Không thể hoàn tác việc đổi chế độ theo dõi. Nhập lượng tồn hiện tại cho chế độ mới; số lượng trong các lô sẽ được đưa về không khi rời chế độ theo dõi số lượng. Các quy tắc tồn kho khác được giữ nguyên.",
+  "trackingModeUnitHint": "Để trống đơn vị để giữ đơn vị hiện tại. Đổi đơn vị vẫn giữ nguyên giá trị số của các ngưỡng tồn kho hiện có.",
+  "trackingModeChanged": "Đã đổi chế độ theo dõi.",
+  "trackingModeBlockedGuidance": "Chưa đổi chế độ theo dõi. Hãy chủ động xóa mặt hàng này khỏi từng chuyến mua sắm đang hoạt động, rồi chọn Đổi chế độ theo dõi lần nữa.",
+  "invalidTrackingModeChange": "Kiểm tra các giá trị tồn kho cho chế độ theo dõi mới rồi thử lại.",
   "useOne": "Dùng 1",
   "useTwo": "Dùng 2",
   "setTargetEnable": ". Hãy đặt mức mục tiêu để bật số lượng mua.",

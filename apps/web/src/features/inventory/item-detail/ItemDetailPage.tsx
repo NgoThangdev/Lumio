@@ -20,6 +20,7 @@ import { useQuantityStockActions } from './useQuantityStockActions';
 import { OpeningActions } from './OpenedQuantityActions';
 import { StateModeActions } from './StateModeActions';
 import { ConfigForm, OpeningConfigForm } from './ItemStockConfiguration';
+import { TrackingModeForm } from './TrackingModeForm';
 
 import { localizedError, tr } from '@/shared/i18n';
 export function ItemDetailPage() {
@@ -255,6 +256,16 @@ export function ItemDetailPage() {
       {household.role === 'ADMIN' && (
         <ItemDetailManagementSection>
           <ItemLifecyclePanel householdId={household.id} item={item} />
+          {!item.archivedAt && (
+            <TrackingModeForm
+              key={`${item.id}/${item.trackingMode}`}
+              householdId={household.id}
+              item={item}
+              locations={locations}
+              onSaved={refresh}
+              onNotice={setNotice}
+            />
+          )}
           {!item.archivedAt && item.trackingMode === 'QUANTITY' && (
             <>
               <ConfigForm

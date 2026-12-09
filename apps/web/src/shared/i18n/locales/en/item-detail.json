@@ -1,4 +1,11 @@
 {
+  "changeTrackingMode": "Change tracking mode",
+  "chooseTrackingMode": "Choose a new tracking mode",
+  "trackingModeChangeHint": "Changing tracking mode cannot be undone. Enter the current stock for the new mode; quantity batches will be cleared when leaving quantity tracking. Other stock rules stay unchanged.",
+  "trackingModeUnitHint": "Leave the unit blank to keep the current unit. Changing it keeps existing stock thresholds at their current numeric values.",
+  "trackingModeChanged": "Tracking mode changed.",
+  "trackingModeBlockedGuidance": "Tracking mode was not changed. Remove this item from each active trip explicitly, then choose Change tracking mode again.",
+  "invalidTrackingModeChange": "Check the stock values for the new tracking mode and try again.",
   "useOne": "Use 1",
   "useTwo": "Use 2",
   "setTargetEnable": ". Set a target to enable purchase quantities.",

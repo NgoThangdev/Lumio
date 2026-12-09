@@ -36,7 +36,11 @@ export class StockIntelligenceService {
   private async assessWithClient(
     client: Pick<
       Prisma.TransactionClient,
-      'membership' | 'inventoryItem' | 'shoppingTrip' | 'household'
+      | 'membership'
+      | 'inventoryItem'
+      | 'shoppingTrip'
+      | 'household'
+      | 'inventoryItemChange'
     >,
     householdId: string,
     shoppingDateInput?: string,
@@ -106,10 +110,28 @@ export class StockIntelligenceService {
       },
       orderBy: [{ name: 'asc' }, { id: 'asc' }],
     });
+    const changes = items.length
+      ? await client.inventoryItemChange.groupBy({
+          by: ['itemId'],
+          where: {
+            householdId,
+            itemId: { in: items.map((item) => item.id) },
+            kind: 'MODE_CHANGE',
+          },
+          _max: { createdAt: true },
+        })
+      : [];
+    const cutoffs = new Map(
+      changes.map((change) => [change.itemId, change._max.createdAt]),
+    );
     const assessments = items.map((item) =>
       item.trackingMode === 'QUANTITY'
         ? {
-            ...assessItem(item, now, shoppingDate),
+            ...assessItem(
+              { ...item, modeChangedAt: cutoffs.get(item.id) },
+              now,
+              shoppingDate,
+            ),
             trackingMode: 'QUANTITY' as const,
           }
         : assessStateItem(item),

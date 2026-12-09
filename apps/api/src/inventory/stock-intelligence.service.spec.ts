@@ -70,6 +70,7 @@ function setup() {
         }),
       ),
     },
+    inventoryItemChange: { groupBy: vi.fn().mockResolvedValue([]) },
     inventoryItem: { findMany: vi.fn().mockResolvedValue([]) },
   };
   return {
@@ -136,6 +137,37 @@ describe('stock-intelligence shopping date resolution', () => {
         )
       ).shoppingDate,
     ).toBe('2026-10-21');
+  });
+
+  it('loads the latest mode change for all items in a single grouped query', async () => {
+    const { service, prisma } = setup();
+    prisma.inventoryItem.findMany.mockResolvedValue([
+      {
+        id: 'a',
+        trackingMode: 'FIVE_LEVEL',
+        currentLevel: 'FULL',
+        backupCount: 0,
+      },
+      {
+        id: 'b',
+        trackingMode: 'PRESENCE_BACKUP',
+        isPresent: true,
+        backupCount: 0,
+      },
+    ]);
+    prisma.inventoryItemChange.groupBy.mockResolvedValue([
+      { itemId: 'a', _max: { createdAt: at } },
+    ]);
+    await service.assessHousehold('member', 'home', '2026-10-24', at);
+    expect(prisma.inventoryItemChange.groupBy).toHaveBeenCalledExactlyOnceWith({
+      by: ['itemId'],
+      where: {
+        householdId: 'home',
+        itemId: { in: ['a', 'b'] },
+        kind: 'MODE_CHANGE',
+      },
+      _max: { createdAt: true },
+    });
   });
 
   it('denies users without membership before reading trips or settings', async () => {
