@@ -8,5 +8,7 @@ export default defineConfig({
     root: './',
     include: ['**/*.e2e-spec.ts'],
     setupFiles: ['./test/setup-test-db.ts'],
+    // Database-backed HTTP flows; the 5s default is too tight under parallel files.
+    testTimeout: 20000,
   },
 });

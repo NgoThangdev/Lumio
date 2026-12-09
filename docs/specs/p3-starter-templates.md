@@ -3,7 +3,7 @@
 Trạng thái: chủ dự án duyệt ngày 10/12/2026. BE dùng file này làm dữ liệu nguồn. Muốn đổi nội dung thì phải được chủ dự án duyệt lại. Quyết định liên quan nằm ở dòng P3 trong `docs/phase-1-todo.md`.
 
 Quy ước:
-- Tên category, location, món và đơn vị được lưu dạng chữ thường theo ngôn ngữ người tạo household (`vi` hoặc `en`). App không dịch lại theo giao diện.
+- Tên category, location và món được lưu nguyên văn như trong bảng (viết hoa chữ đầu), theo ngôn ngữ người tạo household (`vi` hoặc `en`). App không dịch lại theo giao diện. Đơn vị giữ viết thường như trong bảng.
 - Quantity: `buy ≤ low ≤ target` (quy tắc của API). `start` là số lượng gợi ý sẵn; người dùng sửa được trước khi tạo.
 - Five-level: `lowAt` và `buyAt` là mức; `buyAt` phải ở mức bằng hoặc thấp hơn `lowAt`. `start` mặc định FULL.
 - Presence/backup: `start` mặc định là có, kèm số dự phòng.
