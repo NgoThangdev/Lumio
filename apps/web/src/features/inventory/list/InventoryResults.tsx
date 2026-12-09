@@ -93,36 +93,32 @@ function InventoryItemRow({
       isAdmin={isAdmin}
       onSaved={onSaved}
     >
-      <div className="inventory-row-shell">
-        <Link
-          className={`row inventory-row${isAdmin ? ' has-swipe-actions' : ''}`}
-          draggable={false}
-          to={`${base}/inventory/${item.id}${intent ? `?action=${intent}` : ''}`}
-        >
-          <ItemVisual name={item.name} />
-          <span className="item-identity">
-            <strong>{item.name}</strong>
-            <small className="inventory-amount">{amount}</small>
-            {(place ?? (stock ? '' : locationLabel(item, locations))) && (
-              <small className="location-note">
-                {place ?? locationLabel(item, locations)}
-              </small>
-            )}
-          </span>
-          <span className="item-status">
-            <StockBadge
-              status={stock?.lowStockRisk ?? assessment.lowStockRisk}
-            />
-            {(stock?.expiryRisk ?? assessment.expiryRisk) === 'USE_SOON' && (
-              <StockBadge status="USE_SOON" />
-            )}
-          </span>
-          {!isAdmin && (
-            <span className="row-arrow" aria-hidden="true">
-              ›
-            </span>
+      <Link
+        className={`row inventory-row${isAdmin ? ' has-swipe-actions' : ''}${action ? ' has-quick-use' : ''}`}
+        draggable={false}
+        to={`${base}/inventory/${item.id}${intent ? `?action=${intent}` : ''}`}
+      >
+        <ItemVisual name={item.name} />
+        <span className="item-identity">
+          <strong>{item.name}</strong>
+          <small className="inventory-amount">{amount}</small>
+          {(place ?? (stock ? '' : locationLabel(item, locations))) && (
+            <small className="location-note">
+              {place ?? locationLabel(item, locations)}
+            </small>
           )}
-        </Link>
+        </span>
+        <span className="item-status">
+          <StockBadge status={stock?.lowStockRisk ?? assessment.lowStockRisk} />
+          {(stock?.expiryRisk ?? assessment.expiryRisk) === 'USE_SOON' && (
+            <StockBadge status="USE_SOON" />
+          )}
+        </span>
+        {!isAdmin && !action && (
+          <span className="row-arrow" aria-hidden="true">
+            ›
+          </span>
+        )}
         {action && (
           <InventoryQuickUseButton
             name={item.name}
@@ -132,7 +128,7 @@ function InventoryItemRow({
             onRun={() => quickUse.onRun(item, action)}
           />
         )}
-      </div>
+      </Link>
     </InventoryLifecycleSwipe>
   );
 }

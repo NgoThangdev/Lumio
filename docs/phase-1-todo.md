@@ -54,6 +54,25 @@ Code giao Orca (worker Codex); phiên Claude chỉ triage, QA, review, chạy e2
 - **Đợt 4, production (chủ dự án có mặt):** T11 kiểm tra live; T12 dry-run purge (`--execute` và Cron duyệt riêng); T13 Push trên thiết bị thật.
 - **Khuyến nghị:** T04–T06 (tách service) để sau khi Phase 1 đủ tính năng. Nếu làm thì làm sau T01, từng service một, có Opus review và API e2e trên DB test.
 
+## Pain point người dùng (phân tích 09/12/2026)
+
+Bằng chứng: đọc code `apps/web` đối chiếu master prompt §1, §12–13, §21–22, §40 và ảnh headless của T17. Chưa có người dùng thật thử, nên đây là giả thuyết. Kiểm chứng rẻ nhất: chủ dự án và người nhà dùng thật 1 tuần, ghi lại lúc nào bỏ qua không ghi. Thứ tự ưu tiên đề xuất: P1 → P2 → P3 → các lỗi nhỏ (P4, P6).
+
+| Mã | Mức | Pain point | Bằng chứng / liên quan | Trạng thái |
+|---|---|---|---|---|
+| P1 | Cao | Bước "Alert" gần như không đến người dùng: production để `NOTIFICATION_AUTOMATION_ENABLED=false`, Push chưa thử trên máy thật. Người dùng phải tự mở app mới biết món sắp hết hoặc hỏng | `render.yaml`; T11, T13 | Chờ đợt production |
+| P2 | Cao | Ghi lượt dùng hằng ngày tốn 5–6 chạm, qua 2 trang: Home → Inventory → chọn món → Item Detail → mở Use → chip → Record use. Danh sách không có nút dùng nhanh; vuốt dòng lại là archive. Chip cố định −1/−2 và chỉ điền số, chưa theo thói quen (§13) | `QuantityStockActions.tsx`, `InventoryLifecycleSwipe.tsx`; §12–13 | ĐÃ MERGE `782ece0` vào `feature/inventory-quick-use` (09/12/2026): build, lint, i18n:check và Playwright 6/6 trên `lumio_test` qua; chưa thử tay trên trình duyệt hay điện thoại (sticky bar, vuốt/chạm, 320px, FIVE_LEVEL và PRESENCE_BACKUP chưa có test). Hướng đã chốt: nút nhanh trên dòng Inventory, ghi ngay kèm Undo, chỉ sửa FE. `−1` trừ theo FEFO toàn household (1a, không thêm `locationId` vào API). Preset theo thói quen để đợt sau. Theo đề xuất, chờ chủ dự án xác nhận khi duyệt handoff: món theo dõi opened không có nút; "Mở dự phòng" chỉ ở Item Detail; khi không chắc đã ghi thì báo và tải lại, không tự gửi lại |
+| P3 | Cao | Khởi đầu lạnh: kho trống, thêm từng món qua form; dự đoán cần 14 ngày lịch sử; chưa có seed, mẫu món phổ biến hay thêm nhiều món một lúc | T15 | Chưa quyết định |
+| P4 | Trung bình | Shopping nặng: nhiều trạng thái, phần kiểm kho dài, còn copy "suggestions snapshot". Finish thiếu location thì hiện ID thô của món thay vì tên | `ShoppingFinishPanel.tsx:67,77` | Lỗi ID thô: sửa nhỏ, chưa giao |
+| P5 | Trung bình | Không dùng được offline khi đi siêu thị: chỉ cache shell, tick "đã mua" cần mạng. Spec chỉ yêu cầu báo rõ khi offline | §1 persona, phase-1-scope "Mobile presentation" | Ghi nhận, ngoài yêu cầu Phase 1 |
+| P6 | Trung bình | Inventory dễ hiểu nhầm: món Quantity tồn 0 rơi vào "Unlocated" dù đã chọn location; thẻ "Archived items" hiện khi trống | `INVENTORY_READ_CONTRACT.md` (Unlocated); mục T17 | Chờ quyết định (đợt 2) |
+| P7 | Trung bình | Lẫn tiếng Anh khi chọn VI: `suggestedReason` đã lưu và một số lỗi HTTP | T14 | Chờ quyết định (đợt 2) |
+| P8 | Trung bình | Undo không đồng đều: chưa có cho Restock, Open, Shopping; Use với món có theo dõi opened cũng không Undo được | `UNDO_CONTRACT.md`; T16 | Chờ quyết định |
+| P9 | Thấp | Tab Households chiếm một ô điều hướng chính dù đa số chỉ có 1 household | design-system (quyết định 08/12) | Ghi nhận |
+| P10 | Thấp | Home hiện tối đa 2 món Needs Attention (API trả tối đa 4) | design-system | Ghi nhận |
+| P11 | Thấp | Lần tải đầu trên điện thoại có thể chậm: bundle > 500 kB, chưa đo | T08 | Chờ đo |
+| P12 | Thấp | Chỉ Admin đổi được tracking mode; Member nhập sai phải nhờ Admin | T09, chủ đích | Ghi nhận |
+
 ## T17: UI/UX standards pass
 
 **ĐÃ CHỐT (08/12/2026):**
