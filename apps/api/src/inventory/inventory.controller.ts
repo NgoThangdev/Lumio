@@ -1,3 +1,4 @@
+import { optionalDate, parseInitialStockDates } from './add-item-input.js';
 import {
   BadRequestException,
   Body,
@@ -20,27 +21,28 @@ import { InventoryStateService } from './inventory-state.service.js';
 import { InventoryReadService } from './inventory-read.service.js';
 import { InventoryUndoService } from './inventory-undo.service.js';
 import { InventoryItemLifecycleService } from './inventory-item-lifecycle.service.js';
+import { ItemTemplatesService } from './item-templates.service.js';
+
+@Controller('api/households/:householdId/item-templates')
+@UseGuards(SessionGuard)
+export class ItemTemplatesController {
+  constructor(private readonly templates: ItemTemplatesService) {}
+
+  @Get()
+  list(
+    @Req() request: AuthenticatedRequest,
+    @Param('householdId') householdId: string,
+    @Query('locale') locale: unknown,
+  ) {
+    return this.templates.list(request.actorId, householdId, locale);
+  }
+}
 
 function requiredString(value: unknown, label: string): string {
   if (typeof value !== 'string') {
     throw new BadRequestException(`${label} is required.`);
   }
   return value;
-}
-
-function optionalDate(value: unknown, label: string): Date | null {
-  if (value === undefined || value === null || value === '') return null;
-  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-    throw new BadRequestException(`${label} must be YYYY-MM-DD.`);
-  }
-  const date = new Date(`${value}T00:00:00.000Z`);
-  if (
-    !Number.isFinite(date.getTime()) ||
-    date.toISOString().slice(0, 10) !== value
-  ) {
-    throw new BadRequestException(`${label} must be a valid calendar date.`);
-  }
-  return date;
 }
 
 @Controller('api/households/:householdId/items')
@@ -81,37 +83,8 @@ export class InventoryController {
     @Body()
     body: Record<string, unknown>,
   ) {
-    const stock = body?.initialStock;
-    const initialStock =
-      stock && typeof stock === 'object' && !Array.isArray(stock)
-        ? {
-            ...stock,
-            ...(Object.hasOwn(stock, 'expiryDate')
-              ? {
-                  expiryDate: optionalDate(
-                    (stock as Record<string, unknown>).expiryDate,
-                    'Expiry date',
-                  ),
-                }
-              : {}),
-            ...(Object.hasOwn(stock, 'purchaseDate')
-              ? {
-                  purchaseDate: optionalDate(
-                    (stock as Record<string, unknown>).purchaseDate,
-                    'Purchase date',
-                  ),
-                }
-              : {}),
-            ...(Object.hasOwn(stock, 'freezeDate')
-              ? {
-                  freezeDate: optionalDate(
-                    (stock as Record<string, unknown>).freezeDate,
-                    'Freeze date',
-                  ),
-                }
-              : {}),
-          }
-        : stock;
+    const initialStock = parseInitialStockDates(body?.initialStock);
+
     return this.inventory.createItem({
       actorId: request.actorId,
       householdId,
@@ -129,6 +102,15 @@ export class InventoryController {
       safetyBuffer: body?.safetyBuffer,
       expiryReminderDays: body?.expiryReminderDays,
     });
+  }
+
+  @Post('bulk')
+  bulkCreate(
+    @Req() request: AuthenticatedRequest,
+    @Param('householdId') householdId: string,
+    @Body() body: unknown,
+  ) {
+    return this.inventory.bulkCreateItems(request.actorId, householdId, body);
   }
 
   @Get(':itemId')

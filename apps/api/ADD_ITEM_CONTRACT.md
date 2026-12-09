@@ -1,5 +1,31 @@
 # Atomic Add Item backend contract
 
+## Quick start
+
+Any household Member may call `GET /api/households/:householdId/item-templates?locale=vi|en`. It returns an array of `{ key, name, trackingMode, primaryUnit, categoryId, locationId, defaultStart }` for T1–T30. Names and units use the requested locale. Category and location IDs match the household catalog against both Vietnamese and English default catalog name keys (NFKC, then `toLocaleLowerCase('en-US')`); unmatched renamed or deleted options return `null`. `defaultStart` has the same mode-specific shape as Add Item's `initialStock`.
+
+Any household Member may call `POST /api/households/:householdId/items/bulk`:
+
+```json
+{
+  "locale": "en",
+  "items": [
+    {
+      "templateKey": "T1",
+      "categoryId": "household-category-id",
+      "locationId": "household-location-id",
+      "initialStock": { "quantity": "10" }
+    }
+  ]
+}
+```
+
+The array accepts at most 30 distinct template keys (an empty array is a no-op). Category and location are required, non-null household IDs. Initial stock uses the exact Add Item mode-specific validation and date handling below. Only `templateKey`, `categoryId`, `locationId`, and `initialStock` are read from each entry. Name, unit, tracking mode, quantity/five-level thresholds, never-run-out and prediction settings come from the template; extra client fields are ignored. Prediction is enabled only for T1–T10.
+
+The 201 response is `{ created: [...], skipped: [{ templateKey, reason: "ACTIVE_ITEM_NAME_EXISTS" }] }`; created entries use the existing Add Item response shape. A template is skipped when either its Vietnamese or English name, normalized with NFKC and `toLocaleLowerCase('en-US')`, matches an active item in this household. Archived items do not cause skips. Entries retain request order within each response array.
+
+All creation runs in one transaction using the shared Add Item creation logic, including initial stock/state records, preferred restock location, and stock revisions. Invalid locale, more than 30 entries, unknown or repeated template keys, invalid stock, or missing/null/foreign catalog IDs return 400 and leave nothing created. Invalid entries still fail even if their names would otherwise be skipped. Both routes require an authenticated household member and an active household, following existing access errors. No schema change is required.
+
 This contract is implemented in `POST /api/households/:householdId/items`. The actor is derived from the server-managed session. A household member may add an item; household Admins create catalog options.
 
 ```json

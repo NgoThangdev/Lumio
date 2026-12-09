@@ -154,3 +154,50 @@ export function parseAddItem(
     },
   };
 }
+
+export function optionalDate(value: unknown, label: string): Date | null {
+  if (value === undefined || value === null || value === '') return null;
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    throw new BadRequestException(`${label} must be YYYY-MM-DD.`);
+  }
+  const date = new Date(`${value}T00:00:00.000Z`);
+  if (
+    !Number.isFinite(date.getTime()) ||
+    date.toISOString().slice(0, 10) !== value
+  ) {
+    throw new BadRequestException(`${label} must be a valid calendar date.`);
+  }
+  return date;
+}
+
+export function parseInitialStockDates(stock: unknown): unknown {
+  return stock && typeof stock === 'object' && !Array.isArray(stock)
+    ? {
+        ...stock,
+        ...(Object.hasOwn(stock, 'expiryDate')
+          ? {
+              expiryDate: optionalDate(
+                (stock as Record<string, unknown>).expiryDate,
+                'Expiry date',
+              ),
+            }
+          : {}),
+        ...(Object.hasOwn(stock, 'purchaseDate')
+          ? {
+              purchaseDate: optionalDate(
+                (stock as Record<string, unknown>).purchaseDate,
+                'Purchase date',
+              ),
+            }
+          : {}),
+        ...(Object.hasOwn(stock, 'freezeDate')
+          ? {
+              freezeDate: optionalDate(
+                (stock as Record<string, unknown>).freezeDate,
+                'Freeze date',
+              ),
+            }
+          : {}),
+      }
+    : stock;
+}
