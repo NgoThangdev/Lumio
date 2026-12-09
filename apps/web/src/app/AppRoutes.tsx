@@ -10,6 +10,7 @@ import { authReturnPath } from '@/features/auth/returnPath';
 import { HouseholdMembersPage } from '@/features/households/HouseholdMembersPage';
 import { InvitationPage } from '@/features/households/InvitationPage';
 import { HomePage } from '@/features/home/HomePage';
+import { QuickStartScreen } from '@/features/inventory/quick-start/QuickStartScreen';
 import { InventoryPage } from '@/features/inventory/list/InventoryPage';
 import { ItemDetailPage } from '@/features/inventory/item-detail/ItemDetailPage';
 import { LocationStockCheckPage } from '@/features/inventory/location-check/LocationStockCheckPage';
@@ -77,6 +78,7 @@ export function AppRoutes({
             element={<HouseholdMembersPage user={user!} />}
           />
           <Route path="inventory" element={<InventoryPage />} />
+          <Route path="inventory/quick-start" element={<QuickStartScreen />} />
           <Route path="inventory/:itemId" element={<ItemDetailPage />} />
           <Route
             path="locations/:locationId/check"

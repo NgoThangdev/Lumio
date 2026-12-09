@@ -1,3 +1,4 @@
+import { EmptyHouseholdActions } from '../EmptyHouseholdActions';
 import { Link } from 'react-router';
 import type {
   CatalogOption,
@@ -142,6 +143,7 @@ export function InventoryResults({
   intent,
   locations,
   hasFilters,
+  hasActiveItems,
   householdId,
   isAdmin,
   onLifecycleSaved,
@@ -156,6 +158,7 @@ export function InventoryResults({
   intent: InventoryIntent | null;
   locations?: CatalogOption[];
   hasFilters: boolean;
+  hasActiveItems?: boolean;
   householdId: string;
   isAdmin: boolean;
   onLifecycleSaved: (message: string, kind: 'success' | 'error') => void;
@@ -168,6 +171,8 @@ export function InventoryResults({
     );
   if (error) return <Notice kind="error">{localizedError(error)}</Notice>;
   if (!inventory) return null;
+  if (inventory.items.length === 0 && !hasFilters && hasActiveItems === false)
+    return <EmptyHouseholdActions base={base} />;
   if (inventory.items.length === 0)
     return (
       <div className="empty">

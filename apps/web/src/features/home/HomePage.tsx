@@ -1,6 +1,8 @@
+import { EmptyHouseholdActions } from '@/features/inventory/EmptyHouseholdActions';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
+import { useHasActiveItems } from '@/features/inventory/useHasActiveItems';
 import { useHousehold } from '@/shared/household/HouseholdContext';
 import { api } from '../../shared/api/client';
 import { keys } from '../../shared/api/keys';
@@ -21,6 +23,7 @@ import { HomeTripSection, type TripSummary } from './HomeTripSection';
 
 export function HomePage() {
   const household = useHousehold();
+  const hasActiveItems = useHasActiveItems(household.id);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const base = `/households/${household.id}`;
@@ -95,7 +98,11 @@ export function HomePage() {
       <HomeAttentionSection base={base} attention={attention} />
       <HomeQuickActions base={base} />
       <HomeTripSection base={base} trips={trips} nextTrip={nextTrip} />
-      <HomeSnapshotSection base={base} snapshot={snapshot} />
+      {hasActiveItems === false ? (
+        <EmptyHouseholdActions base={base} />
+      ) : (
+        <HomeSnapshotSection base={base} snapshot={snapshot} />
+      )}
       <HomeActivitySection
         base={base}
         activity={activity}

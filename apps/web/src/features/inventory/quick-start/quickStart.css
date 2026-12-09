@@ -1,0 +1,94 @@
+.quick-start {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.quick-start-fields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+}
+.quick-start-row {
+  border-top: 1px solid var(--border);
+  padding: 12px 0;
+  min-width: 0;
+}
+.quick-start-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.quick-start-label input {
+  width: 24px;
+  min-width: 24px;
+  height: 44px;
+  margin: 0;
+}
+.quick-start-label > span:last-child {
+  min-width: 0;
+}
+.quick-start-label small {
+  display: block;
+}
+.quick-start-editor {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+  min-width: 0;
+}
+.quick-start-editor input,
+.quick-start-editor select {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+}
+.quick-start-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.quick-start-toggles button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.quick-start-toggles [aria-pressed='true'] {
+  background: var(--surface-selected);
+  outline: 2px solid var(--focus);
+}
+.quick-start-footer {
+  position: sticky;
+  bottom: 84px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 12px;
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  z-index: 2;
+}
+.quick-start-footer > p,
+.quick-start-footer > .message {
+  flex-basis: 100%;
+  margin: 0;
+}
+.quick-start-footer a,
+.quick-start > a,
+.empty-household-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  white-space: normal;
+}
+.empty-household-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
