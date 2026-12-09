@@ -9,6 +9,7 @@ import { ArchivedItems } from './ArchivedItems';
 import { InventoryFilters } from './InventoryFilters';
 import { InventoryInsights } from './InventoryInsights';
 import { InventoryResults } from './InventoryResults';
+import { getInventoryIntent } from './inventoryIntent';
 import { useInventoryFilters } from './useInventoryFilters';
 import { useInventoryQueries } from './useInventoryQueries';
 
@@ -16,6 +17,19 @@ export function InventoryPage() {
   const household = useHousehold();
   const location = useLocation();
   const navigate = useNavigate();
+  const intent = getInventoryIntent(new URLSearchParams(location.search));
+  const clearIntent = () => {
+    const params = new URLSearchParams(location.search);
+    params.delete('intent');
+    void navigate(
+      {
+        pathname: location.pathname,
+        search: params.toString(),
+        hash: location.hash,
+      },
+      { replace: true, state: location.state },
+    );
+  };
   const initialAddItemScrollHandled = useRef(false);
   const addItemButton = useRef<HTMLAnchorElement>(null);
   const closeAddItemButton = useRef<HTMLButtonElement>(null);
@@ -143,32 +157,17 @@ export function InventoryPage() {
           <InventoryFilters
             base={base}
             search={filters.search}
-            onSearchChange={(value) => {
-              filters.setSearch(value);
-              filters.setInventoryParam('q', value.trim(), '');
-            }}
+            onSearchChange={filters.setSearch}
             status={filters.status}
-            onStatusChange={(value) => {
-              filters.setStatus(value);
-              filters.setInventoryParam('status', value, 'ALL');
-            }}
+            onStatusChange={filters.setStatus}
             groupBy={filters.groupBy}
-            onGroupByChange={(value) => {
-              filters.setGroupBy(value);
-              filters.setInventoryParam('groupBy', value, 'location');
-            }}
+            onGroupByChange={filters.setGroupBy}
             categoryId={filters.categoryId}
-            onCategoryChange={(value) => {
-              filters.setCategoryId(value);
-              filters.setInventoryParam('categoryId', value, '');
-            }}
+            onCategoryChange={filters.setCategoryId}
             locationId={filters.locationId}
             onLocationChange={filters.setLocationId}
             tagId={filters.tagId}
-            onTagChange={(value) => {
-              filters.setTagId(value);
-              filters.setInventoryParam('tagId', value, '');
-            }}
+            onTagChange={filters.setTagId}
             hasAdvancedFilters={filters.hasAdvancedFilters}
             categories={categories}
             locations={locations}
@@ -200,7 +199,22 @@ export function InventoryPage() {
               </button>
             </div>
           )}
+          {intent && (
+            <div className="inventory-active-location">
+              <span>
+                {tr(
+                  intent === 'use'
+                    ? 'inventory:chooseItemUse'
+                    : 'inventory:chooseItemRestock',
+                )}
+              </span>
+              <button type="button" onClick={clearIntent}>
+                {tr('inventory:clearIntent')}
+              </button>
+            </div>
+          )}
           <InventoryResults
+            intent={intent}
             inventory={inventory.data}
             isPending={inventory.isPending}
             error={inventory.error}

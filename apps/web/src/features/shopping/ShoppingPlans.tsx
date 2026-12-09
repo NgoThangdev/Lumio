@@ -20,7 +20,6 @@ export function ShoppingPlans({
   store,
   plannedDate,
   busy,
-  onOpen,
   onCreate,
   onStoreChange,
   onPlannedDateChange,
@@ -32,7 +31,6 @@ export function ShoppingPlans({
   store: string;
   plannedDate: string;
   busy: boolean;
-  onOpen: (entry: TripSummary) => void;
   onCreate: () => void;
   onStoreChange: (value: string) => void;
   onPlannedDateChange: (value: string) => void;
@@ -49,7 +47,9 @@ export function ShoppingPlans({
           {tr('shopping:archivedTrips')}
         </Link>
         {trips.isPending ? (
-          <p className="muted">{tr('common:loadingTrips')}</p>
+          <p className="muted" role="status">
+            {tr('common:loadingTrips')}
+          </p>
         ) : trips.isError ? (
           <Notice kind="error">{localizedError(trips.error)}</Notice>
         ) : trips.data.length === 0 ? (
@@ -62,22 +62,27 @@ export function ShoppingPlans({
               routeBase={routeBase}
               trip={entry}
             >
-              <button
+              <Link
                 className="row shopping-plan-row"
-                disabled={busy}
-                onClick={() => onOpen(entry)}
+                to={`${routeBase}/${entry.id}`}
+                draggable={false}
               >
                 <ItemVisual name={entry.store} illustrationKey="basket" />
                 <span className="item-identity">
                   <strong>{entry.store}</strong>
                   <small>
                     {formatDateOnly(entry.plannedDate)} ·{' '}
-                    {formatNumber(entry._count?.entries ?? 0)}{' '}
-                    {tr('common:items')}
+                    {formatNumber(entry._count?.entries ?? 0)}
+                    {'\u00a0'}
+                    {tr(
+                      entry._count?.entries === 1
+                        ? 'common:item'
+                        : 'common:items',
+                    )}
                   </small>
                 </span>
                 <span className="pill">{localizedEnum(entry.status)}</span>
-              </button>
+              </Link>
             </TripArchiveControl>
           ))
         )}
@@ -98,17 +103,16 @@ export function ShoppingPlans({
         )}
         {shoppingSettings.isError && (
           <Notice kind="error">
-            {tr('common:shoppingDefaultsLoaded')}{' '}
-            {localizedError(shoppingSettings.error)}
-            {tr('shopping:enterStoreDate')}{' '}
+            {tr('shopping:defaultsLoadFailed', {
+              error: localizedError(shoppingSettings.error),
+            })}{' '}
             <button
               type="button"
               className="link"
               onClick={() => void shoppingSettings.refetch()}
             >
-              {tr('shopping:retryDefaults2')}
+              {tr('shopping:retryDefaultsButton')}
             </button>
-            .
           </Notice>
         )}
         <label>
@@ -131,9 +135,11 @@ export function ShoppingPlans({
         </label>
         {shoppingSettings.data && (
           <p className="muted">
-            {tr('shopping:suggestedHouseholdS')}{' '}
-            {`${formatNumber(shoppingSettings.data.defaultShoppingCycleDays)}-day`}{' '}
-            {tr('shopping:cycleAsiaHo')}
+            {tr('shopping:suggestedCycleHint', {
+              days: formatNumber(
+                shoppingSettings.data.defaultShoppingCycleDays,
+              ),
+            })}
           </p>
         )}
         <button className="primary" disabled={busy}>

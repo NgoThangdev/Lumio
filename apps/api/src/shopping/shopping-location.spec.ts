@@ -92,7 +92,7 @@ describe('Shopping Finish location resolution', () => {
         }
       }),
     };
-    const inventory = new InventoryService(prisma as never);
+    const inventory = new InventoryService(prisma as never, {} as never);
     const service = new ShoppingService(
       prisma as never,
       inventory,

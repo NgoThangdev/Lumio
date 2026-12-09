@@ -1,15 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLocation, useParams } from 'react-router';
 import { useHousehold } from '@/shared/household/HouseholdContext';
 import { api } from '@/shared/api/client';
 import { keys } from '@/shared/api/keys';
-import type {
-  CatalogOption,
-  Intelligence,
-  Item,
-  User,
-} from '@/shared/api/types';
+import type { CatalogOption, Item, User } from '@/shared/api/types';
 import { Card, Notice } from '@/shared/ui/primitives';
 import { ItemLifecyclePanel } from './ItemLifecyclePanel';
 import { ItemDetailIdentity } from './ItemDetailIdentity';
@@ -25,6 +20,7 @@ import { useQuantityStockActions } from './useQuantityStockActions';
 import { OpeningActions } from './OpenedQuantityActions';
 import { StateModeActions } from './StateModeActions';
 import { ConfigForm, OpeningConfigForm } from './ItemStockConfiguration';
+import { TrackingModeForm } from './TrackingModeForm';
 
 import { localizedError, tr } from '@/shared/i18n';
 export function ItemDetailPage() {
@@ -38,11 +34,6 @@ export function ItemDetailPage() {
   const itemQuery = useQuery({
     queryKey: keys.item(household.id, itemId),
     queryFn: () => api<Item>(`/households/${household.id}/items/${itemId}`),
-  });
-  const intelligence = useQuery({
-    queryKey: keys.intelligence(household.id, ''),
-    queryFn: () =>
-      api<Intelligence>(`/households/${household.id}/stock-intelligence`),
   });
   const locations = useQuery({
     queryKey: keys.catalog(household.id, 'locations'),
@@ -78,6 +69,38 @@ export function ItemDetailPage() {
     onNotice: setNotice,
   });
   const item = itemQuery.data;
+  const actionContainerRef = useRef<HTMLDivElement>(null);
+  const appliedActionFor = useRef<string | null>(null);
+  useEffect(() => {
+    if (!item || itemQuery.isError || itemQuery.isPending) return;
+    const itemKey = `${household.id}/${itemId}`;
+    if (appliedActionFor.current === itemKey) return;
+    appliedActionFor.current = itemKey;
+
+    const action = new URLSearchParams(location.search).get('action');
+    if (item.archivedAt || (action !== 'use' && action !== 'restock')) return;
+    const target = actionContainerRef.current?.querySelector<HTMLElement>(
+      `[data-item-action="${action}"]`,
+    );
+    if (!target) return;
+    if (target instanceof HTMLDetailsElement) target.open = true;
+    target.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
+      block: 'center',
+    });
+    (target.querySelector<HTMLInputElement>('input') ?? target).focus({
+      preventScroll: true,
+    });
+  }, [
+    household.id,
+    itemId,
+    item,
+    itemQuery.isError,
+    itemQuery.isPending,
+    location.search,
+  ]);
   const locationName = (
     locationId: string,
     relation?: { name: string } | null,
@@ -134,38 +157,43 @@ export function ItemDetailPage() {
   const hasMissingStateLocation =
     item?.trackingMode !== 'QUANTITY' &&
     (!item?.currentLocationId || !item?.backupLocationId);
-  const assessment = intelligence.data?.assessments.find(
-    (entry) => entry.itemId === itemId,
-  );
+  const assessment = item?.assessment ?? undefined;
   const showReasonExplanations = shouldShowReasonExplanations(assessment);
   const signedInUser = queryClient.getQueryData<User>(keys.session);
 
   if (itemQuery.isPending)
     return (
       <Card>
-        <p className="muted">{tr('common:loadingItemDetail')}</p>
+        <h1 className="sr-only">{tr('common:itemDetail')}</h1>
+        <p className="muted" role="status">
+          {tr('common:loadingItemDetail')}
+        </p>
       </Card>
     );
   if (itemQuery.isError)
     return (
       <>
+        <h1 className="sr-only">{tr('common:itemDetail')}</h1>
         {notice && <Notice kind="success">{notice}</Notice>}
         <Notice kind="error">
           {notice
-            ? `The item was saved, but its latest detail could not be refreshed. Check Inventory or retry opening this item. ${localizedError(itemQuery.error)}`
+            ? `${tr('item-detail:savedDetailRefreshFailed')} ${localizedError(itemQuery.error)}`
             : localizedError(itemQuery.error)}
         </Notice>
       </>
     );
   if (!item)
     return (
-      <Notice kind="error">{tr('item-detail:itemDetailUnavailable')}</Notice>
+      <>
+        <h1 className="sr-only">{tr('common:itemDetail')}</h1>
+        <Notice kind="error">{tr('item-detail:itemDetailUnavailable')}</Notice>
+      </>
     );
   return (
     <>
       <ItemDetailIdentity item={item} assessment={assessment} />
       {!item.archivedAt && item.trackingMode === 'QUANTITY' && (
-        <div className="stack detail-actions">
+        <div ref={actionContainerRef} className="stack detail-actions">
           <QuantityStockActions
             item={item}
             actions={quantityActions}
@@ -187,6 +215,7 @@ export function ItemDetailPage() {
       )}
       {!item.archivedAt && item.trackingMode !== 'QUANTITY' && (
         <StateModeActions
+          actionContainerRef={actionContainerRef}
           householdId={household.id}
           item={item}
           recommendedAction={assessment?.recommendedAction}
@@ -201,12 +230,6 @@ export function ItemDetailPage() {
             {localizedError(quantityActions.undoAction.error)}
           </Notice>
         )}
-      {intelligence.isError && (
-        <Notice kind="error">
-          {tr('item-detail:assessmentLoaded')}{' '}
-          {localizedError(intelligence.error)}
-        </Notice>
-      )}
       <div className="detail-grid">
         <div className="stack detail-overview">
           <ItemDetailStockSummary
@@ -219,8 +242,8 @@ export function ItemDetailPage() {
           <ItemDetailAssessment
             item={item}
             assessment={assessment}
-            shoppingDate={intelligence.data?.shoppingDate}
-            isPending={intelligence.isPending}
+            shoppingDate={item.shoppingDate ?? undefined}
+            isPending={itemQuery.isPending}
             showReasonExplanations={showReasonExplanations}
           />
         </div>
@@ -233,6 +256,16 @@ export function ItemDetailPage() {
       {household.role === 'ADMIN' && (
         <ItemDetailManagementSection>
           <ItemLifecyclePanel householdId={household.id} item={item} />
+          {!item.archivedAt && (
+            <TrackingModeForm
+              key={`${item.id}/${item.trackingMode}`}
+              householdId={household.id}
+              item={item}
+              locations={locations}
+              onSaved={refresh}
+              onNotice={setNotice}
+            />
+          )}
           {!item.archivedAt && item.trackingMode === 'QUANTITY' && (
             <>
               <ConfigForm

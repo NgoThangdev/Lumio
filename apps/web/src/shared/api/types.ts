@@ -173,7 +173,11 @@ export type ItemLocationStockCheck = {
 };
 export type Item = {
   id: string;
+  stockRevision: number;
   name: string;
+  /** Present on the item detail read only. */
+  assessment?: Assessment | null;
+  shoppingDate?: string | null;
   archivedAt?: string | null;
   categoryId?: string | null;
   category?: CatalogOption | null;
@@ -181,7 +185,7 @@ export type Item = {
   changes?: {
     id: string;
     actorId: string;
-    kind: 'EDIT' | 'ARCHIVE' | 'RESTORE';
+    kind: 'EDIT' | 'ARCHIVE' | 'RESTORE' | 'MODE_CHANGE';
     before: Record<string, unknown> | null;
     after: Record<string, unknown> | null;
     createdAt: string;
@@ -290,6 +294,9 @@ export type NeedsAttention = {
   items: {
     itemId: string;
     name: string;
+    primaryUnit: string;
+    eligibleStock: string | null;
+    backupCount: number | null;
     trackingMode: TrackingMode;
     lowStockRisk: Assessment['lowStockRisk'];
     expiryRisk: Assessment['expiryRisk'];

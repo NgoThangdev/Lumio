@@ -153,7 +153,7 @@ export function ConfigForm({
             setNotice('');
             void save
               .mutateAsync()
-              .then(() => setNotice('Stock rules saved.'))
+              .then(() => setNotice(tr('item-detail:stockRulesSaved')))
               .catch(() => undefined);
           }}
         >

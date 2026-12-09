@@ -8,7 +8,10 @@ export function HomeQuickActions({ base }: { base: string }) {
       className="home-quick-actions"
       aria-label={tr('home:quickActions')}
     >
-      <Link className="home-quick-card home-quick-use" to={`${base}/inventory`}>
+      <Link
+        className="home-quick-card home-quick-use"
+        to={`${base}/inventory?intent=use`}
+      >
         <span className="home-quick-icon">
           <Doodle kind="jar" />
         </span>
@@ -22,7 +25,7 @@ export function HomeQuickActions({ base }: { base: string }) {
       </Link>
       <Link
         className="home-quick-card home-quick-restock"
-        to={`${base}/inventory`}
+        to={`${base}/inventory?intent=restock`}
       >
         <span className="home-quick-icon">
           <Doodle kind="basket" />

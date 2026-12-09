@@ -318,7 +318,9 @@ export function ItemDetailHistory({
                       ? tr('item-detail:detailsEdited')
                       : change.kind === 'ARCHIVE'
                         ? tr('common:archived')
-                        : tr('common:restored')}
+                        : change.kind === 'MODE_CHANGE'
+                          ? tr('item-detail:trackingModeChanged')
+                          : tr('common:restored')}
                   </strong>
                   <small>{formatDate(change.createdAt)}</small>
                 </span>

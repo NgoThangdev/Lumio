@@ -35,13 +35,12 @@ export function AuthPage({ onAuthed }: { onAuthed: (user: User) => void }) {
             {error && <Notice kind="error">{error}</Notice>}
             <div
               className="tabs"
-              role="tablist"
+              role="group"
               aria-label={tr('auth:accountAccess')}
             >
               <button
                 type="button"
-                role="tab"
-                aria-selected={mode === 'sign-in'}
+                aria-pressed={mode === 'sign-in'}
                 className={mode === 'sign-in' ? 'active' : ''}
                 onClick={() => setMode('sign-in')}
               >
@@ -49,8 +48,7 @@ export function AuthPage({ onAuthed }: { onAuthed: (user: User) => void }) {
               </button>
               <button
                 type="button"
-                role="tab"
-                aria-selected={mode === 'register'}
+                aria-pressed={mode === 'register'}
                 className={mode === 'register' ? 'active' : ''}
                 onClick={() => setMode('register')}
               >
@@ -81,6 +79,7 @@ export function AuthPage({ onAuthed }: { onAuthed: (user: User) => void }) {
                 <input
                   type="email"
                   autoComplete="email"
+                  spellCheck={false}
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   required

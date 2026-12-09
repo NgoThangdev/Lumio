@@ -1,4 +1,7 @@
 {
+  "chooseItemUse": "Chọn một món để sử dụng.",
+  "chooseItemRestock": "Chọn một món để nhập thêm.",
+  "clearIntent": "Bỏ thao tác",
   "overrideStockDefaults": "Ghi đè mặc định tồn kho cho món này",
   "overrideStockDefaultsHint": "Để trống để dùng mặc định tương thích của hộ gia đình hoặc danh mục. Thay đổi này chỉ áp dụng cho món này.",
   "lumioSStock": "(theo đánh giá tồn kho của Lumio)",
@@ -25,6 +28,9 @@
   "checkLocationHint": "Mở danh sách kiểm tra tồn kho theo vị trí. Bộ lọc Vị trí ở trên chỉ thay đổi danh sách này.",
   "noCheckLocations": "Chưa có vị trí để kiểm tra tồn kho.",
   "closeAddItem": "Đóng Thêm mặt hàng",
+  "chooseCategoryAndLocationToContinue": "Chọn danh mục và vị trí để tiếp tục.",
+  "chooseCategoryToContinue": "Chọn danh mục để tiếp tục.",
+  "chooseLocationToContinue": "Chọn vị trí để tiếp tục.",
   "chooseCategory": "Chọn danh mục",
   "choosePlaceStarting": "Chọn vị trí và tồn kho ban đầu. Tất cả sẽ được lưu cùng lúc.",
   "clearLocation": "Bỏ chọn vị trí",
@@ -112,5 +118,7 @@
   "rowArchiveStillActive": "Mặt hàng vẫn đang hoạt động. Hãy kiểm tra trạng thái hiện tại trước khi chọn Lưu trữ lại.",
   "rowDeleted": "Đã xóa vĩnh viễn {{name}}.",
   "rowDeleteReconciled": "Không còn truy cập được {{name}}; đã kiểm tra Chi tiết mặt hàng và Mặt hàng đã lưu trữ để xác nhận kết quả.",
-  "lifecycleRefreshWarning": "Không thể làm mới một số màn hình. Hãy tải lại Kho hoặc Trang chủ để kiểm tra."
+  "lifecycleRefreshWarning": "Không thể làm mới một số màn hình. Hãy tải lại Kho hoặc Trang chủ để kiểm tra.",
+  "itemsSuggestedOne": "Gợi ý {{amount}} mặt hàng",
+  "itemsSuggestedOther": "Gợi ý {{amount}} mặt hàng"
 }

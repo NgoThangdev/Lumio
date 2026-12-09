@@ -43,6 +43,7 @@
   "inviteLinkCopied": "Đã sao chép liên kết. Hãy tự chia sẻ liên kết với người bạn muốn mời.",
   "inviteLinkCopyUnavailable": "Không thể sao chép tự động. Hãy chọn và sao chép liên kết ở trên.",
   "invitationAlreadyRevoked": "Lời mời này đã được thu hồi.",
+  "invitationRevokedNotice": "Đã thu hồi lời mời.",
   "invitationAvailable": "Lời mời này còn hiệu lực. Hãy xác nhận để tham gia hộ gia đình.",
   "invitationExpiredHelp": "Lời mời đã hết hạn. Hãy yêu cầu Quản trị viên hộ gia đình gửi liên kết mới.",
   "invitationRevokedHelp": "Lời mời đã bị thu hồi. Hãy yêu cầu Quản trị viên hộ gia đình gửi liên kết mới.",
@@ -53,5 +54,6 @@
   "invitationAcceptFailed": "Không thể chấp nhận lời mời. Hãy kiểm tra trạng thái hoặc nhờ Quản trị viên hộ gia đình hỗ trợ.",
   "invitationAcceptUncertain": "Chưa xác định được kết quả. Hãy kiểm tra danh sách hộ gia đình trước khi thử lại.",
   "invitationCouldNotAccept": "Không thể chấp nhận lời mời.",
-  "householdExample": "VD: Nhà của chúng tôi"
+  "householdExample": "VD: Nhà của chúng tôi",
+  "memberRemoved": "Đã xóa thành viên."
 }

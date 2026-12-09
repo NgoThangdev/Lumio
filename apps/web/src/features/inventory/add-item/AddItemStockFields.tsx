@@ -22,6 +22,8 @@ export function AddItemStockFields({
   onPresentChange,
   backupCount,
   onBackupCountChange,
+  showBackupCount = true,
+  showAdditionalDates = true,
 }: {
   mode: TrackingMode;
   quickPurchaseSeed: boolean;
@@ -39,6 +41,8 @@ export function AddItemStockFields({
   onPresentChange: (value: string) => void;
   backupCount: string;
   onBackupCountChange: (value: string) => void;
+  showBackupCount?: boolean;
+  showAdditionalDates?: boolean;
 }) {
   if (mode === 'QUANTITY')
     return (
@@ -72,22 +76,28 @@ export function AddItemStockFields({
                 onChange={(event) => onExpiryChange(event.target.value)}
               />
             </label>
-            <label>
-              {tr('common:purchaseDate')}
-              <input
-                type="date"
-                value={purchaseDate}
-                onChange={(event) => onPurchaseDateChange(event.target.value)}
-              />
-            </label>
-            <label>
-              {tr('common:freezeDate')}
-              <input
-                type="date"
-                value={freezeDate}
-                onChange={(event) => onFreezeDateChange(event.target.value)}
-              />
-            </label>
+            {showAdditionalDates && (
+              <>
+                <label>
+                  {tr('common:purchaseDate')}
+                  <input
+                    type="date"
+                    value={purchaseDate}
+                    onChange={(event) =>
+                      onPurchaseDateChange(event.target.value)
+                    }
+                  />
+                </label>
+                <label>
+                  {tr('common:freezeDate')}
+                  <input
+                    type="date"
+                    value={freezeDate}
+                    onChange={(event) => onFreezeDateChange(event.target.value)}
+                  />
+                </label>
+              </>
+            )}
           </details>
         )}
       </>
@@ -135,18 +145,20 @@ export function AddItemStockFields({
           </select>
         </label>
       )}
-      <label>
-        {tr('common:backupCount')}
-        <input
-          type="number"
-          inputMode="numeric"
-          min="0"
-          step="1"
-          value={backupCount}
-          onChange={(event) => onBackupCountChange(event.target.value)}
-          required
-        />
-      </label>
+      {showBackupCount && (
+        <label>
+          {tr('common:backupCount')}
+          <input
+            type="number"
+            inputMode="numeric"
+            min="0"
+            step="1"
+            value={backupCount}
+            onChange={(event) => onBackupCountChange(event.target.value)}
+            required
+          />
+        </label>
+      )}
     </>
   );
 }

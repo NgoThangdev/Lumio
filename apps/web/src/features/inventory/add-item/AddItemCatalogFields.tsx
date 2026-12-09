@@ -101,7 +101,7 @@ export function AddItemCatalogFields({
         </select>
       </label>
       {locations.isPending && (
-        <p className="muted">{tr('common:loadingLocations2')}</p>
+        <p className="muted">{tr('common:loadingLocations')}</p>
       )}
       {locations.isError && (
         <Notice kind="error">

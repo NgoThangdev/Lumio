@@ -6,3 +6,6 @@ dist/
 !.env.example
 .neon
 .orca/tasks/
+test-results/
+playwright-report/
+blob-report/

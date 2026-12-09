@@ -15,7 +15,11 @@ export function HouseholdBoundary() {
     queryFn: () => api<Household[]>('/households'),
   });
   if (households.isPending)
-    return <p className="muted">{tr('common:loadingHousehold')}</p>;
+    return (
+      <p className="muted" role="status">
+        {tr('common:loadingHousehold')}
+      </p>
+    );
   if (households.isError)
     return <Notice kind="error">{localizedError(households.error)}</Notice>;
   const household = households.data.find((entry) => entry.id === householdId);

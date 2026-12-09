@@ -24,6 +24,7 @@ export interface IntelligenceItem {
     openedAt?: Date | null;
     openedUseByDate?: Date | null;
   }[];
+  modeChangedAt?: Date | null;
   actions: { quantity: Decimal; createdAt: Date; type?: string }[];
 }
 
@@ -40,6 +41,15 @@ export function purchasableSuggestionQuantity(
   return openedTrackingEnabled
     ? gap.toDecimalPlaces(0, Prisma.Decimal.ROUND_CEIL)
     : gap;
+}
+
+export function usageAfterModeChange<T extends { createdAt: Date }>(
+  actions: T[],
+  cutoff?: Date | null,
+): T[] {
+  return cutoff
+    ? actions.filter((action) => action.createdAt > cutoff)
+    : actions;
 }
 
 export function assessItem(
@@ -74,7 +84,10 @@ export function assessItem(
   }
 
   const windowStart = addCalendarDays(today, -13);
-  const recentUses = item.actions.filter((action) => {
+  const recentUses = usageAfterModeChange(
+    item.actions,
+    item.modeChangedAt,
+  ).filter((action) => {
     const date = localCalendarDate(action.createdAt);
     return (
       (action.type === undefined ||

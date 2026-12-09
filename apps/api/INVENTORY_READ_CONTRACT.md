@@ -20,9 +20,21 @@ All routes require the existing session cookie and scope data to the URL househo
 
 Opened/unopened quantities and effective batch expiry follow the [opened quantity contract](OPENED_QUANTITY_CONTRACT.md). Expiry-range, shopping-status, and physical stock-check filters remain unavailable. Unsupported filters return 400 instead of silently yielding misleading results. This endpoint does not add predictions or purchase suggestions.
 
+## Item detail
+
+`GET /api/households/:householdId/items/:itemId` includes the item's numeric `stockRevision` alongside its tracking mode, state, batches, and change history. This existing field is the concurrency token to send as `expectedStockRevision` to the Admin [tracking mode change command](ITEM_LIFECYCLE_CONTRACT.md#tracking-mode-change). A successful command returns the same detail shape with the incremented revision.
+
 ## Home
 
 `GET /api/households/:householdId/home/needs-attention` returns `{ items: [...] }`, at most four items. An empty list means the section can be hidden. Each entry supplies `itemId`, `name`, `trackingMode`, existing `lowStockRisk` and `expiryRisk`, server-owned `priority` (`CRITICAL`, `HIGH`, `MEDIUM`), `action` (`BUY`, `USE_SOON`, `OPEN_REFILL`, `VIEW_ITEM`), a primary `reason`, and all relevant `reasons`.
+
+Each entry also supplies the amounts needed to display it. Fields that do not apply to the tracking mode are present as `null`.
+
+| Field | `QUANTITY` | `FIVE_LEVEL`, `PRESENCE_BACKUP` |
+|---|---|---|
+| `primaryUnit` | Item's primary unit | Item's primary unit |
+| `eligibleStock` | Decimal string, the same value as the stock-intelligence assessment's `eligibleStock` | `null` |
+| `backupCount` | `null` | Integer, the item's backup count |
 
 Ordering is a technical presentation rule: out-of-stock or existing Must Buy risk first; then Use Soon; then other Buy risk; then Open refill; then Low. Ties use item name and ID. Expiry alone selects `USE_SOON` and never creates Buy risk. When an item has both expiry and independently calculated critical Buy risk, Buy leads and the expiry explanation remains in `reasons`. `OPEN_REFILL` refers to the existing state action; other action values are navigation intents, not mutations. Home reuses the existing default stock-intelligence shopping horizon and does not create shopping entries.
 
@@ -65,3 +77,9 @@ For state modes, `expiryExplanation` and `suggestion` remain `null`; `recommende
 Home `items[]` adds `primaryExplanation: Explanation` and `supportingExplanations: Explanation[]`. The server selects the primary descriptor from the same action and priority choice it uses today: Use Soon leads with expiry; a state Buy or Open refill leads with its action reason; a quantity Buy or Low item leads with its first stock reason. Other applicable stock and expiry descriptors are supporting explanations. Home's existing English `reason` and `reasons`, risk flags, action, priority, ordering, and four-item limit remain unchanged. For example, a critical Buy item that also expires soon has a Buy primary descriptor and a `QUANTITY_USE_SOON` supporting descriptor.
 
 This addition covers live assessments and Home only. Existing HTTP error `message` fields still include English prose (for example invalid shopping date and Inventory filter errors), while some endpoints already return machine-readable error codes. Persisted Shopping Trip `suggestedReason` snapshots, including skipped-previous-trip reasons, remain English strings and are not rewritten or localized by these descriptors. Error localization and future Shopping snapshot descriptors require a separate contract and migration plan. Existing English reason fields remain available during FE adoption.
+
+## Item read assessment
+
+`GET /api/households/:householdId/items/:itemId` adds `assessment` to the item response. It is the same object that `GET /stock-intelligence` returns in `assessments[]` for this item with the default shopping date (no `shoppingDate` query), computed in the same transaction as the item read. It is `null` for an archived item (readable by an Admin only) and when no assessment exists for the item. Existing item fields and authorization are unchanged.
+
+The response also includes top-level `shoppingDate`, a `YYYY-MM-DD` string identifying the shopping date used to compute `assessment`, taken directly from the same stock-intelligence result. It is `null` exactly when `assessment` is `null`, including for archived items.

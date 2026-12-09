@@ -23,24 +23,143 @@ Việc "có code" khác với "đã xác minh". Hãy phân biệt: có trong sou
 
 | Mã | Việc | Trạng thái | Phụ thuộc |
 |---|---|---|---|
-| T01 | Chốt phạm vi đợt refactor đầu và làm baseline: xác minh branch, chạy unit test và e2e trên DB cách ly | ĐỀ XUẤT, chưa bắt đầu | – |
-| T02 | Phân loại tài liệu hiện hành và tài liệu lịch sử. Trích checklist acceptance còn giá trị, thêm index, rồi mới archive. Không xoá migration, contract, spec gốc | Xong trên nhánh `chore/cleanup` (08/12/2026), chưa merge vào `main`: đã xoá 9 doc slice/design lịch sử, chuyển checklist chưa thử sang T10 và quy tắc deep link sang `NOTIFICATIONS_CONTRACT.md`, sửa câu lỗi thời trong `AGENTS.md`, `conventions.md`, `design-system.md`; xoá code thừa (`DisabledPushTransport`, type `RecentActivity`, devDependency `source-map-support`). Thêm `INVENTORY_ACTIONS_CONTRACT.md` (config, Use, route state) và `AUTH_CONTRACT.md` (auth, tạo household, `/api/ready`) cho phần trước đây chỉ có trong doc lịch sử; bổ sung route và mục Settings trong `architecture.md`, health check và workflow migration trong `deployment.md`; thêm `README.md` gốc làm index | T01 |
-| T03 | Sửa cảnh báo React Effect / draft-state theo từng flow, không ghi đè input của người dùng | Đang làm qua Orca: **BrowserPushSection đã merge** (`26ef4dd`). **NotificationPreferencesSection xong**, chờ merge. Còn ShoppingPage, StockCheckPanel | T01 |
+| T01 | Chốt phạm vi đợt refactor đầu và làm baseline: xác minh branch, chạy unit test và e2e trên DB cách ly | Xong, đã merge `2d02b3c` (09/12/2026). Orca task `t01-isolated-test-db`: biến `TEST_DATABASE_URL` (DB tên kết thúc `_test`, chỉ localhost); `node apps/api/scripts/test-db.mjs prepare|reset`; API e2e có setup file guard; Playwright tự chạy API cổng 3100 và Vite 5174 trên DB test. Đã tạo `lumio_test`, migrate deploy 26/26. Baseline: API e2e 162/162 qua (27 file), Playwright 5/5 qua; `pg_stat_database` cho thấy ghi vào `lumio_test`. Thiếu `TEST_DATABASE_URL` thì Playwright từ chối. Root `.env` local đã thêm `TEST_DATABASE_URL` | – |
+| T02 | Phân loại tài liệu hiện hành và tài liệu lịch sử. Trích checklist acceptance còn giá trị, thêm index, rồi mới archive. Không xoá migration, contract, spec gốc | Xong, đã merge vào `develop` qua PR #10 (08/12/2026; `main` chưa có): đã xoá 9 doc slice/design lịch sử, chuyển checklist chưa thử sang T10 và quy tắc deep link sang `NOTIFICATIONS_CONTRACT.md`, sửa câu lỗi thời trong `AGENTS.md`, `conventions.md`, `design-system.md`; xoá code thừa (`DisabledPushTransport`, type `RecentActivity`, devDependency `source-map-support`). Thêm `INVENTORY_ACTIONS_CONTRACT.md` (config, Use, route state) và `AUTH_CONTRACT.md` (auth, tạo household, `/api/ready`) cho phần trước đây chỉ có trong doc lịch sử; bổ sung route và mục Settings trong `architecture.md`, health check và workflow migration trong `deployment.md`; thêm `README.md` gốc làm index | T01 |
+| T03 | Sửa cảnh báo React Effect / draft-state theo từng flow, không ghi đè input của người dùng | Xong trên nhánh `refactor/ui-updated` (09/12/2026), lint web còn 0 cảnh báo. BrowserPushSection merge ở `26ef4dd`. NotificationPreferences lấy lại diff của task Orca cũ (task đó dựa trên nhánh cũ nên đã bỏ). ShoppingPage chỉ lưu entry người dùng sửa, nên draft theo dữ liệu trip mới nhất; sửa luôn lỗi draft lấy từ cache cũ. StockCheckPanel reset theo revision lúc render. Đã thử trên trình duyệt headless: lưu preferences, nhập số lượng và Purchased (API lưu đúng). StockCheckPanel chưa thử trên trình duyệt | T01 |
 | T04 | Tách dần `InventoryService` theo Use/Open/Restock/Create. Giữ transaction, lock, order, API | ĐỀ XUẤT | T01, test FEFO và concurrency |
 | T05 | Tách dần `ShoppingService` theo import/entry/Finish/archive. Giữ snapshot, Move, idempotency | ĐỀ XUẤT | T01, T04 |
 | T06 | Tách `HouseholdsService` theo access/settings/invite/deletion. Giữ gate pending và purge an toàn | ĐỀ XUẤT | T01 |
 | T07 | Thử chuẩn hoá contract FE–BE trên một flow trước khi chọn shared types hay OpenAPI client (`packages/shared` đang trống) | ĐỀ XUẤT | T01, contract ổn định |
 | T08 | Đo bundle rồi cân nhắc lazy-load route. Không đổi chỉ vì có warning | ĐỀ XUẤT | T01 |
-| T09 | Cho phép đổi tracking mode sau khi đã tạo item. Cần quyết định nghiệp vụ cho từng hướng chuyển (batch, history, shopping) trước khi viết migration hay code | ĐÃ CHỐT nhu cầu, chưa triển khai. `ITEM_LIFECYCLE_CONTRACT.md` vẫn ghi Edit không đổi mode | quyết định sản phẩm |
-| T10 | Hoàn thiện acceptance trên trình duyệt: auth/role, invite, offline, Push, Add Item expiry, Shopping Move, stock-check stale/batch/multi-location. Các nhánh chưa thử trong lượt acceptance 26/10/2026: role Admin/Member, invite và session hết hạn, offline, đăng ký Push, Shopping cho item không phải quantity, Move/carryover, snapshot gợi ý không rỗng, lỗi 409 thô của Check Location, `BATCH_DETAIL_REQUIRED`, cô lập nhiều location, sửa tồn kho từ Item Detail. Add Item: hạn dùng hiện trên form nhưng đọc lại thành null, chưa rõ mất ở đâu. Kiểm tra nhánh nào đã thử sau 26/10/2026 | Xong một phần | fixture, tài khoản thử |
+| T09 | Cho phép đổi tracking mode sau khi đã tạo item. Cần quyết định nghiệp vụ cho từng hướng chuyển (batch, history, shopping) trước khi viết migration hay code | ĐÃ CHỐT nhu cầu và hướng xử lý (09/12/2026). Đã merge `9dc06ee` (Orca `--accept-reviewed`, vì run dừng `budget_exceeded` trước QA web và Opus review; đã review và chạy lại check bằng tay): `PUT /:itemId/tracking-mode`, form Admin trên Item Detail. API unit 215 qua, API e2e 163/163 và Playwright 5/5 qua trên `lumio_test`, build/lint qua; chưa thử trên trình duyệt. Đã bỏ thay đổi của worker làm check PENDING thành STALE sau mọi thao tác kho (đổi hành vi chung, không cần cho T09). Endpoint riêng, chỉ Admin, có `expectedStockRevision`, chạy trong một transaction; ghi `InventoryItemChange`, tăng `stockRevision` (Undo cũ hết hiệu lực, stock check thành STALE). QUANTITY → state mode: người dùng nhập trạng thái mới, batch đưa về 0 không tạo inventory action; bản ghi `InventoryItemChange` loại `MODE_CHANGE` lưu ảnh chụp batch trong `before` (hướng A, 09/12/2026, vì `InventoryActionType` không có loại correction và không đổi schema). State mode → QUANTITY: nhập số lượng, đơn vị, hạn dùng, location như Add Item (được đổi `primaryUnit`). FIVE_LEVEL → PRESENCE: EMPTY thành không có, mức khác thành có, giữ `backupCount`. PRESENCE → FIVE_LEVEL: người dùng chọn mức. Chặn khi item đang trong trip DRAFT/SHOPPING (trả `tripIds`); chặn khi item đã archive. Giữ cấu hình của mode cũ; dự đoán chỉ dùng lịch sử từ lúc đổi mode. `ITEM_LIFECYCLE_CONTRACT.md` vẫn ghi Edit không đổi mode | quyết định sản phẩm |
+| T10 | Hoàn thiện acceptance trên trình duyệt: auth/role, invite, offline, Push, Add Item expiry, Shopping Move, stock-check stale/batch/multi-location. Các nhánh chưa thử trong lượt acceptance 26/10/2026: role Admin/Member, invite và session hết hạn, offline, đăng ký Push, Shopping cho item không phải quantity, Move/carryover, snapshot gợi ý không rỗng, lỗi 409 thô của Check Location, `BATCH_DETAIL_REQUIRED`, cô lập nhiều location, sửa tồn kho từ Item Detail. Add Item: hạn dùng hiện trên form nhưng đọc lại thành null, chưa rõ mất ở đâu. Kiểm tra nhánh nào đã thử sau 26/10/2026. **09/12/2026:** thêm bộ Playwright mobile `apps/web/e2e` (Orca task `t10-playwright-acceptance`, đã merge `5e0430c`), chạy bằng `LUMIO_E2E_ALLOW_LOCAL=1 npx playwright test -c apps/web/playwright.config.ts`, mỗi lần chạy tạo fixture `e2e-<runId>` mới và không dọn. Kết quả 5/5 qua, hai lần liên tiếp, trên `lumio_local`: hạn dùng của Add Item giữ đúng qua API và Item Detail (lỗi null không tái hiện); Member không thấy Danger zone và ô sửa tên household, Admin thấy; Purchased lưu đúng số lượng; Confirm ở Location check bỏ trạng thái Pending. Còn lại: invite/session hết hạn, offline, Push, Shopping cho item không phải quantity, Move/carryover, snapshot gợi ý, 409 của Check Location, `BATCH_DETAIL_REQUIRED`, nhiều location. Phát hiện thêm: `AddItemForm.tsx:32` có câu tiếng Anh viết cứng ("Choose a category…") | Xong một phần | fixture, tài khoản thử |
 | T11 | Xác minh deploy live: migration trên Neon, proxy `/api` và cookie trên Cloudflare, API và notification trên Render | Xong một phần. Chưa có kiểm tra live | quyền truy cập platform |
 | T12 | Quyết định có bật Render Cron để purge household không. Chạy dry-run trước; cần duyệt riêng trước khi chạy `--execute` | Xong một phần. CLI có trong source | T11 |
 | T13 | Thử Push end-to-end trên thiết bị thật và bật automation production có kiểm soát. Không tự bật | Xong một phần | T11, VAPID |
 | T14 | Dịch `suggestedReason` của Shopping đã lưu và các thông báo lỗi HTTP còn tiếng Anh | Xong một phần | quyết định sản phẩm, T07 |
 | T15 | Demo seed tái lập được theo master prompt §49. Không seed production | Xong một phần | T01, DB riêng |
 | T16 | Phần polish chưa xác minh: shopping reminder, trigger cho household event, Undo cho Restock/Open/Shopping, bấm thông báo mở quick action, test FE tự động | Chưa quyết định | ưu tiên sản phẩm |
+| T17 | Rà UI/UX theo chuẩn (`web-design-guidelines`) và sửa từng màn, giữ phong cách kawaii/sage. Chi tiết ở mục T17 bên dưới | Task A–I đã xong trên nhánh `refactor/ui-updated` (09/12/2026), chưa merge `develop`. H–I đã thử trên trình duyệt headless; chưa thử trên điện thoại thật | – |
 
 Đề xuất thứ tự: chủ dự án chọn T01–T02 làm đợt đầu. Không tự triển khai toàn bộ danh sách.
+
+## Kế hoạch hoàn thiện Phase 1 (ĐÃ CHỐT 09/12/2026)
+
+Code giao Orca (worker Codex); phiên Claude chỉ triage, QA, review, chạy e2e/trình duyệt. Quyết định nghiệp vụ, production và xoá dữ liệu vẫn chờ chủ dự án.
+
+- **Đợt 0, đóng phần dở:** merge Orca T10 và commit `@playwright/test`; task Orca `t17-ui-i18n-cleanup` (câu viết cứng ở AddItemForm, copy "suggestions snapshot", key `loadingLocations2` trùng, ID trip thô khi archive bị chặn, `error.message` thô của catalog); chỉ merge vào nhánh đang chạy (`refactor/ui-updated`), không tự push hay mở PR sang nhánh khác; chủ dự án thử T17 trên điện thoại thật.
+- **Đợt 1, T01:** DB `lumio_test` riêng trên Postgres local. API e2e và Playwright chỉ chạy khi DB có tên kết thúc bằng `_test`. Script `prepare`/`reset` chỉ cho DB `_test`. Task Orca `t01-isolated-test-db` đã merge `2d02b3c` (09/12/2026). Đã merge T10 (`5e0430c`, `d9bdfab`) và T17 cleanup (`7ac4271`); T09 đang chạy.
+- **Đợt 2, quyết định (song song):** bảng hướng chuyển T09; cách lưu `suggestedReason` (T14); chọn mục T16; nhóm "Unlocated" cho món tồn 0 và thẻ "Archived items" khi trống; có làm T04–T08 trong Phase 1 không.
+- **Đợt 3, triển khai:** T09; phần còn lại của T10 trên DB test; T15 demo seed; T14; mục T16 được chọn; task J tách `index.css` có so pixel. T08 đo bundle làm sớm vì nhỏ; T07 thử trên đúng flow của T14.
+- **Đợt 4, production (chủ dự án có mặt):** T11 kiểm tra live; T12 dry-run purge (`--execute` và Cron duyệt riêng); T13 Push trên thiết bị thật.
+- **Khuyến nghị:** T04–T06 (tách service) để sau khi Phase 1 đủ tính năng. Nếu làm thì làm sau T01, từng service một, có Opus review và API e2e trên DB test.
+
+## T17: UI/UX standards pass
+
+**ĐÃ CHỐT (08/12/2026):**
+- Chuẩn review là skill `.claude/skills/web-design-guidelines`, đứng dưới master prompt và `docs/frontend/design-system.md` (xem mục "UI review standard" ở đó). Giữ nhận diện ivory/sage, Nunito, card, minh hoạ kawaii.
+- Nav giữ Home, Inventory, Shopping, Households; Settings ở icon bánh răng trên topbar (đã ghi vào design-system).
+- Thẻ Use/Restock trên Home mang ý định: `/inventory?intent=use|restock` → chạm dòng → `/inventory/:itemId?action=use|restock`, Item Detail mở sẵn form tương ứng (state mode: cuộn tới khối cập nhật mức hoặc thêm backup). Inventory chỉ hiện banner, không tự bật filter Low.
+- Tiến độ: task B (3 field API) đã merge `f9d7474`; 186 unit test qua, chưa chạy thật trên DB. Task A (a11y và i18n) đã merge `ee49195`; i18n:check, build qua, lint không thêm cảnh báo; chủ dự án duyệt merge. Task C (FE dùng field mới; item read thêm `shoppingDate`) đã merge `20bb8f1`; API 186 unit test, web build, lint, i18n:check qua; chưa chạy e2e. Task dọn i18n sau A/C làm trực tiếp (chưa commit): `Notice` không dịch lại children, sửa VI `lumioHouseholdsTitle`, chuyển 4 chuỗi viết cứng vào locale, xoá 7 key không dùng, `Item.assessment`/`shoppingDate` thành optional; i18n:check, build, lint qua. Task D (intent Home → Inventory → Item Detail, chip −1/−2) đã merge `49174de`; i18n:check, build, lint qua. Task E (filter Inventory đọc từ URL, search debounce + `replace`, nút "Bỏ thao tác" dùng `replace`) đã merge `6b4f0b2`; build, lint, i18n:check qua. Task F (dòng Shopping thu gọn hiện số lượng gợi ý, điền sẵn số lượng mua cho món QUANTITY không đếm gói) đã merge `c1dfe63`; build, lint, i18n:check qua. Task G làm trực tiếp, thu hẹp theo khảo sát (98 token, dark mode đủ): nút Archive khi vuốt dùng `--green`/`--green-deep` (trước 3,41:1, không đạt AA), viền focus Settings và `.state-level-actions` về 3px `--focus`, 4 bóng và lớp phủ dialog thành token có giá trị dark, xoá 2 token không dùng; không gộp 57 token chỉ dùng một chỗ, thêm quy tắc tạo token vào design-system; build, lint qua, chưa thử trình duyệt.
+- Còn lại từ task A: dòng trip mở bằng Link và dùng `tripQuery` cache; nháp số lượng có thể lấy từ dữ liệu cache cũ (cần thử trên trình duyệt).
+- Trong đợt này, giao Orca:
+  - BE: `GET /trips` thêm `entryCounts { MUST_BUY, SHOULD_BUY, OPTIONAL }` (đếm mọi entry), cập nhật `SHOPPING_CONTRACT`.
+  - BE: `needs-attention` thêm số lượng (`eligibleStock` và `primaryUnit` cho Quantity, `backupCount` cho state mode), cập nhật `INVENTORY_READ_CONTRACT`. FE bỏ query `groupBy=none` trên Home.
+  - BE: `GET /items/:itemId` trả kèm `assessment` (chỉ thêm field), cập nhật contract. FE Item Detail bỏ query stock-intelligence toàn household.
+  - FE: form Use có chip −1 / −2 cố định cạnh ô số lượng; chip chỉ điền số, người dùng vẫn bấm xác nhận. Preset theo thói quen (§13) để sau.
+  - FE: snapshot Home đếm cảnh báo theo location từ `lowStockRisk` và `expiryRisk` có sẵn trong group entries.
+
+**Rà lại 09/12/2026 (code + trình duyệt headless, chưa sửa gì):**
+Chạy Chrome headless (Playwright, script ở scratchpad, không vào repo) trên web/API local `lumio_local`, tài khoản fixture `t17-audit@example.test` với household "T17 Audit Home" (7 món, 1 trip). Đã chụp 16 màn ở 390px light, 320px, dark và VI. Không trang nào cuộn ngang ở 390 hay 320. Không có lỗi console ngoài 401 lúc chưa đăng nhập. Đã thấy chạy đúng: intent Home → Inventory (banner), `?action=use` mở form Use và focus ô số lượng, chip −1/−2, mục cuối không bị bottom nav che, dark mode. Độ tương phản chưa đo bằng công cụ, chỉ nhìn ảnh. Chưa thử trên điện thoại thật.
+
+**Đã sửa sau lượt rà (09/12, chưa commit). Đã chụp lại bằng trình duyệt headless, chưa thử trên máy thật:**
+- Task H:
+  - 26 giá trị locale EN dạng enum đổi thành chữ thường đọc được.
+  - Bỏ ký tự vỡ trên nút Quick Purchase.
+  - Sửa số ít/số nhiều "1 item" trên Home và Shopping.
+  - Nhãn `/attention` chuyển qua key i18n.
+  - `<summary>` không có class được tối thiểu 44px.
+  - Bỏ timezone viết cứng trong `suggestedCycleHint`.
+- Task I (Settings):
+  - Thứ tự mới: Giao diện → Thông báo → Push → Household → Offline → Yêu cầu xoá → Vùng nguy hiểm → Đăng xuất.
+  - Shopping defaults, inventory defaults và catalog thu vào disclosure.
+  - Delete household chuyển vào "Danger zone": chỉ Admin thấy, thu gọn mặc định, dùng chung hook `useSettingsHousehold`.
+  - Appearance dùng nhóm radio Light/Dark/Device.
+  - Jump link thành một dòng cuộn ngang.
+  - Nhãn select đổi thành "Household", có dòng "Your role".
+  - Dòng "all alerts off" chuyển vào trong card.
+  - Quiet hours dùng cùng kiểu hàng với các mục khác; form unit có khoảng cách.
+  - Copy offline và yêu cầu xoá bỏ thuật ngữ kỹ thuật.
+  - Trang Settings ở 390px giảm từ khoảng 5.900px xuống khoảng 3.250px.
+- Kiểm tra đã chạy: i18n:check, build, lint (5 cảnh báo cũ). Trên trình duyệt headless đã thử: bấm Dark/Light/Device, phím mũi tên, mở Danger zone, jump link.
+- Chưa kiểm: Settings ở góc nhìn Member (theo code thì Danger zone bị ẩn); Delete household thật; trip draft vẫn còn đoạn chữ về "suggestions snapshot".
+
+Lỗi mới, tìm ngày 09/12 (phần chưa sửa xem mục trên):
+- Trung bình, toàn app:
+  - 26 giá trị locale EN là enum thô (`common.json`: `"quarter": "QUARTER"`, `"threeQuarters": "THREE_QUARTERS"`, `"useSoon": "USE_SOON"`…; còn `inventory:expiring`, `shopping:moved`). Bản VI dịch đúng.
+  - Lộ rõ ở nút chọn mức Five-level, ô "Current level", Stock health, Location check, dòng Inventory ("QUARTER · 0 backups") và hoạt động trên Home. Badge có CSS uppercase nên nhìn không lỗi.
+- Trung bình, Shopping: ký tự `ï¼‹` (UTF-8 bị mã hoá hai lần) hiện trên nút Quick Purchase (`ShoppingPage.tsx:137`, có từ `e5ab774`).
+- Thấp:
+  - Số món của trip dùng `tr('common:items')` cứng nên hiện "1 items" (`HomeTripSection.tsx:51`, `ShoppingPlans.tsx:75-76`).
+  - `AttentionPage.tsx:17-26` viết cứng nhãn tiếng Anh (Low stock, Use soon, Five-level, Presence and backup) nên `/attention` vẫn hiện tiếng Anh khi chọn VI.
+  - Copy Shopping lộ timezone thô "Asia/Ho_Chi_Minh".
+  - Trip draft hiện đoạn giải thích kỹ thuật về "suggestions snapshot".
+  - Trên Item Detail, `<summary>` mặc định chỉ cao 24px (Additional stock dates, Edit name, Archive item); trong Settings cũng vậy (Remove category/location).
+- Settings (mobile, trang dài khoảng 5.900px ở 390px, dài nhất app):
+  - Trung bình:
+    - Khối Delete household hiện mở sẵn với 16 số liệu, ô xác nhận và nút xoá ngay giữa trang, nằm trước catalog, Notifications và Push.
+    - Các mục nên làm: thu vào disclosure, chuyển xuống cuối thành vùng nguy hiểm.
+    - Thiết lập Admin (shopping defaults, inventory defaults với 7 ô, catalog) cũng mở sẵn.
+  - Thấp:
+    - Jump link chiếm 4 dòng ở 390px.
+    - Appearance dùng checkbox "Dark Mode" cộng nút "Use device setting" bị disabled, nút này dính sát nhãn "Language". Nên dùng một nhóm 3 lựa chọn Light/Dark/Device.
+    - Nhãn select "Household for shopping settings" sai phạm vi: select này chọn household cho mọi thiết lập.
+    - "Household settings" không nằm trong card như các section khác.
+    - Trong card inventory defaults có hai nút lưu: "Save unit default" dính sát nhãn "Buy threshold".
+    - Dòng "All alert categories are currently off…" nằm ngoài card Notifications, phía trên card.
+    - Quiet hours đặt checkbox bên trái, trong khi các mục khác đặt bên phải.
+    - Chữ mang tính kỹ thuật: "Offline app shell / service worker", "no active deletion worker".
+- Ghi nhận, chưa phải lỗi (cần chủ dự án quyết): món Quantity tồn 0 chưa có batch được xếp vào nhóm "Unlocated" dù đã chọn location lúc Add Item. Ở trang Inventory, thẻ "Archived items" vẫn hiện khi trống.
+
+**Danh sách 08/12 dưới đây phần lớn đã sửa trong task A–F.** Đã kiểm code/trình duyệt ngày 09/12: skip link, `h1` Home và Item Detail (tên món), `HouseholdSwipeCard`, `role="status"` (boundary, Households, Inventory insights), `spellCheck`, `enterKeyHint`, `touch-action`, `overscroll-behavior`, các chuỗi viết cứng ở danh sách, search Inventory (E), chip −1/−2 và assessment trên item read (C/D), số lượng và điền sẵn ở Shopping (F), dòng trip là Link. Settings: Back là Link về Home của household, jump link đúng thứ tự (có Offline). Auth tab chuyển sang `aria-pressed`. Còn lại: key `loadingLocations2` trùng; chưa kiểm lại dialog archive hiện ID trip thô và `error.message` thô của catalog.
+
+**Lỗi đã tìm 08/12 (lịch sử):**
+- Nền tảng:
+  - Trung bình: thiếu skip link tới `<main>`; Home không có `h1`; `HouseholdSwipeCard` dùng button kèm `navigate()` thay cho Link.
+  - Thấp: loading của `HouseholdBoundary` thiếu `role="status"`; 4 chuỗi locale dùng `...`; ô email thiếu `spellCheck={false}`; chưa có `touch-action: manipulation`, `text-wrap: balance` cho heading, `tabular-nums` cho số; 4 `<dialog>` chưa có `overscroll-behavior: contain`.
+- Home (Thấp): số và đơn vị chưa dùng non-breaking space; ô search thiếu `enterKeyHint="search"`; key `loadingLocations` trùng `loadingLocations2`.
+- Toàn app (Trung bình): chuỗi tiếng Anh viết cứng nên vẫn hiện tiếng Anh khi chọn VI. `i18n:check` không bắt được lỗi này. Các vị trí:
+  - `ItemLifecyclePanel.tsx:76-79`, `ItemStockConfiguration.tsx:156`, `StateModeActions.tsx:189`, `ItemDetailPage.tsx:155`
+  - `InventoryInsights.tsx:270` ("suggested")
+  - `HouseholdMembersPage.tsx:149`, `QuickPurchasePage.tsx:163,205`, `ShoppingPage.tsx:199`
+- Inventory list:
+  - Trung bình: ô search ghi lên URL ở mỗi ký tự bằng push, nên nút Back lùi từng chữ. State chỉ đọc từ URL một lần nên Back đổi URL mà danh sách không đổi. Mỗi ký tự gửi một request (không debounce). Cách sửa: `replace`, lấy state từ URL, debounce.
+  - Thấp: lỗi catalog hiện `error.message` thô (`InventoryFilters.tsx:211`); loading gợi ý thiếu `role="status"` (`InventoryInsights.tsx:290`); dialog archive hiện ID trip thô ("Open blocking trip <uuid>").
+- Item Detail:
+  - Thấp: `h1` là "Item detail" chung chung, còn tên món là `h2`; loading thiếu `role="status"` (`ItemDetailPage.tsx:146`).
+  - UX: form Use để trống số lượng, chưa có nút nhanh kiểu −1/−2 như ví dụ ở master prompt §12. Trang tải toàn bộ stock-intelligence của household chỉ để lấy assessment của một món.
+- Không phải lỗi skill, cần làm khi dọn nền tảng: `index.css` 3.817 dòng với khoảng 90 token màu, nhiều token chỉ dùng cho một màn.
+
+- Shopping:
+  - Trung bình (UX):
+    - Ở shopping mode, dòng checklist khi thu gọn không hiện số lượng cần mua. Master prompt §27 ví dụ "Eggs — 20".
+    - Số lượng mua không được điền sẵn từ `suggestedQuantity`, nên tick "Purchased" vẫn buộc phải gõ số. Master prompt §21 ghi "adjust actual quantity if needed".
+  - Trung bình: dòng trip trong danh sách là button gọi API rồi mới hiện trip, nên đổi sang Link (`ShoppingPlans.tsx:64-68`).
+  - Thấp: chuỗi "-day" viết cứng; loading danh sách trip và chi tiết trip thiếu `role="status"`; câu được ghép từ nhiều mảnh `tr()` (`ShoppingPlans.tsx:101-110,128-131`) làm sai trật tự từ khi dịch sang VI.
+- Settings, Auth, Households (Thấp):
+  - Tab đăng nhập/đăng ký dùng `role="tab"` nhưng thiếu tabpanel và phím mũi tên.
+  - Thứ tự jump link trong Settings khác thứ tự các section.
+  - Nút Back của Settings dùng `navigate(-1)`, nên sẽ thoát khỏi app nếu người dùng mở Settings trực tiếp.
+  - Loading của Households thiếu `role="status"`.
+
+**Audit code đã xong (08/12/2026).** Độ tương phản và vùng bấm thực tế cần kiểm trên trình duyệt.
+
+**Thứ tự làm dự kiến:**
+1. Nền tảng.
+2. Hai thay đổi BE.
+3. Từng màn.
+
+Task Orca gói theo màn hoặc chủ đề.
 
 ## KHÔNG CHẮC
 
@@ -53,5 +172,4 @@ Việc "có code" khác với "đã xác minh". Hãy phân biệt: có trong sou
 
 - `packages/shared` đang trống, FE tự khai báo API types. Chưa chọn giữa shared schemas và OpenAPI client.
 - Generated Prisma đang được track trong git, gây churn diff. Chỉ cân nhắc untrack khi CI, build và deploy đều tự generate lại được.
-- Thêm README ở gốc repo.
 - Đã biết: lint web có cảnh báo React Effect (T03); bundle chính vượt 500 kB (T08). Đây là tín hiệu cần kiểm tra, chưa chắc là bug.

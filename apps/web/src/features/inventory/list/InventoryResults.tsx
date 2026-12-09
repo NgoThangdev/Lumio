@@ -11,6 +11,7 @@ import { ControlIcon } from '@/shared/ui/ControlIcon';
 import { formatNumber, localizedEnum, tr } from '@/shared/i18n';
 import { localizedError } from '@/shared/i18n';
 import { InventoryLifecycleSwipe } from './InventoryLifecycleSwipe';
+import type { InventoryIntent } from './inventoryIntent';
 
 function locationLabel(item: Item, locations?: CatalogOption[]) {
   if (item.trackingMode === 'QUANTITY') {
@@ -42,6 +43,7 @@ function InventoryItemRow({
   item,
   assessment,
   base,
+  intent,
   place,
   stock,
   locations,
@@ -52,6 +54,7 @@ function InventoryItemRow({
   item: Item;
   assessment: InventoryRead['items'][number]['assessment'];
   base: string;
+  intent: InventoryIntent | null;
   place?: string;
   stock?: InventoryGroupEntry;
   locations?: CatalogOption[];
@@ -77,7 +80,7 @@ function InventoryItemRow({
       <Link
         className={`row inventory-row${isAdmin ? ' has-swipe-actions' : ''}`}
         draggable={false}
-        to={`${base}/inventory/${item.id}`}
+        to={`${base}/inventory/${item.id}${intent ? `?action=${intent}` : ''}`}
       >
         <ItemVisual name={item.name} />
         <span className="item-identity">
@@ -111,6 +114,7 @@ export function InventoryResults({
   error,
   groupBy,
   base,
+  intent,
   locations,
   hasFilters,
   householdId,
@@ -122,6 +126,7 @@ export function InventoryResults({
   error: Error | null;
   groupBy: string;
   base: string;
+  intent: InventoryIntent | null;
   locations?: CatalogOption[];
   hasFilters: boolean;
   householdId: string;
@@ -159,6 +164,7 @@ export function InventoryResults({
             item={item}
             assessment={assessment}
             base={base}
+            intent={intent}
             locations={locations}
             householdId={householdId}
             isAdmin={isAdmin}
@@ -198,6 +204,7 @@ export function InventoryResults({
                   item={match.item}
                   assessment={match.assessment}
                   base={base}
+                  intent={intent}
                   place={
                     groupBy === 'location'
                       ? undefined

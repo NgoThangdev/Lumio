@@ -15,6 +15,7 @@ export type TripSummary = {
   plannedDate: string;
   status: 'DRAFT' | 'SHOPPING' | 'RESTOCKED';
   _count?: { entries: number };
+  entryCounts: { MUST_BUY: number; SHOULD_BUY: number; OPTIONAL: number };
 };
 
 export function HomeTripSection({
@@ -47,8 +48,32 @@ export function HomeTripSection({
           </span>
           <span className="home-trip-copy">
             <strong>
-              {formatNumber(nextTrip._count?.entries ?? 0)} {tr('common:items')}
+              {formatNumber(nextTrip._count?.entries ?? 0)}
+              {'\u00a0'}
+              {tr(
+                nextTrip._count?.entries === 1 ? 'common:item' : 'common:items',
+              )}
             </strong>
+            {nextTrip.entryCounts.MUST_BUY > 0 && (
+              <small>
+                {tr(
+                  nextTrip.entryCounts.MUST_BUY === 1
+                    ? 'home:mustBuyItem'
+                    : 'home:mustBuyItems',
+                  { count: formatNumber(nextTrip.entryCounts.MUST_BUY) },
+                )}
+              </small>
+            )}
+            {nextTrip.entryCounts.SHOULD_BUY > 0 && (
+              <small>
+                {tr(
+                  nextTrip.entryCounts.SHOULD_BUY === 1
+                    ? 'home:shouldBuyItem'
+                    : 'home:shouldBuyItems',
+                  { count: formatNumber(nextTrip.entryCounts.SHOULD_BUY) },
+                )}
+              </small>
+            )}
             <small>
               {nextTrip.store} · {formatDateOnly(nextTrip.plannedDate)}
             </small>

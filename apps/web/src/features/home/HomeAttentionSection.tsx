@@ -1,6 +1,6 @@
 import type { UseQueryResult } from '@tanstack/react-query';
 import { Link } from 'react-router';
-import type { InventoryRead, NeedsAttention } from '../../shared/api/types';
+import type { NeedsAttention } from '../../shared/api/types';
 import { tr, formatNumber, localizedError } from '../../shared/i18n';
 import { Doodle } from '../../shared/ui/Doodle';
 import { Notice } from '../../shared/ui/primitives';
@@ -9,11 +9,9 @@ import { alertLabel, alertTone } from './homePresentation';
 export function HomeAttentionSection({
   base,
   attention,
-  stock,
 }: {
   base: string;
   attention: UseQueryResult<NeedsAttention>;
-  stock: UseQueryResult<InventoryRead>;
 }) {
   if (
     !attention.isPending &&
@@ -39,18 +37,14 @@ export function HomeAttentionSection({
       ) : (
         <div className="home-attention-grid">
           {attention.data.items.slice(0, 2).map((entry) => {
-            const match = stock.data?.items.find(
-              ({ item }) => item.id === entry.itemId,
-            );
-            const amount = match
-              ? match.item.trackingMode === 'QUANTITY'
-                ? match.assessment.eligibleStock === null
+            const amount =
+              entry.trackingMode === 'QUANTITY'
+                ? entry.eligibleStock === null
                   ? tr('home:stockUnavailable')
-                  : `${formatNumber(match.assessment.eligibleStock)} ${match.item.primaryUnit} ${tr('common:available')}`
-                : `${formatNumber(match.item.backupCount)} ${tr(match.item.backupCount === 1 ? 'common:backup' : 'common:backups2')}`
-              : stock.isPending
-                ? tr('common:loadingStock')
-                : tr('home:stockUnavailable');
+                  : `${formatNumber(entry.eligibleStock)} ${entry.primaryUnit} ${tr('common:available')}`
+                : entry.backupCount === null
+                  ? tr('home:stockUnavailable')
+                  : `${formatNumber(entry.backupCount)} ${tr(entry.backupCount === 1 ? 'common:backup' : 'common:backups2')}`;
             return (
               <Link
                 className="home-attention-card"

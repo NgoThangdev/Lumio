@@ -160,6 +160,13 @@ export function ShoppingEntry({
       </div>
       <div className="entry-summary-meta">
         <span className="eyebrow">{priorityLabel(entry.priority)}</span>
+        {entry.suggestedQuantity !== null && (
+          <span className="entry-summary-quantity">
+            {formatNumber(entry.suggestedQuantity)}
+            {'\u00a0'}
+            {entry.item.primaryUnit}
+          </span>
+        )}
         {(entry.status === 'SKIPPED' || entry.status === 'MOVED') && (
           <span className="entry-decision-status">
             {localizedEnum(entry.status)}

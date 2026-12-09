@@ -53,7 +53,7 @@ export function QuantityStockActions({
         </Card>
       )}
       <Card className="action-card use-action">
-        <details>
+        <details data-item-action="use">
           <summary className="action-summary">
             <span aria-hidden="true">−</span> {tr('common:use')}{' '}
             <span className="disclosure-arrow" aria-hidden="true">
@@ -76,18 +76,38 @@ export function QuantityStockActions({
                 void actions.recordUse().catch(() => undefined);
               }}
             >
-              <label>
-                {tr('common:quantityUsed')}
-                <input
-                  type="number"
-                  inputMode="decimal"
-                  min="0.000001"
-                  step="0.000001"
-                  value={actions.use}
-                  onChange={(event) => actions.setUse(event.target.value)}
-                  required
-                />
-              </label>
+              <div className="use-quantity-field">
+                <label>
+                  {tr('common:quantityUsed')}
+                  <input
+                    type="number"
+                    inputMode="decimal"
+                    min="0.000001"
+                    step="0.000001"
+                    value={actions.use}
+                    onChange={(event) => actions.setUse(event.target.value)}
+                    required
+                  />
+                </label>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="use-quantity-chip"
+                  aria-label={tr('item-detail:useOne')}
+                  onClick={() => actions.setUse('1')}
+                >
+                  −1
+                </Button>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="use-quantity-chip"
+                  aria-label={tr('item-detail:useTwo')}
+                  onClick={() => actions.setUse('2')}
+                >
+                  −2
+                </Button>
+              </div>
               <Button className="wide" disabled={busy}>
                 {tr('common:recordUse')}
               </Button>
@@ -96,7 +116,7 @@ export function QuantityStockActions({
         </details>
       </Card>
       <Card className="action-card restock-action">
-        <details>
+        <details data-item-action="restock">
           <summary className="action-summary">
             <span aria-hidden="true">+</span> {tr('common:restock')}{' '}
             <span className="disclosure-arrow" aria-hidden="true">

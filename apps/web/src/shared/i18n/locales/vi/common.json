@@ -116,9 +116,7 @@
   "loadingInventory": "Đang tải kho đồ…",
   "loadingItemDetail": "Đang tải chi tiết mặt hàng…",
   "loadingLocations": "Đang tải vị trí…",
-  "loadingLocations2": "Đang tải vị trí…",
   "loadingStockAssessment": "Đang tải đánh giá tồn kho…",
-  "loadingStock": "Đang tải tồn kho…",
   "loadingTrips": "Đang tải chuyến mua sắm…",
   "loadingTrip": "Đang tải chuyến mua sắm…",
   "loadingHouseholdS": "Đang tải danh mục và vị trí của hộ gia đình bạn…",
@@ -293,8 +291,9 @@
   "allItems": "← Tất cả mặt hàng",
   "allTrips": "← Tất cả chuyến mua sắm",
   "households3": "← Hộ gia đình",
-  "lumioHouseholdsTitle": "H? gia ??nh Lumio",
+  "lumioHouseholdsTitle": "Hộ gia đình Lumio",
   "householdSectionsTitle": "Các mục hộ gia đình",
   "preferred": "ưu tiên",
-  "server": "máy chủ"
+  "server": "máy chủ",
+  "skipToContent": "Bỏ qua đến nội dung"
 }

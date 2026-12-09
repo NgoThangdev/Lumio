@@ -86,6 +86,7 @@ export function HouseholdInventoryDefaults({
                 </select>
               </label>
               <form
+                className="settings-unit-default"
                 onSubmit={(event) => {
                   event.preventDefault();
                   const value = (

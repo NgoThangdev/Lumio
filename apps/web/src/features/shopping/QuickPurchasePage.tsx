@@ -160,7 +160,7 @@ export function QuickPurchasePage() {
         freeze: freezeDate,
         ...(mode === 'QUANTITY' && locationId ? { locationId } : {}),
       });
-      setSaved('Purchase saved.');
+      setSaved(tr('shopping:purchaseSaved'));
       setAmount('');
       setExpiryDate('');
       setPurchaseDate('');
@@ -179,7 +179,7 @@ export function QuickPurchasePage() {
             : isMutationOutcomeUnknown(cause)
               ? tr('shopping:purchaseOutcomeUncertain')
               : cause instanceof Error
-                ? `Purchase rejected. Your draft is still here. ${localizedError(cause)}`
+                ? `${tr('shopping:purchaseRejectedDraftKept')} ${localizedError(cause)}`
                 : tr('shopping:purchaseRejectedDraftKept'),
       );
     }
@@ -202,7 +202,7 @@ export function QuickPurchasePage() {
         freeze: freezeDate,
         locationId,
       });
-      setSaved('Purchase saved.');
+      setSaved(tr('shopping:purchaseSaved'));
       setAmount('');
       setExpiryDate('');
       setPurchaseDate('');
@@ -217,7 +217,7 @@ export function QuickPurchasePage() {
           : isMutationOutcomeUnknown(cause)
             ? tr('shopping:purchaseOutcomeUncertain')
             : cause instanceof Error
-              ? `Purchase rejected. Your draft is still here. ${localizedError(cause)}`
+              ? `${tr('shopping:purchaseRejectedDraftKept')} ${localizedError(cause)}`
               : tr('shopping:purchaseRejectedDraftKept'),
       );
     }
@@ -401,8 +401,12 @@ export function QuickPurchasePage() {
               <label>
                 {mode === 'QUANTITY'
                   ? wholePackages
-                    ? `Whole packages bought (${item.primaryUnit})`
-                    : `Actual quantity bought (${item.primaryUnit})`
+                    ? tr('shopping:wholePackagesBought', {
+                        unit: item.primaryUnit,
+                      })
+                    : tr('shopping:actualQuantityBought', {
+                        unit: item.primaryUnit,
+                      })
                   : tr('shopping:backupUnitsBought')}
                 <input
                   type="number"

@@ -18,6 +18,7 @@ import {
   planUse,
 } from './plan-use.js';
 import { addCalendarDays } from './stock-intelligence.js';
+import { StockIntelligenceService } from './stock-intelligence.service.js';
 import { MAX_QUANTITY, parseQuantity } from './quantity-validation.js';
 import { parseAddItem } from './add-item-input.js';
 import type { AddItemFields } from './add-item-input.js';
@@ -123,7 +124,10 @@ function settingDecimal(value: unknown, label: string) {
 
 @Injectable()
 export class InventoryService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly intelligence: StockIntelligenceService,
+  ) {}
 
   async createItem({
     actorId,
@@ -360,8 +364,11 @@ export class InventoryService {
     });
   }
 
-  async readItem({ actorId, householdId, itemId }: ReadItemInput) {
-    return this.prisma.$transaction(async (tx) => {
+  async readItem(
+    { actorId, householdId, itemId }: ReadItemInput,
+    client?: Prisma.TransactionClient,
+  ) {
+    const read = async (tx: Prisma.TransactionClient) => {
       const membership = await requireActiveHousehold(tx, actorId, householdId);
       const item = await tx.inventoryItem.findFirst({
         where: { id: itemId, householdId },
@@ -400,8 +407,20 @@ export class InventoryService {
       }
       if (item.archivedAt && membership.role !== 'ADMIN')
         throw new ForbiddenException('HOUSEHOLD_ADMIN_REQUIRED');
-      return withOpenedStock(item);
-    });
+      const intelligence = item.archivedAt
+        ? null
+        : await this.intelligence.assessInTransaction(tx, actorId, householdId);
+      const assessment =
+        intelligence?.assessments.find((entry) => entry.itemId === item.id) ??
+        null;
+      return {
+        ...withOpenedStock(item),
+        assessment,
+        shoppingDate:
+          assessment && intelligence ? intelligence.shoppingDate : null,
+      };
+    };
+    return client ? read(client) : this.prisma.$transaction(read);
   }
 
   async listItems(actorId: string, householdId: string) {

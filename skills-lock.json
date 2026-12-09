@@ -1,59 +1,66 @@
 {
-  "version": 1,
   "skills": {
     "neon": {
-      "source": "neondatabase/agent-skills",
-      "sourceType": "github",
+      "computedHash": "49c6011c05fa005208d85a320a632ff5bb967a168f1cb9145a2d0bdee5a61eea",
       "skillPath": "skills/neon/SKILL.md",
-      "computedHash": "be346e41230da99ec27555ea8eb781a398568a5c8d70bdc1e5d82d3f2547f2f0"
+      "source": "neondatabase/agent-skills",
+      "sourceType": "github"
     },
     "neon-ai-gateway": {
-      "source": "neondatabase/agent-skills",
-      "sourceType": "github",
+      "computedHash": "2c0ac947e578f07edc5024f67ff00f6c051204aa3c943619d726e5ad916d16bf",
       "skillPath": "skills/neon-ai-gateway/SKILL.md",
-      "computedHash": "795d5c3f1cb146cad802ca4ea74bd70b882c0de0239bdd98098c2e072c4c4dc7"
+      "source": "neondatabase/agent-skills",
+      "sourceType": "github"
     },
     "neon-auth": {
-      "source": "neondatabase/agent-skills",
-      "sourceType": "github",
+      "computedHash": "9ac49ee462fec6c3512f7172169225c71e6428e2243c43cc32d6f71d60a3a381",
       "skillPath": "skills/neon-auth/SKILL.md",
-      "computedHash": "b525e5fc011325ffed8768fffc54ffd4434a0346b1cac86506e71c0902868563"
+      "source": "neondatabase/agent-skills",
+      "sourceType": "github"
     },
     "neon-functions": {
-      "source": "neondatabase/agent-skills",
-      "sourceType": "github",
+      "computedHash": "90898ff73376fc09eac027e0c545dfd134314753adcd0a877cba80e4a529b661",
       "skillPath": "skills/neon-functions/SKILL.md",
-      "computedHash": "f23151c03d78c06a8e647be9a0fd0a043bcfbf8eda93999f9f405c9530cb9b3b"
+      "source": "neondatabase/agent-skills",
+      "sourceType": "github"
     },
     "neon-object-storage": {
-      "source": "neondatabase/agent-skills",
-      "sourceType": "github",
+      "computedHash": "8ffea8fc6f2ce3b6a7b0ca4091197ce6a67d8a08f5d68697206315733aa12aae",
       "skillPath": "skills/neon-object-storage/SKILL.md",
-      "computedHash": "bbfb0fbebd9a6996804564001ff9c53ecadfb5c0499a932938116cc56a36c60b"
+      "source": "neondatabase/agent-skills",
+      "sourceType": "github"
     },
     "neon-postgres": {
-      "source": "neondatabase/agent-skills",
-      "sourceType": "github",
+      "computedHash": "d1672f8d0fe1a2bf7450a9cdc59b2ecab2231b0c30f00a66d9f262b145c6c6cc",
       "skillPath": "skills/neon-postgres/SKILL.md",
-      "computedHash": "31be95961c771eec138b41489ef0c77e3a99c221aca0618af87cbbc59d8cdc8e"
+      "source": "neondatabase/agent-skills",
+      "sourceType": "github"
     },
     "neon-postgres-branches": {
-      "source": "neondatabase/agent-skills",
-      "sourceType": "github",
+      "computedHash": "52ae5feb4a8232685e011cc54b0508aebcebf6772a710b4146b60874c62a17e6",
       "skillPath": "skills/neon-postgres-branches/SKILL.md",
-      "computedHash": "808eadbffb000a963949081f3ec6684d3a8943db99c2f706c2dff27d1a2aadca"
+      "source": "neondatabase/agent-skills",
+      "sourceType": "github"
     },
     "neon-postgres-egress-optimizer": {
-      "source": "neondatabase/agent-skills",
-      "sourceType": "github",
+      "computedHash": "6916703c576119029b0ff9004c8022b49f4a9ee45c47b869fe5e4db33044b242",
       "skillPath": "skills/neon-postgres-egress-optimizer/SKILL.md",
-      "computedHash": "d08a9a558f8236e1403a5ef2221ef4c0d075166a246a83d730493a7fe377ae46"
+      "source": "neondatabase/agent-skills",
+      "sourceType": "github"
     },
     "neon-realtime": {
-      "source": "neondatabase/agent-skills",
-      "sourceType": "github",
+      "computedHash": "e7faeaf1f6657907aa24e0be610a91ab268c3fd069c17ced2dea49b0ddbdaa5a",
       "skillPath": "skills/neon-realtime/SKILL.md",
-      "computedHash": "4e7284aec7f3a6e09682165a5d98d45a46436218f5729771c8e173a6366e6e34"
+      "source": "neondatabase/agent-skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

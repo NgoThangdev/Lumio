@@ -64,6 +64,8 @@ export function InventoryFilters({
         <span className="sr-only">{tr('inventory:searchItems')}</span>
         <input
           type="search"
+          enterKeyHint="search"
+          autoComplete="off"
           value={search}
           onChange={(event) => onSearchChange(event.target.value)}
           placeholder={tr('inventory:searchItemsPrompt')}
@@ -208,7 +210,7 @@ export function InventoryFilters({
         .filter((result) => result.isError)
         .map((result, index) => (
           <Notice kind="error" key={index}>
-            {tr('inventory:catalogFilterLoad')} {result.error?.message}
+            {tr('inventory:catalogFilterLoad')} {localizedError(result.error)}
           </Notice>
         ))}
     </>
