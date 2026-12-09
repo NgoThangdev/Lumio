@@ -1,5 +1,5 @@
 {
-  "chooseItemUse": "Choose an item to use.",
+  "chooseItemUse": "Tap −1 on the row, or open the item to enter another amount.",
   "chooseItemRestock": "Choose an item to restock.",
   "clearIntent": "Clear action",
   "overrideStockDefaults": "Override stock defaults for this item",
@@ -120,5 +120,19 @@
   "rowDeleteReconciled": "{{name}} is no longer available; checking Item Detail and Archived Items confirmed the result.",
   "lifecycleRefreshWarning": "Some views could not refresh. Reload Inventory or Home to verify.",
   "itemsSuggestedOne": "{{amount}} item suggested",
-  "itemsSuggestedOther": "{{amount}} items suggested"
+  "itemsSuggestedOther": "{{amount}} items suggested",
+  "quickUseAria": "Use 1 of {{name}}",
+  "quickLowerAria": "Lower {{name}} to {{level}}",
+  "quickOutAria": "Mark {{name}} as out",
+  "quickPendingAria": "Recording {{name}}…",
+  "quickPending": "…",
+  "quickMinusOne": "−1",
+  "quickOut": "Out",
+  "quickUsedQuantity": "Used 1 – {{name}}",
+  "quickLowered": "Lowered to {{level}} – {{name}}",
+  "quickMarkedOut": "Marked out – {{name}}",
+  "quickNoteFefo": "earliest expiry first",
+  "quickNoteFefoOtherLocation": "earliest expiry first, may come from another location",
+  "quickUndoPending": "Undoing…",
+  "quickOutcomeUnknown": "Not sure if this was recorded. Check the refreshed list before trying again."
 }

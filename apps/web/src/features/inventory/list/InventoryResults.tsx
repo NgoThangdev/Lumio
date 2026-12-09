@@ -10,8 +10,17 @@ import { Doodle } from '@/shared/ui/Doodle';
 import { ControlIcon } from '@/shared/ui/ControlIcon';
 import { formatNumber, localizedEnum, tr } from '@/shared/i18n';
 import { localizedError } from '@/shared/i18n';
+import { InventoryQuickUseButton } from './InventoryQuickUseButton';
+import { quickUseActionFor, type QuickUseAction } from './inventoryQuickUse';
 import { InventoryLifecycleSwipe } from './InventoryLifecycleSwipe';
 import type { InventoryIntent } from './inventoryIntent';
+import './inventoryQuickUse.css';
+
+type QuickUseControls = {
+  pendingItemId: string | null;
+  disabled: boolean;
+  onRun: (item: Item, action: QuickUseAction) => void;
+};
 
 function locationLabel(item: Item, locations?: CatalogOption[]) {
   if (item.trackingMode === 'QUANTITY') {
@@ -50,7 +59,9 @@ function InventoryItemRow({
   householdId,
   isAdmin,
   onSaved,
+  quickUse,
 }: {
+  quickUse: QuickUseControls;
   item: Item;
   assessment: InventoryRead['items'][number]['assessment'];
   base: string;
@@ -62,6 +73,11 @@ function InventoryItemRow({
   isAdmin: boolean;
   onSaved: (message: string, kind: 'success' | 'error') => void;
 }) {
+  const action = quickUseActionFor(
+    item,
+    stock ? stock.quantity : assessment.eligibleStock,
+    stock,
+  );
   const amount =
     item.trackingMode === 'QUANTITY'
       ? `${formatNumber(stock ? (stock.quantity ?? '—') : (assessment.eligibleStock ?? '—'))} ${item.primaryUnit}`
@@ -77,33 +93,46 @@ function InventoryItemRow({
       isAdmin={isAdmin}
       onSaved={onSaved}
     >
-      <Link
-        className={`row inventory-row${isAdmin ? ' has-swipe-actions' : ''}`}
-        draggable={false}
-        to={`${base}/inventory/${item.id}${intent ? `?action=${intent}` : ''}`}
-      >
-        <ItemVisual name={item.name} />
-        <span className="item-identity">
-          <strong>{item.name}</strong>
-          <small className="inventory-amount">{amount}</small>
-          {(place ?? (stock ? '' : locationLabel(item, locations))) && (
-            <small className="location-note">
-              {place ?? locationLabel(item, locations)}
-            </small>
-          )}
-        </span>
-        <span className="item-status">
-          <StockBadge status={stock?.lowStockRisk ?? assessment.lowStockRisk} />
-          {(stock?.expiryRisk ?? assessment.expiryRisk) === 'USE_SOON' && (
-            <StockBadge status="USE_SOON" />
-          )}
-        </span>
-        {!isAdmin && (
-          <span className="row-arrow" aria-hidden="true">
-            ›
+      <div className="inventory-row-shell">
+        <Link
+          className={`row inventory-row${isAdmin ? ' has-swipe-actions' : ''}`}
+          draggable={false}
+          to={`${base}/inventory/${item.id}${intent ? `?action=${intent}` : ''}`}
+        >
+          <ItemVisual name={item.name} />
+          <span className="item-identity">
+            <strong>{item.name}</strong>
+            <small className="inventory-amount">{amount}</small>
+            {(place ?? (stock ? '' : locationLabel(item, locations))) && (
+              <small className="location-note">
+                {place ?? locationLabel(item, locations)}
+              </small>
+            )}
           </span>
+          <span className="item-status">
+            <StockBadge
+              status={stock?.lowStockRisk ?? assessment.lowStockRisk}
+            />
+            {(stock?.expiryRisk ?? assessment.expiryRisk) === 'USE_SOON' && (
+              <StockBadge status="USE_SOON" />
+            )}
+          </span>
+          {!isAdmin && (
+            <span className="row-arrow" aria-hidden="true">
+              ›
+            </span>
+          )}
+        </Link>
+        {action && (
+          <InventoryQuickUseButton
+            name={item.name}
+            action={action}
+            pending={quickUse.pendingItemId === item.id}
+            disabled={quickUse.disabled}
+            onRun={() => quickUse.onRun(item, action)}
+          />
         )}
-      </Link>
+      </div>
     </InventoryLifecycleSwipe>
   );
 }
@@ -120,7 +149,9 @@ export function InventoryResults({
   householdId,
   isAdmin,
   onLifecycleSaved,
+  quickUse,
 }: {
+  quickUse: QuickUseControls;
   inventory?: InventoryRead;
   isPending: boolean;
   error: Error | null;
@@ -169,6 +200,7 @@ export function InventoryResults({
             householdId={householdId}
             isAdmin={isAdmin}
             onSaved={onLifecycleSaved}
+            quickUse={quickUse}
           />
         ))}
       </div>
@@ -215,6 +247,7 @@ export function InventoryResults({
                   householdId={householdId}
                   isAdmin={isAdmin}
                   onSaved={onLifecycleSaved}
+                  quickUse={quickUse}
                 />
               )
             );

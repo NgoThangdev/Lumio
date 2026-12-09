@@ -8,6 +8,8 @@ import type { QuickPurchaseSeed } from '../add-item/useAddItemForm';
 import { ArchivedItems } from './ArchivedItems';
 import { InventoryFilters } from './InventoryFilters';
 import { InventoryInsights } from './InventoryInsights';
+import { useInventoryQuickUse } from './useInventoryQuickUse';
+import { InventoryQuickUseStatus } from './InventoryQuickUseStatus';
 import { InventoryResults } from './InventoryResults';
 import { getInventoryIntent } from './inventoryIntent';
 import { useInventoryFilters } from './useInventoryFilters';
@@ -15,6 +17,7 @@ import { useInventoryQueries } from './useInventoryQueries';
 
 export function InventoryPage() {
   const household = useHousehold();
+  const quickUse = useInventoryQuickUse(household.id);
   const location = useLocation();
   const navigate = useNavigate();
   const intent = getInventoryIntent(new URLSearchParams(location.search));
@@ -213,7 +216,13 @@ export function InventoryPage() {
               </button>
             </div>
           )}
+          <InventoryQuickUseStatus quickUse={quickUse} />
           <InventoryResults
+            quickUse={{
+              ...quickUse,
+              onRun: (item, action) =>
+                void quickUse.run(item, action, filters.groupBy === 'location'),
+            }}
             intent={intent}
             inventory={inventory.data}
             isPending={inventory.isPending}
