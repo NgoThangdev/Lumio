@@ -134,7 +134,7 @@ export function ShoppingPage() {
           className="primary quick-purchase-entry"
           to={`${routeBase}/quick-purchase`}
         >
-          <span aria-hidden="true">ï¼‹</span> {tr('shopping:quickPurchase')}{' '}
+          <span aria-hidden="true">+</span> {tr('shopping:quickPurchase')}{' '}
           <small>{tr('shopping:saveUnplannedPurchase')}</small>
         </Link>
       )}

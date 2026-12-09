@@ -5,6 +5,7 @@ import { keys } from '../../shared/api/keys';
 import type {
   CurrentAttention,
   CurrentAttentionSignal,
+  TrackingMode,
   User,
 } from '../../shared/api/types';
 import { Doodle } from '../../shared/ui/Doodle';
@@ -12,18 +13,18 @@ import { Button, Card, Notice } from '../../shared/ui/primitives';
 import { localizedEnum } from '../../shared/i18n';
 import './attention.css';
 
-import { tr } from '../../shared/i18n';
+import { tr, type TranslationKey } from '../../shared/i18n';
 import { localizedError } from '../../shared/i18n';
-const signalLabels: Record<CurrentAttentionSignal, string> = {
-  LOW_STOCK: 'Low stock',
-  USE_SOON: 'Use soon',
+const signalLabels: Record<CurrentAttentionSignal, TranslationKey> = {
+  LOW_STOCK: 'common:lowStock',
+  USE_SOON: 'common:useSoon',
 };
 
-const trackingModeLabels = {
-  QUANTITY: 'Quantity',
-  FIVE_LEVEL: 'Five-level',
-  PRESENCE_BACKUP: 'Presence and backup',
-} as const;
+const trackingModeLabels: Record<TrackingMode, TranslationKey> = {
+  QUANTITY: 'common:quantity',
+  FIVE_LEVEL: 'common:fiveLevel',
+  PRESENCE_BACKUP: 'common:presenceBackup',
+};
 
 export function AttentionPage({ user }: { user: User }) {
   const attention = useQuery({
@@ -80,11 +81,7 @@ export function AttentionPage({ user }: { user: User }) {
                       <span className="attention-item-content">
                         <strong>{item.name}</strong>
                         <small>
-                          {tr(
-                            trackingModeLabels[item.trackingMode] as Parameters<
-                              typeof tr
-                            >[0],
-                          )}
+                          {tr(trackingModeLabels[item.trackingMode])}
                         </small>
                         <span className="attention-signals">
                           {item.signals.map((signal) => (
@@ -92,11 +89,9 @@ export function AttentionPage({ user }: { user: User }) {
                               className={`attention-signal attention-signal-${signal.toLowerCase()}`}
                               key={signal}
                             >
-                              {tr(
-                                (signalLabels[signal] ?? signal) as Parameters<
-                                  typeof tr
-                                >[0],
-                              )}
+                              {signalLabels[signal]
+                                ? tr(signalLabels[signal])
+                                : signal}
                             </span>
                           ))}
                         </span>

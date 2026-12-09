@@ -5,8 +5,19 @@ import {
   saveAppearanceChoice,
   type AppearanceChoice,
 } from '@/shared/ui/appearance';
-import i18n, { saveLanguageChoice, type AppLanguage, tr } from '@/shared/i18n';
-import { Button, Card } from '@/shared/ui/primitives';
+import i18n, {
+  saveLanguageChoice,
+  type AppLanguage,
+  type TranslationKey,
+  tr,
+} from '@/shared/i18n';
+import { Card } from '@/shared/ui/primitives';
+
+const appearanceChoices: [AppearanceChoice, TranslationKey][] = [
+  ['light', 'settings:light'],
+  ['dark', 'common:dark'],
+  ['system', 'settings:deviceAppearance'],
+];
 
 export function AppearanceLanguageSection() {
   const [appearance, setAppearance] = useState(readAppearanceChoice);
@@ -44,38 +55,30 @@ export function AppearanceLanguageSection() {
       <p className="eyebrow">{tr('notifications:browser')}</p>
       <h2>{tr('settings:appearance')}</h2>
       <p className="muted">{tr('settings:chooseDarkMode')}</p>
-      <label className="preference-row appearance-switch">
-        <span>
-          <strong>{tr('settings:darkMode')}</strong>
-          <small>
-            {appearance === 'system'
-              ? tr('settings:followingDeviceAppearance', {
-                  mode: tr(systemDark ? 'common:dark' : 'settings:light'),
-                })
-              : tr('notifications:modeSelectedBrowser', {
-                  mode: tr(
-                    appearance === 'dark' ? 'common:dark' : 'settings:light',
-                  ),
-                })}
+      <fieldset className="appearance-choice">
+        <legend>{tr('settings:colorMode')}</legend>
+        <div className="appearance-options">
+          {appearanceChoices.map(([choice, label]) => (
+            <label className="appearance-option" key={choice}>
+              <input
+                type="radio"
+                name="appearance"
+                value={choice}
+                checked={appearance === choice}
+                onChange={() => chooseAppearance(choice)}
+              />
+              <span>{tr(label)}</span>
+            </label>
+          ))}
+        </div>
+        {appearance === 'system' && (
+          <small className="muted">
+            {tr('settings:followingDeviceAppearance', {
+              mode: tr(systemDark ? 'common:dark' : 'settings:light'),
+            })}
           </small>
-        </span>
-        <input
-          type="checkbox"
-          role="switch"
-          checked={appearance === 'system' ? systemDark : appearance === 'dark'}
-          onChange={(event) =>
-            chooseAppearance(event.target.checked ? 'dark' : 'light')
-          }
-        />
-      </label>
-      <Button
-        type="button"
-        variant="secondary"
-        disabled={appearance === 'system'}
-        onClick={() => chooseAppearance('system')}
-      >
-        {tr('settings:useDeviceSetting')}
-      </Button>
+        )}
+      </fieldset>
       {appearanceNotice && (
         <p className="muted" role="status">
           {tr(appearanceNotice as Parameters<typeof tr>[0])}

@@ -152,15 +152,6 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
           </Button>
         </>
       )}
-      {draft &&
-        preferences.data &&
-        !preferences.data.expiryAlertsEnabled &&
-        !preferences.data.lowStockAlertsEnabled &&
-        !preferences.data.shoppingRemindersEnabled &&
-        !preferences.data.dailyDigestEnabled &&
-        !preferences.data.householdEventsEnabled && (
-          <p className="muted">{tr('notifications:allAlertCategories')}</p>
-        )}
       {saved && (
         <Notice kind="success">
           {tr('notifications:notificationPreferencesSaved')}
@@ -189,6 +180,14 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
           <p className="eyebrow">{tr('settings:accountAcrossHouseholds')}</p>
           <h2>{tr('notifications:notifications')}</h2>
           <p className="muted">{tr('notifications:preferencesSavedAccount')}</p>
+          {preferences.data &&
+            !preferences.data.expiryAlertsEnabled &&
+            !preferences.data.lowStockAlertsEnabled &&
+            !preferences.data.shoppingRemindersEnabled &&
+            !preferences.data.dailyDigestEnabled &&
+            !preferences.data.householdEventsEnabled && (
+              <p className="muted">{tr('notifications:allAlertCategories')}</p>
+            )}
           {categories.map(([key, title, help]) => (
             <label className="preference-row" key={key}>
               <span>
@@ -233,7 +232,10 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
             </label>
           )}
           <section className="quiet-hours">
-            <label className="check-label">
+            <label className="preference-row">
+              <span>
+                <strong>{tr('notifications:quietHours')}</strong>
+              </span>
               <input
                 type="checkbox"
                 checked={quietHoursEnabled}
@@ -245,7 +247,6 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
                     setQuietHoursDraft(createQuietHoursDraft(draft.quietHours));
                 }}
               />
-              {tr('notifications:quietHours')}
             </label>
             {quietHoursEnabled && (
               <div className="quiet-hours-times">

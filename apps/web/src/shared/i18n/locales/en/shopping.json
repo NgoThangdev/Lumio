@@ -61,7 +61,7 @@
   "loadingPreShopping": "Loading pre-shopping stock check…",
   "locationItem": "Location for item",
   "locationPurchase": "Location for this purchase",
-  "moved": "MOVED",
+  "moved": "Moved",
   "matchingInventoryItems": "Matching inventory items",
   "moveSaved": "Move saved",
   "moveDraftTrip": "Move to draft trip",
@@ -169,7 +169,7 @@
   "itemRemovedNotice": "{{item}} removed from this trip.",
   "purchaseSaved": "Purchase saved.",
   "tripCreated": "Trip created.",
-  "suggestedCycleHint": "Suggested from this household's {{days}}-day cycle in Asia/Ho_Chi_Minh. You can change both fields.",
+  "suggestedCycleHint": "Suggested from this household's {{days}}-day shopping cycle. You can change both fields.",
   "defaultsLoadFailed": "Shopping defaults could not be loaded: {{error}}. Enter the store and date yourself, or try loading the defaults again.",
   "retryDefaultsButton": "Retry defaults"
 }

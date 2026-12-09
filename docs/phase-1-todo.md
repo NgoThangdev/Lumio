@@ -58,7 +58,61 @@ Việc "có code" khác với "đã xác minh". Hãy phân biệt: có trong sou
   - FE: form Use có chip −1 / −2 cố định cạnh ô số lượng; chip chỉ điền số, người dùng vẫn bấm xác nhận. Preset theo thói quen (§13) để sau.
   - FE: snapshot Home đếm cảnh báo theo location từ `lowStockRisk` và `expiryRisk` có sẵn trong group entries.
 
-**Lỗi đã tìm, chưa sửa:**
+**Rà lại 09/12/2026 (code + trình duyệt headless, chưa sửa gì):**
+Chạy Chrome headless (Playwright, script ở scratchpad, không vào repo) trên web/API local `lumio_local`, tài khoản fixture `t17-audit@example.test` với household "T17 Audit Home" (7 món, 1 trip). Đã chụp 16 màn ở 390px light, 320px, dark và VI. Không trang nào cuộn ngang ở 390 hay 320. Không có lỗi console ngoài 401 lúc chưa đăng nhập. Đã thấy chạy đúng: intent Home → Inventory (banner), `?action=use` mở form Use và focus ô số lượng, chip −1/−2, mục cuối không bị bottom nav che, dark mode. Độ tương phản chưa đo bằng công cụ, chỉ nhìn ảnh. Chưa thử trên điện thoại thật.
+
+**Đã sửa sau lượt rà (09/12, chưa commit). Đã chụp lại bằng trình duyệt headless, chưa thử trên máy thật:**
+- Task H:
+  - 26 giá trị locale EN dạng enum đổi thành chữ thường đọc được.
+  - Bỏ ký tự vỡ trên nút Quick Purchase.
+  - Sửa số ít/số nhiều "1 item" trên Home và Shopping.
+  - Nhãn `/attention` chuyển qua key i18n.
+  - `<summary>` không có class được tối thiểu 44px.
+  - Bỏ timezone viết cứng trong `suggestedCycleHint`.
+- Task I (Settings):
+  - Thứ tự mới: Giao diện → Thông báo → Push → Household → Offline → Yêu cầu xoá → Vùng nguy hiểm → Đăng xuất.
+  - Shopping defaults, inventory defaults và catalog thu vào disclosure.
+  - Delete household chuyển vào "Danger zone": chỉ Admin thấy, thu gọn mặc định, dùng chung hook `useSettingsHousehold`.
+  - Appearance dùng nhóm radio Light/Dark/Device.
+  - Jump link thành một dòng cuộn ngang.
+  - Nhãn select đổi thành "Household", có dòng "Your role".
+  - Dòng "all alerts off" chuyển vào trong card.
+  - Quiet hours dùng cùng kiểu hàng với các mục khác; form unit có khoảng cách.
+  - Copy offline và yêu cầu xoá bỏ thuật ngữ kỹ thuật.
+  - Trang Settings ở 390px giảm từ khoảng 5.900px xuống khoảng 3.250px.
+- Kiểm tra đã chạy: i18n:check, build, lint (5 cảnh báo cũ). Trên trình duyệt headless đã thử: bấm Dark/Light/Device, phím mũi tên, mở Danger zone, jump link.
+- Chưa kiểm: Settings ở góc nhìn Member (theo code thì Danger zone bị ẩn); Delete household thật; trip draft vẫn còn đoạn chữ về "suggestions snapshot".
+
+Lỗi mới, tìm ngày 09/12 (phần chưa sửa xem mục trên):
+- Trung bình, toàn app:
+  - 26 giá trị locale EN là enum thô (`common.json`: `"quarter": "QUARTER"`, `"threeQuarters": "THREE_QUARTERS"`, `"useSoon": "USE_SOON"`…; còn `inventory:expiring`, `shopping:moved`). Bản VI dịch đúng.
+  - Lộ rõ ở nút chọn mức Five-level, ô "Current level", Stock health, Location check, dòng Inventory ("QUARTER · 0 backups") và hoạt động trên Home. Badge có CSS uppercase nên nhìn không lỗi.
+- Trung bình, Shopping: ký tự `ï¼‹` (UTF-8 bị mã hoá hai lần) hiện trên nút Quick Purchase (`ShoppingPage.tsx:137`, có từ `e5ab774`).
+- Thấp:
+  - Số món của trip dùng `tr('common:items')` cứng nên hiện "1 items" (`HomeTripSection.tsx:51`, `ShoppingPlans.tsx:75-76`).
+  - `AttentionPage.tsx:17-26` viết cứng nhãn tiếng Anh (Low stock, Use soon, Five-level, Presence and backup) nên `/attention` vẫn hiện tiếng Anh khi chọn VI.
+  - Copy Shopping lộ timezone thô "Asia/Ho_Chi_Minh".
+  - Trip draft hiện đoạn giải thích kỹ thuật về "suggestions snapshot".
+  - Trên Item Detail, `<summary>` mặc định chỉ cao 24px (Additional stock dates, Edit name, Archive item); trong Settings cũng vậy (Remove category/location).
+- Settings (mobile, trang dài khoảng 5.900px ở 390px, dài nhất app):
+  - Trung bình:
+    - Khối Delete household hiện mở sẵn với 16 số liệu, ô xác nhận và nút xoá ngay giữa trang, nằm trước catalog, Notifications và Push.
+    - Các mục nên làm: thu vào disclosure, chuyển xuống cuối thành vùng nguy hiểm.
+    - Thiết lập Admin (shopping defaults, inventory defaults với 7 ô, catalog) cũng mở sẵn.
+  - Thấp:
+    - Jump link chiếm 4 dòng ở 390px.
+    - Appearance dùng checkbox "Dark Mode" cộng nút "Use device setting" bị disabled, nút này dính sát nhãn "Language". Nên dùng một nhóm 3 lựa chọn Light/Dark/Device.
+    - Nhãn select "Household for shopping settings" sai phạm vi: select này chọn household cho mọi thiết lập.
+    - "Household settings" không nằm trong card như các section khác.
+    - Trong card inventory defaults có hai nút lưu: "Save unit default" dính sát nhãn "Buy threshold".
+    - Dòng "All alert categories are currently off…" nằm ngoài card Notifications, phía trên card.
+    - Quiet hours đặt checkbox bên trái, trong khi các mục khác đặt bên phải.
+    - Chữ mang tính kỹ thuật: "Offline app shell / service worker", "no active deletion worker".
+- Ghi nhận, chưa phải lỗi (cần chủ dự án quyết): món Quantity tồn 0 chưa có batch được xếp vào nhóm "Unlocated" dù đã chọn location lúc Add Item. Ở trang Inventory, thẻ "Archived items" vẫn hiện khi trống.
+
+**Danh sách 08/12 dưới đây phần lớn đã sửa trong task A–F.** Đã kiểm code/trình duyệt ngày 09/12: skip link, `h1` Home và Item Detail (tên món), `HouseholdSwipeCard`, `role="status"` (boundary, Households, Inventory insights), `spellCheck`, `enterKeyHint`, `touch-action`, `overscroll-behavior`, các chuỗi viết cứng ở danh sách, search Inventory (E), chip −1/−2 và assessment trên item read (C/D), số lượng và điền sẵn ở Shopping (F), dòng trip là Link. Settings: Back là Link về Home của household, jump link đúng thứ tự (có Offline). Auth tab chuyển sang `aria-pressed`. Còn lại: key `loadingLocations2` trùng; chưa kiểm lại dialog archive hiện ID trip thô và `error.message` thô của catalog.
+
+**Lỗi đã tìm 08/12 (lịch sử):**
 - Nền tảng:
   - Trung bình: thiếu skip link tới `<main>`; Home không có `h1`; `HouseholdSwipeCard` dùng button kèm `navigate()` thay cho Link.
   - Thấp: loading của `HouseholdBoundary` thiếu `role="status"`; 4 chuỗi locale dùng `...`; ô email thiếu `spellCheck={false}`; chưa có `touch-action: manipulation`, `text-wrap: balance` cho heading, `tabular-nums` cho số; 4 `<dialog>` chưa có `overscroll-behavior: contain`.
@@ -87,7 +141,7 @@ Việc "có code" khác với "đã xác minh". Hãy phân biệt: có trong sou
   - Nút Back của Settings dùng `navigate(-1)`, nên sẽ thoát khỏi app nếu người dùng mở Settings trực tiếp.
   - Loading của Households thiếu `role="status"`.
 
-**Audit code đã xong (08/12/2026).** Độ tương phản và vùng bấm thực tế cần kiểm trên trình duyệt. Độ tương phản và vùng bấm thực tế cần kiểm trên trình duyệt.
+**Audit code đã xong (08/12/2026).** Độ tương phản và vùng bấm thực tế cần kiểm trên trình duyệt.
 
 **Thứ tự làm dự kiến:**
 1. Nền tảng.

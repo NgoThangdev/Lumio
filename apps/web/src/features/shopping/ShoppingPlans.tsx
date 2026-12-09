@@ -72,8 +72,13 @@ export function ShoppingPlans({
                   <strong>{entry.store}</strong>
                   <small>
                     {formatDateOnly(entry.plannedDate)} ·{' '}
-                    {formatNumber(entry._count?.entries ?? 0)}{' '}
-                    {tr('common:items')}
+                    {formatNumber(entry._count?.entries ?? 0)}
+                    {'\u00a0'}
+                    {tr(
+                      entry._count?.entries === 1
+                        ? 'common:item'
+                        : 'common:items',
+                    )}
                   </small>
                 </span>
                 <span className="pill">{localizedEnum(entry.status)}</span>

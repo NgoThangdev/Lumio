@@ -1240,11 +1240,19 @@ em {
 }
 .settings-jump-links {
   display: flex;
-  flex-wrap: wrap;
   gap: 8px;
-  margin: -4px 0 2px;
+  margin: -6px -4px 0;
+  padding: 6px 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.settings-jump-links::-webkit-scrollbar {
+  display: none;
 }
 .settings-jump-links a {
+  flex: 0 0 auto;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -1399,6 +1407,92 @@ em {
 }
 .settings-disclosure-content > .muted {
   margin: 0;
+}
+/* Section cards placed in a disclosure lose their own frame; the summary names them. */
+.settings-disclosure-content > .card {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.settings-disclosure-content > .card > :is(h2, h3):first-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.settings-disclosure > summary::after {
+  content: '+';
+  flex: 0 0 auto;
+  margin-left: 12px;
+  font-size: 22px;
+  line-height: 1;
+}
+.settings-disclosure[open] > summary::after {
+  content: '−';
+}
+.settings-unit-default {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.settings-danger > summary {
+  color: var(--status-error-fg);
+}
+.appearance-choice {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+.appearance-choice legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 800;
+}
+.appearance-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-soft);
+}
+.appearance-option {
+  position: relative;
+  margin: 0;
+}
+.appearance-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.appearance-option span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: var(--green-deep);
+  font-weight: 800;
+  text-align: center;
+}
+.appearance-option input:checked + span {
+  background: var(--green);
+  color: var(--text-on-brand);
+}
+.appearance-option input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 .settings-page > .card,
 .settings-scope,
@@ -3859,6 +3953,12 @@ input,
 select,
 textarea {
   touch-action: manipulation;
+}
+/* Plain disclosure summaries get a 44px target; classed summaries keep their own sizing. */
+:where(details > summary) {
+  min-height: 44px;
+  padding-block: 10px;
+  box-sizing: border-box;
 }
 h1,
 h2,

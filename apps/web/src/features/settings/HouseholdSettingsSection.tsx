@@ -1,34 +1,32 @@
-import { useQuery } from '@tanstack/react-query';
-import { useSearchParams } from 'react-router';
-import type { User } from '@/shared/api/types';
-import { api } from '@/shared/api/client';
-import { keys } from '@/shared/api/keys';
-import type { Household } from '@/shared/api/types';
+import type { ReactNode } from 'react';
 import { localizedError, tr } from '@/shared/i18n';
-import { Button, Notice } from '@/shared/ui/primitives';
+import { Button, Card, Notice } from '@/shared/ui/primitives';
 import { CatalogManagement } from './CatalogManagement';
 import { CategoryInventoryDefaults } from './CategoryInventoryDefaults';
 import { CategorySectionSettings } from './CategorySectionSettings';
 import { HouseholdShoppingDefaults } from './HouseholdShoppingDefaults';
 import { HouseholdNameEditor } from './HouseholdNameEditor';
 import { HouseholdInventoryDefaults } from './HouseholdInventoryDefaults';
-import { HouseholdDeletionSection } from './HouseholdDeletionSection';
+import { useSettingsHousehold } from './useSettingsHousehold';
 
-export function HouseholdSettingsSection({ user }: { user: User }) {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const households = useQuery({
-    queryKey: keys.households,
-    queryFn: () => api<Household[]>('/households'),
-  });
-  const requestedId = searchParams.get('householdId');
-  const selected = households.data?.find((entry) => entry.id === requestedId);
+function SettingsDisclosure({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <details className="settings-disclosure">
+      <summary>{title}</summary>
+      <div className="settings-disclosure-content">{children}</div>
+    </details>
+  );
+}
 
-  function chooseHousehold(householdId: string) {
-    const next = new URLSearchParams(searchParams);
-    if (householdId) next.set('householdId', householdId);
-    else next.delete('householdId');
-    setSearchParams(next, { replace: true });
-  }
+export function HouseholdSettingsSection() {
+  const { households, requestedId, selected, chooseHousehold } =
+    useSettingsHousehold();
 
   return (
     <section id="household-settings" className="settings-scope">
@@ -36,7 +34,7 @@ export function HouseholdSettingsSection({ user }: { user: User }) {
         <p className="eyebrow">{tr('settings:householdSpecific')}</p>
         <h2>{tr('settings:householdSettings')}</h2>
       </div>
-      <div className="household-shopping-settings">
+      <Card className="household-shopping-settings">
         {households.isPending && (
           <p role="status">{tr('common:loadingHouseholds')}</p>
         )}
@@ -60,7 +58,7 @@ export function HouseholdSettingsSection({ user }: { user: User }) {
         {households.data && households.data.length > 0 && (
           <>
             <label>
-              {tr('settings:householdShoppingSettings')}
+              {tr('common:household')}
               <select
                 value={selected?.id ?? ''}
                 onChange={(event) => chooseHousehold(event.target.value)}
@@ -83,14 +81,13 @@ export function HouseholdSettingsSection({ user }: { user: User }) {
             )}
             {selected && (
               <>
-                <p>
-                  <strong>
-                    {tr('settings:householdSettings2')} {selected.name}
-                  </strong>{' '}
-                  ·{' '}
-                  {selected.role === 'ADMIN'
-                    ? tr('common:admin')
-                    : tr('settings:memberViewOnly')}
+                <p className="muted">
+                  {tr('settings:yourRole', {
+                    role:
+                      selected.role === 'ADMIN'
+                        ? tr('common:admin')
+                        : tr('settings:memberViewOnly'),
+                  })}
                 </p>
                 {selected.role === 'ADMIN' && (
                   <HouseholdNameEditor
@@ -98,43 +95,36 @@ export function HouseholdSettingsSection({ user }: { user: User }) {
                     household={selected}
                   />
                 )}
-                <HouseholdShoppingDefaults
-                  key={selected.id}
-                  household={selected}
-                />
-                <HouseholdInventoryDefaults
-                  key={`${selected.id}-inventory-defaults`}
-                  household={selected}
-                />
-                {selected.role === 'ADMIN' && (
-                  <HouseholdDeletionSection
-                    key={`${selected.id}-deletion`}
-                    household={selected}
-                    user={user}
-                  />
-                )}
-                <details className="settings-disclosure">
-                  <summary>{tr('settings:manageCatalogCategory')}</summary>
-                  <div className="settings-disclosure-content">
-                    <p className="muted">
-                      {tr('settings:renameRemoveCatalog')}
-                    </p>
-                    <CatalogManagement
-                      key={`${selected.id}-catalog`}
-                      household={selected}
-                    />
-                    <CategorySectionSettings
-                      key={`${selected.id}-sections`}
-                      household={selected}
-                    />
-                    <CategoryInventoryDefaults household={selected} />
-                  </div>
-                </details>
               </>
             )}
           </>
         )}
-      </div>
+      </Card>
+      {selected && (
+        <>
+          <SettingsDisclosure title={tr('settings:shoppingDefaultsTitle')}>
+            <HouseholdShoppingDefaults key={selected.id} household={selected} />
+          </SettingsDisclosure>
+          <SettingsDisclosure title={tr('settings:householdInventoryDefaults')}>
+            <HouseholdInventoryDefaults
+              key={`${selected.id}-inventory-defaults`}
+              household={selected}
+            />
+          </SettingsDisclosure>
+          <SettingsDisclosure title={tr('settings:manageCatalogCategory')}>
+            <p className="muted">{tr('settings:renameRemoveCatalog')}</p>
+            <CatalogManagement
+              key={`${selected.id}-catalog`}
+              household={selected}
+            />
+            <CategorySectionSettings
+              key={`${selected.id}-sections`}
+              household={selected}
+            />
+            <CategoryInventoryDefaults household={selected} />
+          </SettingsDisclosure>
+        </>
+      )}
     </section>
   );
 }

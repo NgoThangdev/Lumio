@@ -48,7 +48,11 @@ export function HomeTripSection({
           </span>
           <span className="home-trip-copy">
             <strong>
-              {formatNumber(nextTrip._count?.entries ?? 0)} {tr('common:items')}
+              {formatNumber(nextTrip._count?.entries ?? 0)}
+              {'\u00a0'}
+              {tr(
+                nextTrip._count?.entries === 1 ? 'common:item' : 'common:items',
+              )}
             </strong>
             {nextTrip.entryCounts.MUST_BUY > 0 && (
               <small>

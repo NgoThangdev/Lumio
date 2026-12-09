@@ -169,7 +169,7 @@
   "itemRemovedNotice": "Đã xóa {{item}} khỏi chuyến đi này.",
   "purchaseSaved": "Đã lưu lần mua.",
   "tripCreated": "Đã tạo chuyến mua sắm.",
-  "suggestedCycleHint": "Được gợi ý theo chu kỳ {{days}} ngày của hộ gia đình, theo múi giờ Asia/Ho_Chi_Minh. Bạn có thể sửa cả hai trường.",
+  "suggestedCycleHint": "Được gợi ý theo chu kỳ đi chợ {{days}} ngày của hộ gia đình. Bạn có thể sửa cả hai trường.",
   "defaultsLoadFailed": "Không thể tải tùy chọn mua sắm: {{error}}. Hãy tự nhập cửa hàng và ngày mua, hoặc thử tải lại tùy chọn mặc định.",
   "retryDefaultsButton": "Thử lại"
 }

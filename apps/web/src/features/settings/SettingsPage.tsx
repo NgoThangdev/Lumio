@@ -3,6 +3,7 @@ import type { User } from '@/shared/api/types';
 import { tr } from '@/shared/i18n';
 import { AppearanceLanguageSection } from './AppearanceLanguageSection';
 import { BrowserPushSection } from './BrowserPushSection';
+import { HouseholdDangerZone } from './HouseholdDangerZone';
 import { HouseholdSettingsSection } from './HouseholdSettingsSection';
 import { NotificationPreferencesSection } from './NotificationPreferencesSection';
 import { OfflineAppSection } from './OfflineAppSection';
@@ -43,20 +44,21 @@ export function SettingsPage({
         aria-label={tr('settings:settingsSections')}
       >
         <a href="#appearance-settings">{tr('settings:appearance')}</a>
-        <a href="#household-settings">{tr('common:household')}</a>
-        <a href="#pending-deletions-settings">
-          {tr('settings:pendingHouseholdDeletions')}
-        </a>
-        <a href="#offline-settings">{tr('settings:offlineApp')}</a>
         <a href="#notification-settings">{tr('notifications:notifications')}</a>
         <a href="#push-settings">{tr('notifications:browserPush')}</a>
+        <a href="#household-settings">{tr('common:household')}</a>
+        <a href="#offline-settings">{tr('settings:offlineApp')}</a>
+        <a href="#pending-deletions-settings">
+          {tr('settings:pendingDeletionsShort')}
+        </a>
       </nav>
       <AppearanceLanguageSection />
-      <HouseholdSettingsSection user={user} />
-      <PendingHouseholdDeletionsSection user={user} />
-      <OfflineAppSection />
       <NotificationPreferencesSection user={user} />
       <BrowserPushSection user={user} />
+      <HouseholdSettingsSection />
+      <OfflineAppSection />
+      <PendingHouseholdDeletionsSection user={user} />
+      <HouseholdDangerZone user={user} />
       <SignOutSection onSignOut={onSignOut} />
     </section>
   );
