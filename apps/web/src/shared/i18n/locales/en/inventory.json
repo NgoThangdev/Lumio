@@ -72,7 +72,7 @@
   "itemCreatedRefreshWarning": "The item was created, but some views could not refresh. Check Inventory and Item Detail.",
   "restoreRefreshWarning": "Restored, but some views could not refresh. Reload to check Inventory and Shopping.",
   "restoreOutcomeUncertain": "The result is uncertain. Reload archived items and check Item Detail before trying again.",
-  "inventoryResponseMissing": "The API did not return the queried Inventory response.",
+  "inventoryResponseMissing": "Could not load your inventory. Try reloading the page.",
   "restoreRejected": "Restore was not saved.",
   "activeFilter": "active",
   "riceExample": "e.g. Rice",

@@ -30,7 +30,7 @@
   "currentAndBackups": "Current item and backups",
   "correctionLocationUnavailable": "A stock location is missing from Item Detail. This item cannot be corrected here until its placement is available.",
   "unlocatedStockWarning": "Some batches have no location. Choose only a location you observed; unlocated batches cannot be corrected through this checklist.",
-  "missingStatePlacement": "The API has no location ID for part of this item's state. Only choose a listed part you observed; the unplaced part cannot be corrected through this checklist.",
+  "missingStatePlacement": "Part of this item has no location yet. Only choose a listed part you checked; the part without a location cannot be corrected from this checklist.",
   "detailsEdited": "Details edited",
   "editNameOrganization": "Edit name and organization",
   "effectiveExpiry": "Effective expiry {{date}}",

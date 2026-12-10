@@ -32,7 +32,7 @@
   "browser": "Trình duyệt này",
   "browserSupportOffline": "Trình duyệt này không mở được Lumio khi mất mạng.",
   "timezone": "Múi giờ:",
-  "lowStockAlertDescription": "Khi hệ thống đánh dấu tồn kho thấp hoặc hết.",
+  "lowStockAlertDescription": "Nhận thông báo khi một mặt hàng sắp hết hoặc đã hết.",
   "shoppingReminderDescription": "Lời nhắc mua sắm khi tính năng này khả dụng.",
   "dailyDigestDescription": "Bản tóm tắt hằng ngày khi có thể gửi thông báo.",
   "householdEventDescription": "Thông báo tùy chọn về hoạt động trong hộ gia đình khi khả dụng.",

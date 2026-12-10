@@ -72,7 +72,7 @@
   "itemCreatedRefreshWarning": "Đã tạo mặt hàng nhưng không thể làm mới một số màn hình. Hãy kiểm tra Kho và Chi tiết mặt hàng.",
   "restoreRefreshWarning": "Đã khôi phục nhưng không thể làm mới một số màn hình. Hãy tải lại Kho và Mua sắm.",
   "restoreOutcomeUncertain": "Chưa xác định được kết quả. Hãy tải lại danh sách đã lưu trữ và kiểm tra Chi tiết mặt hàng trước khi thử lại.",
-  "inventoryResponseMissing": "API không trả về dữ liệu Kho theo truy vấn.",
+  "inventoryResponseMissing": "Không tải được kho đồ. Hãy thử tải lại trang.",
   "restoreRejected": "Chưa lưu thao tác khôi phục.",
   "activeFilter": "đang hoạt động",
   "riceExample": "VD: Gạo",
