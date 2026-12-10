@@ -66,3 +66,35 @@ Review UI changes with the project skill `.claude/skills/web-design-guidelines` 
 - The skill does not check color contrast or touch-target size. Check both in the browser against the rules above (44px targets, status text not carried by color alone).
 
 Atomic Design remains a composition guideline: primitives compose into feature sections and pages inside `app/features/shared`. No atoms/molecules folder hierarchy or additional UI dependency is required for this style.
+
+## Household catalog management
+
+The Household page links to `/households/:householdId/manage/catalog` as
+**Categories & locations**. `CatalogManagePage` presents Categories, Locations
+and Tags as accessible tabs. The selected tab is stored in `?tab=`; a missing or
+invalid value is replaced with `categories`. Arrow keys, Home and End move focus
+and selection between tabs, and tab changes participate in browser history.
+`CatalogKindPanel` loads the selected catalog and shows distinct loading, error,
+empty and saved states.
+
+Admins can add entries and rename them through inline name forms. Drafts remain
+in the input on failure, and duplicate-name errors appear beside the affected
+input (`settings:catalogNameExists`). Categories and locations have a delete
+action with an inline confirmation; tags do not have a delete action. When a
+category is in use, its error is `settings:catalogCategoryInUse`: EN “In use by
+items or shopping trips, change the category of those items first”; VI “Đang
+được vật dụng hoặc chuyến mua sắm sử dụng, hãy đổi danh mục của các vật dụng đó
+trước”. API reference counts are displayed when provided. API rejections also
+refresh household and household-list data so the role is current. Offline-before-
+send errors and unknown mutation outcomes use the shared localized error copy;
+unknown outcomes also reload the catalog before retry decisions. Category Settings
+expands a `CategorySettingsPanel` with the shopping-section and inventory-default
+editors. Members see the same catalog names without add, rename, delete or
+category settings controls. These views use the household role returned by the
+API.
+
+The Add Item form retains inline category, location and tag creation. Admins
+also see the **Manage categories** link beside the category selector; Members do
+not. Use shared Button/Notice primitives, wrapping action rows, inputs that can
+shrink, and names that wrap anywhere. Controls are at least 44px tall. Keep the
+catalog usable at 320px without horizontal scrolling.

@@ -7,6 +7,7 @@ import {
 } from 'react-router';
 import { AuthPage } from '@/features/auth/AuthPage';
 import { authReturnPath } from '@/features/auth/returnPath';
+import { CatalogManagePage } from '@/features/households/catalog/CatalogManagePage';
 import { HouseholdManagePage } from '@/features/households/HouseholdManagePage';
 import { InvitationPage } from '@/features/households/InvitationPage';
 import { HomePage } from '@/features/home/HomePage';
@@ -75,6 +76,7 @@ export function AppRoutes({
         <Route path="/households/:householdId" element={<HouseholdBoundary />}>
           <Route index element={<Navigate to="home" replace />} />
           <Route path="home" element={<HomePage />} />
+          <Route path="manage/catalog" element={<CatalogManagePage />} />
           <Route path="manage" element={<HouseholdManagePage user={user!} />} />
           <Route path="members" element={<Navigate to="../manage" replace />} />
           <Route path="inventory" element={<InventoryPage />} />

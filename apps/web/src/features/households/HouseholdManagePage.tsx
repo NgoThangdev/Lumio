@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+import { tr } from '@/shared/i18n';
 import type { User } from '@/shared/api/types';
 import { useHousehold } from '@/shared/household/HouseholdContext';
 import { HouseholdSettingsSection } from '../settings/HouseholdSettingsSection';
@@ -11,6 +13,12 @@ export function HouseholdManagePage({ user }: { user: User }) {
       <HouseholdSettingsSection household={household}>
         <HouseholdMembersPage user={user} />
       </HouseholdSettingsSection>
+      <Link
+        className="link min-h-11 inline-flex items-center"
+        to={`/households/${household.id}/manage/catalog?tab=categories`}
+      >
+        {tr('settings:catalogTitle')}
+      </Link>
       <HouseholdDangerZone household={household} user={user} />
     </div>
   );

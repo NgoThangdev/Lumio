@@ -1,9 +1,6 @@
 import type { ReactNode } from 'react';
 import { tr } from '@/shared/i18n';
 import { Card } from '@/shared/ui/primitives';
-import { CatalogManagement } from './CatalogManagement';
-import { CategoryInventoryDefaults } from './CategoryInventoryDefaults';
-import { CategorySectionSettings } from './CategorySectionSettings';
 import { HouseholdShoppingDefaults } from './HouseholdShoppingDefaults';
 import { HouseholdNameEditor } from './HouseholdNameEditor';
 import { HouseholdInventoryDefaults } from './HouseholdInventoryDefaults';
@@ -61,18 +58,6 @@ export function HouseholdSettingsSection({
               key={`${selected.id}-inventory-defaults`}
               household={selected}
             />
-          </SettingsDisclosure>
-          <SettingsDisclosure title={tr('settings:manageCatalogCategory')}>
-            <p className="muted">{tr('settings:renameRemoveCatalog')}</p>
-            <CatalogManagement
-              key={`${selected.id}-catalog`}
-              household={selected}
-            />
-            <CategorySectionSettings
-              key={`${selected.id}-sections`}
-              household={selected}
-            />
-            <CategoryInventoryDefaults household={selected} />
           </SettingsDisclosure>
         </>
       )}

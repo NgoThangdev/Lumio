@@ -16,7 +16,10 @@ export function HouseholdShell({ children }: { children: ReactNode }) {
     /\/shopping\/[^/]+$/.test(pathname);
   const item = pathname.match(/\/inventory\/([^/]+)$/);
   const locationCheck = pathname.includes('/locations/');
-  const members = pathname.endsWith('/members') || pathname.endsWith('/manage');
+  const members =
+    pathname.endsWith('/members') ||
+    pathname.endsWith('/manage') ||
+    pathname.includes('/manage/');
   const base = `/households/${household.id}`;
 
   return (
