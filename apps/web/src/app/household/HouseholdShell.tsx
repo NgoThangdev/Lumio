@@ -16,7 +16,7 @@ export function HouseholdShell({ children }: { children: ReactNode }) {
     /\/shopping\/[^/]+$/.test(pathname);
   const item = pathname.match(/\/inventory\/([^/]+)$/);
   const locationCheck = pathname.includes('/locations/');
-  const members = pathname.endsWith('/members');
+  const members = pathname.endsWith('/members') || pathname.endsWith('/manage');
   const base = `/households/${household.id}`;
 
   return (
@@ -39,7 +39,7 @@ export function HouseholdShell({ children }: { children: ReactNode }) {
                     : locationCheck
                       ? tr('common:locationCheck')
                       : members
-                        ? tr('common:membersInvites')
+                        ? tr('common:householdTab')
                         : tr('common:inventory')}
               </h1>
             )}
@@ -62,7 +62,7 @@ export function HouseholdShell({ children }: { children: ReactNode }) {
           ) : household.role === 'ADMIN' && !members ? (
             <Link
               className="secondary members-link"
-              to={`${base}/members`}
+              to={`${base}/manage`}
               aria-label={tr('common:membersInvites')}
               title={tr('common:membersInvites')}
             >
@@ -104,9 +104,13 @@ export function HouseholdShell({ children }: { children: ReactNode }) {
           <ControlIcon name="shoppingcart" />
           <span>{tr('common:shopping2')}</span>
         </Link>
-        <Link to="/households">
+        <Link
+          to={`${base}/manage`}
+          className={members ? 'selected' : ''}
+          aria-current={members ? 'page' : undefined}
+        >
           <ControlIcon name="warehouse" />
-          <span>{tr('common:households')}</span>
+          <span>{tr('common:householdTab')}</span>
         </Link>
       </nav>
       {children}

@@ -10,7 +10,7 @@ export function HouseholdsRoute({ user }: { user: User }) {
 
   return (
     <>
-      <HouseholdsPage onDeleteHousehold={setDeletingHousehold} />
+      <HouseholdsPage user={user} onDeleteHousehold={setDeletingHousehold} />
       {deletingHousehold && (
         <HouseholdDeletionDialog
           household={deletingHousehold}

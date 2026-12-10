@@ -7,7 +7,7 @@ import {
 } from 'react-router';
 import { AuthPage } from '@/features/auth/AuthPage';
 import { authReturnPath } from '@/features/auth/returnPath';
-import { HouseholdMembersPage } from '@/features/households/HouseholdMembersPage';
+import { HouseholdManagePage } from '@/features/households/HouseholdManagePage';
 import { InvitationPage } from '@/features/households/InvitationPage';
 import { HomePage } from '@/features/home/HomePage';
 import { QuickStartScreen } from '@/features/inventory/quick-start/QuickStartScreen';
@@ -25,6 +25,7 @@ import { SignedInShell } from './SignedInShell';
 import { RequireSignIn } from './RequireSignIn';
 import { HouseholdBoundary } from './household/HouseholdBoundary';
 import { HouseholdsRoute } from './HouseholdsRoute';
+import { LastHouseholdRedirect } from './household/LastHouseholdRedirect';
 
 export function AppRoutes({
   user,
@@ -35,6 +36,8 @@ export function AppRoutes({
 }) {
   const location = useLocation();
   const navigate = useNavigate();
+  const from = (location.state as { from?: unknown } | null)?.from;
+  const returnPath = authReturnPath(from);
 
   return (
     <Routes>
@@ -42,12 +45,11 @@ export function AppRoutes({
         path="/sign-in"
         element={
           user ? (
-            <Navigate
-              to={authReturnPath(
-                (location.state as { from?: unknown } | null)?.from,
-              )}
-              replace
-            />
+            returnPath !== '/households' || from === '/households' ? (
+              <Navigate to={returnPath} replace />
+            ) : (
+              <LastHouseholdRedirect user={user} />
+            )
           ) : (
             <AuthPage onAuthed={onSessionChange} />
           )
@@ -73,10 +75,8 @@ export function AppRoutes({
         <Route path="/households/:householdId" element={<HouseholdBoundary />}>
           <Route index element={<Navigate to="home" replace />} />
           <Route path="home" element={<HomePage />} />
-          <Route
-            path="members"
-            element={<HouseholdMembersPage user={user!} />}
-          />
+          <Route path="manage" element={<HouseholdManagePage user={user!} />} />
+          <Route path="members" element={<Navigate to="../manage" replace />} />
           <Route path="inventory" element={<InventoryPage />} />
           <Route path="inventory/quick-start" element={<QuickStartScreen />} />
           <Route path="inventory/:itemId" element={<ItemDetailPage />} />
@@ -95,7 +95,13 @@ export function AppRoutes({
       </Route>
       <Route
         path="*"
-        element={<Navigate to={user ? '/households' : '/sign-in'} replace />}
+        element={
+          user ? (
+            <LastHouseholdRedirect user={user} />
+          ) : (
+            <Navigate to="/sign-in" replace />
+          )
+        }
       />
     </Routes>
   );

@@ -3,17 +3,20 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLocation, useNavigate } from 'react-router';
 import { api } from '../../shared/api/client';
 import { keys } from '../../shared/api/keys';
-import type { Household } from '../../shared/api/types';
+import type { Household, User } from '../../shared/api/types';
 import { Doodle } from '../../shared/ui/Doodle';
 import { Button, Card, Notice } from '../../shared/ui/primitives';
 import { HouseholdSwipeCard } from './HouseholdSwipeCard';
+import { PendingHouseholdDeletionsSection } from '../settings/PendingHouseholdDeletionsSection';
 
 import i18n, { tr } from '../../shared/i18n';
 import { localizedError } from '../../shared/i18n';
 export function HouseholdsPage({
   onDeleteHousehold,
+  user,
 }: {
   onDeleteHousehold: (household: Household) => void;
+  user: User;
 }) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -107,6 +110,7 @@ export function HouseholdsPage({
           </Button>
         </form>
       </Card>
+      <PendingHouseholdDeletionsSection user={user} />
     </div>
   );
 }

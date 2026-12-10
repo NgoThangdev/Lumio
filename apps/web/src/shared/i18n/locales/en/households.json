@@ -1,4 +1,5 @@
 {
+  "membersAdminOnly": "Only household Admins can view the members list.",
   "chooseAcceptJoin": ". Choose Accept to join as a Member.",
   "acceptInvitation": "Accept invitation",
   "accepting": "Accepting…",
