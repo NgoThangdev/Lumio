@@ -300,5 +300,6 @@
   "skipToContent": "Bỏ qua đến nội dung",
   "householdSwitcherLabel": "Đổi nhà",
   "householdSwitcherChoose": "Chọn nhà",
-  "householdSwitcherCreateManage": "Tạo / quản lý nhà"
+  "householdSwitcherCreateManage": "Tạo / quản lý nhà",
+  "bottomSheetClose": "Đóng"
 }

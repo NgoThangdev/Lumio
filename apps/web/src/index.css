@@ -3985,3 +3985,7 @@ h3 {
 .household-delete-dialog {
   overscroll-behavior: contain;
 }
+
+:root {
+  --sheet-backdrop: rgb(17 28 22 / 60%);
+}

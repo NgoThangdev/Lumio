@@ -9,11 +9,13 @@ import { recipeError, type IngredientItem } from './recipeEditorHelpers';
 
 export function InlineRecipeItem({
   householdId,
+  initialName,
   onCreated,
   onCancel,
   onBusy,
 }: {
   householdId: string;
+  initialName: string;
   onCreated: (item: IngredientItem) => void;
   onCancel: () => void;
   onBusy: (busy: boolean) => void;
@@ -30,7 +32,7 @@ export function InlineRecipeItem({
       }
     },
   );
-  const [name, setName] = useState('');
+  const [name, setName] = useState(initialName);
   const [unit, setUnit] = useState('');
   const [category, setCategory] = useState(recent.categoryId ?? '');
   const [location, setLocation] = useState(recent.locationId ?? '');

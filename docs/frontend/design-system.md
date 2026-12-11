@@ -139,3 +139,14 @@ also see the **Manage categories** link beside the category selector; Members do
 not. Use shared Button/Notice primitives, wrapping action rows, inputs that can
 shrink, and names that wrap anywhere. Controls are at least 44px tall. Keep the
 catalog usable at 320px without horizontal scrolling.
+
+## Bottom sheet
+
+Mount `shared/ui/BottomSheet` conditionally outside any parent form. Pass a
+translated `title`, body `children`, optional `footer` actions, and `onClose`
+that unmounts it. The native modal dialog traps focus, closes on Escape or a
+backdrop click, and returns focus to its opener. Its body scrolls independently
+of the header and footer, with an 85dvh height limit and safe-area padding.
+The slide-up animation respects reduced motion. Use it for focused picker flows;
+keep selection and creation state in the feature component. Label every control
+and use explicit button types so picker actions cannot submit another form.

@@ -10,21 +10,15 @@ import { Doodle } from '@/shared/ui/Doodle';
 import { useSnackbar } from '@/shared/ui/Snackbar';
 import { recipesApi, type RecipeDetail } from './recipesApi';
 import { recipeError, type IngredientItem } from './recipeEditorHelpers';
-import { InlineRecipeItem } from './InlineRecipeItem';
+import { IngredientPickerSheet } from './IngredientPickerSheet';
 import './meals.css';
 
 type Row = {
   key: string;
-  item: IngredientItem | null;
+  item: IngredientItem;
   quantity: string;
-  search: string;
 };
-const emptyRow = (): Row => ({
-  key: crypto.randomUUID(),
-  item: null,
-  quantity: '',
-  search: '',
-});
+const normalizeQuantity = (value: string) => value.replace(',', '.');
 
 export function RecipeEditorPage() {
   const householdId = useHousehold().id;
@@ -85,11 +79,9 @@ function RecipeForm({
         key: v.id,
         item: v.item,
         quantity: v.quantity ?? '',
-        search: '',
-      })) ?? [emptyRow()],
+      })) ?? [],
   );
-  const [creatingRow, setCreatingRow] = useState<string | null>(null);
-  const [creatingItem, setCreatingItem] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [confirmArchive, setConfirmArchive] = useState(false);
   const [missing, setMissing] = useState(false);
@@ -107,7 +99,9 @@ function RecipeForm({
   // Keep saved metadata when an archived item is absent from the active inventory.
   const currentRows = rows.map((row) => ({
     ...row,
-    item: inventory.data?.find((item) => item.id === row.item?.id) ?? row.item,
+    item: row.item.archivedAt
+      ? row.item
+      : (inventory.data?.find((item) => item.id === row.item.id) ?? row.item),
   }));
   const archived = currentRows.some((row) => row.item?.archivedAt);
   const patchRow = (key: string, patch: Partial<Row>) =>
@@ -174,7 +168,10 @@ function RecipeForm({
         servings: Number(servings),
         ingredients: currentRows.map((row) => ({
           itemId: row.item!.id,
-          quantity: row.item!.trackingMode === 'QUANTITY' ? row.quantity : null,
+          quantity:
+            row.item!.trackingMode === 'QUANTITY'
+              ? normalizeQuantity(row.quantity)
+              : null,
         })),
       };
       return recipe
@@ -195,10 +192,10 @@ function RecipeForm({
     },
     onError: handleError,
   });
-  const busy = save.isPending || archive.isPending || creatingItem;
+  const busy = save.isPending || archive.isPending;
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (busy || archived || creatingRow) return;
+    if (busy || archived || pickerOpen) return;
     const next: Record<string, string> = {};
     if (!name.trim()) next.name = tr('meals:nameRequired');
     if (
@@ -210,12 +207,11 @@ function RecipeForm({
     if (rows.length < 1 || rows.length > 50)
       next.ingredients = tr('meals:countInvalid');
     currentRows.forEach((row) => {
-      if (!row.item) next[row.key] = tr('meals:chooseItem');
-      else if (
+      if (
         row.item.trackingMode === 'QUANTITY' &&
-        (!/^\d+(?:\.\d{1,6})?$/.test(row.quantity) ||
-          Number(row.quantity) <= 0 ||
-          Number(row.quantity) >= 1e12)
+        (!/^\d+(?:\.\d{1,6})?$/.test(normalizeQuantity(row.quantity)) ||
+          Number(normalizeQuantity(row.quantity)) <= 0 ||
+          Number(normalizeQuantity(row.quantity)) >= 1e12)
       )
         next[row.key] = tr('meals:quantityInvalid');
     });
@@ -300,149 +296,74 @@ function RecipeForm({
               </Button>
             </>
           )}
-          {currentRows.map((row, index) => (
-            <fieldset
-              className={`recipe-ingredient${row.item?.archivedAt ? ' recipe-ingredient-archived' : ''}`}
-              key={row.key}
-            >
-              <legend>
-                {tr('meals:ingredientNumber', { value: index + 1 })}
-              </legend>
-              {row.item && (
-                <div className="recipe-item-heading">
+          <div className="recipe-ingredients">
+            {currentRows.map((row) => (
+              <div
+                className={`recipe-ingredient${row.item.archivedAt ? ' recipe-ingredient-archived' : ''}`}
+                key={row.key}
+              >
+                <div className="recipe-ingredient-line">
                   <Doodle
                     itemName={row.item.name}
                     inventoryKey={row.item.illustrationKey}
                   />
-                  <strong>{row.item.name}</strong>
-                </div>
-              )}
-              {row.item?.archivedAt ? (
-                <p role="alert">{tr('meals:archivedItem')}</p>
-              ) : (
-                <>
-                  <label>
-                    {tr('meals:searchItems')}
-                    <input
-                      name={`search-${row.key}`}
-                      type="search"
-                      value={row.search}
-                      onChange={(e) =>
-                        patchRow(row.key, { search: e.target.value })
-                      }
-                    />
-                  </label>
-                  <label>
-                    {tr('meals:inventoryItem')}
-                    <select
-                      aria-label={tr('meals:inventoryItem')}
-                      name={`item-${row.key}`}
-                      value={row.item?.id ?? ''}
-                      aria-invalid={!!errors[row.key] && !row.item}
-                      aria-describedby={
-                        errors[row.key] ? `error-${row.key}` : undefined
-                      }
-                      onChange={(e) =>
-                        patchRow(row.key, {
-                          item:
-                            inventory.data?.find(
-                              (v) => v.id === e.target.value,
-                            ) ?? null,
-                          quantity: '',
-                          search: '',
-                        })
-                      }
-                    >
-                      <option value="">{tr('meals:chooseItem')}</option>
-                      {row.item && (
-                        <option value={row.item.id}>{row.item.name}</option>
-                      )}
-                      {inventory.data
-                        ?.filter(
-                          (item) =>
-                            !item.archivedAt &&
-                            !currentRows.some(
-                              (other) => other.item?.id === item.id,
-                            ) &&
-                            item.name
-                              .toLocaleLowerCase()
-                              .includes(row.search.toLocaleLowerCase()),
-                        )
-                        .map((item) => (
-                          <option key={item.id} value={item.id}>
-                            {item.name}
-                          </option>
-                        ))}
-                    </select>
-                  </label>
-                  {row.item?.trackingMode === 'QUANTITY' ? (
-                    <label>
-                      {tr('meals:quantity')}
-                      <span className="recipe-quantity">
-                        <input
-                          aria-label={tr('meals:quantity')}
-                          name={`quantity-${row.key}`}
-                          autoComplete="off"
-                          inputMode="decimal"
-                          value={row.quantity}
-                          onChange={(e) =>
-                            patchRow(row.key, { quantity: e.target.value })
-                          }
-                          aria-invalid={!!errors[row.key]}
-                          aria-describedby={
-                            errors[row.key] ? `error-${row.key}` : undefined
-                          }
-                        />
-                        <span>{row.item.primaryUnit}</span>
-                      </span>
-                    </label>
-                  ) : row.item ? (
-                    <p>{tr('meals:needed')}</p>
-                  ) : null}
-                  {creatingRow === row.key ? (
-                    <InlineRecipeItem
-                      householdId={householdId}
-                      onBusy={setCreatingItem}
-                      onCancel={() => setCreatingRow(null)}
-                      onCreated={(item) => {
-                        patchRow(row.key, { item, quantity: '', search: '' });
-                        setCreatingRow(null);
-                      }}
-                    />
+                  <span
+                    className="recipe-ingredient-name"
+                    title={row.item.name}
+                  >
+                    {row.item.name}
+                    {row.item.archivedAt && (
+                      <small>{tr('meals:archivedLabel')}</small>
+                    )}
+                  </span>
+                  {row.item.trackingMode === 'QUANTITY' ? (
+                    <span className="recipe-quantity">
+                      <input
+                        aria-label={tr('meals:quantityFor', {
+                          name: row.item.name,
+                        })}
+                        name={`quantity-${row.key}`}
+                        autoComplete="off"
+                        inputMode="decimal"
+                        value={row.quantity}
+                        onChange={(e) =>
+                          patchRow(row.key, { quantity: e.target.value })
+                        }
+                        aria-invalid={!!errors[row.key]}
+                        aria-describedby={
+                          errors[row.key] ? `error-${row.key}` : undefined
+                        }
+                      />
+                      <span>{row.item.primaryUnit}</span>
+                    </span>
                   ) : (
-                    <Button
-                      type="button"
-                      variant="secondary"
-                      disabled={!!creatingRow}
-                      onClick={() => setCreatingRow(row.key)}
-                    >
-                      {tr('meals:createItem')}
-                    </Button>
+                    <span className="recipe-needed">{tr('meals:needed')}</span>
                   )}
-                </>
-              )}
-              {errors[row.key] && (
-                <p id={`error-${row.key}`} role="alert">
-                  {errors[row.key]}
-                </p>
-              )}
-              <Button
-                type="button"
-                variant="link"
-                onClick={() => {
-                  setRows((old) => old.filter((v) => v.key !== row.key));
-                  if (creatingRow === row.key) setCreatingRow(null);
-                }}
-              >
-                {tr('meals:removeIngredient')}
-              </Button>
-            </fieldset>
-          ))}
+                  <Button
+                    type="button"
+                    variant="link"
+                    aria-label={tr('meals:removeIngredient', {
+                      name: row.item.name,
+                    })}
+                    onClick={() =>
+                      setRows((old) => old.filter((v) => v.key !== row.key))
+                    }
+                  >
+                    ✕
+                  </Button>
+                </div>
+                {errors[row.key] && (
+                  <p id={`error-${row.key}`} role="alert">
+                    {errors[row.key]}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
           <Button
             type="button"
             variant="secondary"
-            disabled={rows.length >= 50}
-            onClick={() => setRows((old) => [...old, emptyRow()])}
+            onClick={() => setPickerOpen(true)}
           >
             {tr('meals:addIngredient')}
           </Button>
@@ -452,7 +373,7 @@ function RecipeForm({
               type="submit"
               disabled={
                 archived ||
-                !!creatingRow ||
+                pickerOpen ||
                 inventory.isPending ||
                 inventory.isError
               }
@@ -498,6 +419,31 @@ function RecipeForm({
           )}
         </fieldset>
       </form>
+      {pickerOpen && (
+        <IngredientPickerSheet
+          householdId={householdId}
+          items={inventory.data ?? []}
+          existingIds={rows.map((row) => row.item.id)}
+          loading={inventory.isPending}
+          failed={inventory.isError}
+          onRetry={() => void inventory.refetch()}
+          onClose={() => setPickerOpen(false)}
+          onAdd={(items) => {
+            setRows((old) => [
+              ...old,
+              ...items
+                .filter((item) => !old.some((row) => row.item.id === item.id))
+                .slice(0, 50 - old.length)
+                .map((item) => ({
+                  key: crypto.randomUUID(),
+                  item,
+                  quantity: '',
+                })),
+            ]);
+            setPickerOpen(false);
+          }}
+        />
+      )}
     </Card>
   );
 }

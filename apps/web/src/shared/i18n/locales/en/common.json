@@ -300,5 +300,6 @@
   "skipToContent": "Skip to content",
   "householdSwitcherLabel": "Switch household",
   "householdSwitcherChoose": "Choose household",
-  "householdSwitcherCreateManage": "Create / manage households"
+  "householdSwitcherCreateManage": "Create / manage households",
+  "bottomSheetClose": "Close"
 }
