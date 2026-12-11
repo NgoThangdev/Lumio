@@ -76,6 +76,9 @@ describe('Shopping Trip HTTP flow (database)', () => {
     await prisma.location.deleteMany({
       where: { householdId: { in: householdIds } },
     });
+    await prisma.category.deleteMany({
+      where: { householdId: { in: householdIds } },
+    });
     await prisma.household.deleteMany({ where: { id: { in: householdIds } } });
     await prisma.userSession.deleteMany({ where: { userId: { in: userIds } } });
     await prisma.user.deleteMany({ where: { id: { in: userIds } } });

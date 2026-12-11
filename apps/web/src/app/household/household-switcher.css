@@ -1,0 +1,74 @@
+.household-switcher {
+  position: relative;
+  min-width: 0;
+}
+.household-switcher-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 220px;
+}
+.household-switcher-trigger > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.household-switcher-panel {
+  position: absolute;
+  z-index: 40;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 280px;
+  max-width: calc(100vw - 80px);
+  max-height: 60dvh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-raised);
+}
+.top-actions .household-switcher-panel button,
+.household-switcher-panel a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.household-switcher-panel button:hover,
+.household-switcher-panel a:hover,
+.household-switcher-panel [aria-current] {
+  background: var(--surface-hover);
+}
+.household-switcher-manage {
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+  padding-top: 4px;
+}
+@media (max-width: 760px) {
+  .topbar:has(.household-switcher) .brand-tagline,
+  .topbar:has(.household-switcher) .top-actions small {
+    display: none;
+  }
+  .topbar:has(.household-switcher) .top-actions {
+    min-width: 0;
+    gap: 8px;
+  }
+  .household-switcher-trigger {
+    max-width: min(220px, calc(100vw - 180px));
+  }
+}

@@ -31,7 +31,7 @@
   "stockUnavailable": "Stock unavailable",
   "undone": "Undone",
   "unknownMember": "Unknown member",
-  "locationGroupsMissing": "API response did not include Inventory location groups.",
+  "locationGroupsMissing": "Could not load inventory by location. Try reloading the page.",
   "reversalRecorded": "Reversal recorded",
   "shoppingTripCompleted": "Shopping trip completed",
   "stockObservationUpdated": "Stock observation updated",

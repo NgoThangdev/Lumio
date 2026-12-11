@@ -31,12 +31,16 @@ The user-provided kawaii SVGs now replace the shared placeholder where a matchin
 ## Screen hierarchy
 
 - **Home:** follow the approved reference layout: prominent search below the brand, Needs Attention, adjacent green Use and pale sage Restock shortcuts, one Shopping Trip summary card, and bottom navigation. **Keep the attention and quick-action cards in two equal columns even on smartphones.** Show at most two Needs Attention entries in API order; each card contains only the backend status label, matching item illustration or placeholder, item name, and backend stock amount or backup count. Hide the section when empty. Warm alert colors are limited to the supplied attention state. The See all link opens Inventory; individual cards open Item Detail. Use and Restock open Inventory with `?intent=use|restock`, which shows a dismissible “choose an item” banner without changing filters; choosing an item opens Item Detail with `?action=` and focuses the matching Use, Restock, level, or backup control once. The Use form offers fixed −1/−2 chips that only fill the quantity; the user still confirms. No stock action or priority calculation runs on Home. Treat reference-image sample counts and product stickers as decorative, not API evidence.
-- **Inventory:** keep search and common quick filters near the top. Put Check Location links in the clearly labeled “More filters” area; these are distinct from filtering by location. Place the primary Add Item launcher above the list. On smartphones it opens the existing accessible Add Item modal; desktop keeps the form layout. Grouped quantity amounts come from the API's per-location `quantity`; ungrouped amounts and assessment chips come from the API. Suggestions and Use Soon remain API results below the list.
+- **Inventory:** keep search and common quick filters near the top. Put Check Location links in the clearly labeled “More filters” area; these are distinct from filtering by location. Place the primary Add Item launcher above the list. On smartphones it opens the existing accessible Add Item modal; desktop keeps the form layout. Grouped quantity amounts come from the API's per-location `quantity`; ungrouped amounts and assessment chips come from the API. Suggestions and Use Soon remain API results below the list. Rows provide a quick-use button when supported by the API fields: simple QUANTITY items (opened tracking off, stock above zero) use “−1”; FIVE_LEVEL items above EMPTY move down one level; present PRESENCE_BACKUP items become “Out”. There is no row quick-use action for opened-tracking or zero-stock QUANTITY items, EMPTY FIVE_LEVEL items, or absent PRESENCE_BACKUP items. Keep the button target at least 44px and the row usable at 320px without horizontal scrolling. Activating the button does not activate the row Link or lifecycle swipe. After successful use, show a `role=status` bar with the item and use summary; quantity use notes “earliest expiry first”. Show Undo only while the server reports it eligible, and refresh the list after Undo.
+- **Empty inventory:** when the household has no active items and no inventory filters are applied, show the shared empty-household panel on Home and Inventory, with “Quick start” and “Add one item” actions. Quick start opens the household Quick start route; Add one item opens the Add Item flow. An empty result caused by search or filters keeps the existing matching-items message and try-different-search guidance, rather than showing the new-household actions.
+- **Quick start:** group template rows under their household category names; templates without a matching category are in “Needs choosing”. Each row has an unchecked-by-default checkbox, item illustration via `ItemVisual`, name, tracking mode, and unit. Selecting a row reveals the mode-specific starting-stock editor seeded from the template: quantity and unit input, five level choices, or present/absent with backup count. When a selected template needs an existing category or location, show the catalog selector; missing required choices and invalid stock are explained and keep “Add N items” disabled. The selection counter and bulk action support up to 30 selected templates. The action stays disabled while data is loading, an error is present, or submission is pending. Success shows the added count, any skipped templates with translated reasons, and a link back to Inventory. A 400 displays the localized error while preserving selections. An unknown mutation outcome says it is unclear whether items saved and links to Inventory to check; it does not retry automatically. Keep checkbox, selector, editor, and action targets at least 44px and let rows and the footer wrap so the screen works at 320px without horizontal scrolling.
 - **Item Detail:** item name and illustration lead, followed immediately by the active item's daily actions on mobile and desktop. Quantity Use / Restock disclosures and applicable opened-stock actions stay together; forms expand only when needed. Five-level and presence/backup items show their mode-specific state actions and backup addition in the same position; Open refill appears only when the assessment recommends it. Current stock/state and assessment follow the actions. Batch breakdown and activity remain in a disclosure below them; Admin stock settings remain secondary and collapsed. Show a batch location name only when the detail response supplies one.
-- **Settings:** personal, browser-level sections come first (Appearance and language, Notifications, Push), then the selected household (name open; shopping defaults, inventory defaults, and catalog in collapsed disclosures), Offline use, pending deletion requests, an Admin-only collapsed Danger zone for Delete household, and Sign out last. Jump links form one horizontally scrolling row on phones.
+- **Personal Settings:** the gear link opens `/settings`, which contains Appearance and language, Notifications, Push, Offline use, and Sign out. It has no household-specific sections.
+- **Household tab:** the fourth household navigation tab is **Household** and opens `/households/:h/manage`. It shows the household name and the signed-in user's API-provided role. Admins can edit the household name, see members and invitations, configure shopping defaults and inventory defaults, and use the Danger zone. Members see the name, role, and members list without edit controls, defaults, or Danger zone. Category inventory defaults remain in their current catalog section. The **Categories & locations** destination is planned for P13b and is not available yet.
+- **Household switcher:** the top bar shows the open household name, or **Choose household** on pages without an open household. It opens the user's household list and switches to the selected household while preserving the current household tab when that route is valid; otherwise it opens Home. **Create / manage households** opens `/households`. The switcher supports keyboard use, closes with Escape, and its controls have at least 44px tap targets.
 - **Auth, households, Shopping:** reuse the ivory canvas, warm surfaces, green actions, type scale, focus ring, and responsive spacing while retaining existing workflows.
 
-Primary navigation is Home, Inventory, Shopping, and Households; Settings is the gear link in the top bar. This intentionally differs from the master prompt's “More / Settings” tab (owner decision, 2026-12-08); the Households tab may later become a broader menu.
+Primary navigation within a household is Home, Inventory, Shopping, and Household; personal Settings is the gear link in the top bar. The household list remains at `/households` and is available from the household switcher.
 
 Below 700px, the main content uses a single-column layout and shared navigation moves to the bottom with safe-area padding. Home keeps its two-column attention/quick-action card layout on phones. The top bar is sticky; it shows the tagline at the top and hides it only in the compact scrolled state. Main content reserves space for fixed navigation and scroll targets account for the sticky header. Quantity Use / Restock buttons share a row when closed and expand to full width for forms. Treat 320 and 390 CSS px as review widths. Touch targets should remain roughly 44 px or more. Inventory uses the queried read response for search, filtering, and location/category groups; named location groups and per-location stock come from the API.
 
@@ -62,3 +66,35 @@ Review UI changes with the project skill `.claude/skills/web-design-guidelines` 
 - The skill does not check color contrast or touch-target size. Check both in the browser against the rules above (44px targets, status text not carried by color alone).
 
 Atomic Design remains a composition guideline: primitives compose into feature sections and pages inside `app/features/shared`. No atoms/molecules folder hierarchy or additional UI dependency is required for this style.
+
+## Household catalog management
+
+The Household page links to `/households/:householdId/manage/catalog` as
+**Categories & locations**. `CatalogManagePage` presents Categories, Locations
+and Tags as accessible tabs. The selected tab is stored in `?tab=`; a missing or
+invalid value is replaced with `categories`. Arrow keys, Home and End move focus
+and selection between tabs, and tab changes participate in browser history.
+`CatalogKindPanel` loads the selected catalog and shows distinct loading, error,
+empty and saved states.
+
+Admins can add entries and rename them through inline name forms. Drafts remain
+in the input on failure, and duplicate-name errors appear beside the affected
+input (`settings:catalogNameExists`). Categories and locations have a delete
+action with an inline confirmation; tags do not have a delete action. When a
+category is in use, its error is `settings:catalogCategoryInUse`: EN “In use by
+items or shopping trips, change the category of those items first”; VI “Đang
+được vật dụng hoặc chuyến mua sắm sử dụng, hãy đổi danh mục của các vật dụng đó
+trước”. API reference counts are displayed when provided. API rejections also
+refresh household and household-list data so the role is current. Offline-before-
+send errors and unknown mutation outcomes use the shared localized error copy;
+unknown outcomes also reload the catalog before retry decisions. Category Settings
+expands a `CategorySettingsPanel` with the shopping-section and inventory-default
+editors. Members see the same catalog names without add, rename, delete or
+category settings controls. These views use the household role returned by the
+API.
+
+The Add Item form retains inline category, location and tag creation. Admins
+also see the **Manage categories** link beside the category selector; Members do
+not. Use shared Button/Notice primitives, wrapping action rows, inputs that can
+shrink, and names that wrap anywhere. Controls are at least 44px tall. Keep the
+catalog usable at 320px without horizontal scrolling.

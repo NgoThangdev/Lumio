@@ -30,7 +30,7 @@
   "currentAndBackups": "Mặt hàng đang dùng và hàng dự phòng",
   "correctionLocationUnavailable": "Chi tiết mặt hàng thiếu vị trí tồn kho. Chưa thể điều chỉnh tại đây cho đến khi có thông tin vị trí.",
   "unlocatedStockWarning": "Một số lô chưa có vị trí. Chỉ chọn vị trí bạn đã kiểm tra; không thể điều chỉnh lô chưa có vị trí qua danh sách này.",
-  "missingStatePlacement": "API chưa cung cấp mã vị trí cho một phần trạng thái của mặt hàng. Chỉ chọn phần đã kiểm tra trong danh sách; chưa thể điều chỉnh phần không có vị trí qua danh sách này.",
+  "missingStatePlacement": "Một phần của mặt hàng này chưa có vị trí. Chỉ chọn phần trong danh sách mà bạn đã kiểm tra; phần chưa có vị trí không thể điều chỉnh qua danh sách này.",
   "detailsEdited": "Thông tin đã được chỉnh sửa",
   "editNameOrganization": "Chỉnh sửa tên và cách sắp xếp",
   "effectiveExpiry": "Hạn dùng áp dụng {{date}}",

@@ -4,9 +4,11 @@ import type { User } from '@/shared/api/types';
 import { tr } from '@/shared/i18n';
 import { Brand } from '@/shared/ui/Doodle';
 import { ControlIcon } from '@/shared/ui/ControlIcon';
+import { writeLastHouseholdId } from '@/shared/household/lastHousehold';
+import { HouseholdSwitcher } from './household/HouseholdSwitcher';
 
 export function SignedInShell({ user }: { user: User }) {
-  const { pathname, search, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   const [compactHeader, setCompactHeader] = useState(() => window.scrollY > 24);
   useEffect(() => {
     if (!hash) window.scrollTo(0, 0);
@@ -17,10 +19,10 @@ export function SignedInShell({ user }: { user: User }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
   const householdId =
-    pathname.match(/^\/households\/([^/]+)(?:\/|$)/)?.[1] ??
-    (pathname === '/settings'
-      ? new URLSearchParams(search).get('householdId')
-      : null);
+    pathname.match(/^\/households\/([^/]+)(?:\/|$)/)?.[1] ?? null;
+  useEffect(() => {
+    if (householdId) writeLastHouseholdId(user.id, householdId);
+  }, [householdId, user.id]);
 
   return (
     <div className="shell">
@@ -44,14 +46,11 @@ export function SignedInShell({ user }: { user: User }) {
           <span className="brand-tagline">{tr('common:homeStuffHappier')}</span>
         </Link>
         <div className="top-actions">
+          <HouseholdSwitcher key={key} householdId={householdId} />
           <small>{user.email}</small>
           <Link
             className="settings-icon-link"
-            to={
-              householdId
-                ? `/settings?householdId=${encodeURIComponent(householdId)}`
-                : '/settings'
-            }
+            to="/settings"
             aria-label={tr('common:settings')}
             title={tr('common:settings')}
           >

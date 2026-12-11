@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import type {
   CatalogOption,
   CategoryOption,
@@ -55,6 +56,14 @@ export function AddItemCatalogFields({
           ))}
         </select>
       </label>
+      {household.role === 'ADMIN' && (
+        <Link
+          className="link min-h-11 inline-flex items-center"
+          to={`/households/${household.id}/manage/catalog?tab=categories`}
+        >
+          {tr('settings:manageCategories')}
+        </Link>
+      )}
       {categories.isPending && (
         <p className="muted">{tr('common:loadingCategories')}</p>
       )}

@@ -1,0 +1,50 @@
+.inventory-row.has-quick-use {
+  grid-template-columns: 82px minmax(0, 1fr) minmax(0, auto) auto;
+}
+.inventory-row.has-quick-use .item-identity {
+  min-width: 0;
+}
+.inventory-row.has-quick-use .item-identity strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.inventory-row .inventory-quick-use {
+  grid-column: 4;
+  grid-row: 1;
+  align-self: center;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 84px;
+  padding: 8px;
+  touch-action: manipulation;
+}
+.inventory-quick-status {
+  position: sticky;
+  top: 8px;
+  z-index: 25;
+  overflow-wrap: anywhere;
+}
+.inventory-quick-status:empty {
+  display: none;
+}
+.inventory-quick-status small {
+  display: block;
+}
+.inventory-quick-status button {
+  min-width: 44px;
+  min-height: 44px;
+  margin-top: 8px;
+}
+@media (max-width: 700px) {
+  .inventory-quick-status {
+    top: calc(64px + env(safe-area-inset-top));
+  }
+  .inventory-row.has-quick-use {
+    grid-template-columns: 70px minmax(0, 1fr) auto;
+  }
+  .inventory-row .inventory-quick-use {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+}

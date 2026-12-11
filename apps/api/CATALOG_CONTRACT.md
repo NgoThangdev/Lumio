@@ -2,6 +2,27 @@
 
 Routes are under `/api/households/:householdId`. A validated session is required (`401` without one). Household members may read `GET /categories`, `/locations`, and `/tags`. Only a household Admin may create, rename, change a category's shopping section, or remove a catalog record (`403` otherwise). A missing ID or one from another household returns `404 CATEGORY_NOT_FOUND`, `LOCATION_NOT_FOUND`, or `TAG_NOT_FOUND`.
 
+## Default catalog
+
+Creating a household seeds 12 categories and 9 locations in the requested locale (`vi` or `en`, default `en`) in the same transaction as the household and its `ADMIN` membership. Existing households are not changed. Names are NFKC-normalized, with `nameKey` derived using `toLocaleLowerCase('en-US')`. The localized names and stable codes are defined in [`DEFAULT_CATALOG`](src/households/default-catalog.ts), based on [starter templates sections 1 and 2](../../docs/specs/p3-starter-templates.md). Seeded categories have no default mode, unit, or threshold.
+
+| Category code | `shoppingSection` |
+| --- | --- |
+| C1 | `FRESH_FOOD` |
+| C2 | `PANTRY` |
+| C3 | `PANTRY` |
+| C4 | `DRINKS` |
+| C5 | `MEAT_SEAFOOD` |
+| C6 | `PERSONAL_CARE` |
+| C7 | `PERSONAL_CARE` |
+| C8 | `HOUSEHOLD` |
+| C9 | `HOUSEHOLD` |
+| C10 | `PERSONAL_CARE` |
+| C11 | `HOUSEHOLD` |
+| C12 | `null` |
+
+The nine location codes are L1 through L9.
+
 ## Rename
 
 `PATCH /categories/:categoryId`, `/locations/:locationId`, or `/tags/:tagId` accepts exactly `{ "name": "New name" }` and returns `200` with `{ id, name, shoppingSection }` for a Category or `{ id, name }` for a Location or Tag. Name uses the existing Unicode NFKC normalization, whitespace trimming/collapse, 1-80 character limit, and household-scoped normalized uniqueness. Invalid names or fields return `400 INVALID_CATALOG_NAME` (or the existing name-validation message). A normalized name collision returns `409 CATALOG_NAME_EXISTS`. Repeating the saved display name is a no-op.

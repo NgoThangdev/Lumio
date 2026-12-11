@@ -1,4 +1,5 @@
 {
+  "personalSettingsDescription": "Quản lý giao diện, ngôn ngữ và tùy chọn cá nhân.",
   "appearance": "Giao diện",
   "chooseDarkMode": "Chọn Sáng, Tối hoặc theo thiết bị.",
   "chooseHouseholdView": "Chọn hộ gia đình để xem tùy chọn mua sắm và danh mục của hộ đó.",
@@ -161,5 +162,23 @@
   "dangerZone": "Vùng nguy hiểm",
   "pendingDeletionsShort": "Yêu cầu xoá",
   "colorMode": "Chế độ màu",
-  "deviceAppearance": "Theo thiết bị"
+  "deviceAppearance": "Theo thiết bị",
+  "catalogTitle": "Danh mục & vị trí",
+  "catalogCategories": "Danh mục",
+  "catalogLocations": "Vị trí",
+  "catalogTags": "Nhãn",
+  "catalogAdd": "Thêm",
+  "catalogSave": "Lưu",
+  "catalogCancel": "Hủy",
+  "catalogDelete": "Xóa",
+  "catalogSettings": "Cài đặt",
+  "catalogConfirm": "Xóa vĩnh viễn {{name}}?",
+  "catalogNameExists": "Đã có mục mang tên này.",
+  "catalogCategoryInUse": "Đang được vật dụng hoặc chuyến mua sắm sử dụng, hãy đổi danh mục của các vật dụng đó trước",
+  "catalogLocationInUse": "Đang được vật dụng hoặc chuyến mua sắm sử dụng, hãy chuyển tồn kho hoặc vật dụng ra khỏi vị trí đó trước",
+  "manageCategories": "Quản lý danh mục",
+  "catalogBack": "Quay lại hộ gia đình",
+  "catalogSaved": "Đã cập nhật danh sách.",
+  "catalogMappingRejected": "Chưa lưu phân nhóm: {{error}}",
+  "catalogName": "Tên"
 }

@@ -47,6 +47,12 @@ describe('Shopping Trip archive (database; pending migration)', () => {
     await prisma.membership.deleteMany({
       where: { householdId: { in: homes } },
     });
+    await prisma.category.deleteMany({
+      where: { householdId: { in: homes } },
+    });
+    await prisma.location.deleteMany({
+      where: { householdId: { in: homes } },
+    });
     await prisma.household.deleteMany({ where: { id: { in: homes } } });
     await prisma.userSession.deleteMany({ where: { userId: { in: users } } });
     await prisma.user.deleteMany({ where: { id: { in: users } } });

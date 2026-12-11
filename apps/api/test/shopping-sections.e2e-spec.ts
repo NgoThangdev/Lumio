@@ -36,6 +36,9 @@ describe('Shopping section mapping (database; requires migration)', () => {
     await prisma.membership.deleteMany({
       where: { householdId: { in: households } },
     });
+    await prisma.location.deleteMany({
+      where: { householdId: { in: households } },
+    });
     await prisma.household.deleteMany({ where: { id: { in: households } } });
     await prisma.userSession.deleteMany({ where: { userId: { in: users } } });
     await prisma.user.deleteMany({ where: { id: { in: users } } });
@@ -173,7 +176,8 @@ describe('Shopping section mapping (database; requires migration)', () => {
           .get(`/api/households/${home}/categories`)
           .set('Cookie', member.cookie)
           .expect(200)
-      ).body[0].shoppingSection,
+      ).body.find((row: { id: string }) => row.id === category.body.id)
+        .shoppingSection,
     ).toBe('DAIRY');
     expect(
       (
@@ -181,7 +185,7 @@ describe('Shopping section mapping (database; requires migration)', () => {
           .get(`/api/households/${other}/categories`)
           .set('Cookie', otherAdmin.cookie)
           .expect(200)
-      ).body[0].id,
+      ).body.find((row: { id: string }) => row.id === otherCategory.body.id).id,
     ).toBe(otherCategory.body.id);
     const current = await read();
     expect(

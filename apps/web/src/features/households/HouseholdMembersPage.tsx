@@ -164,7 +164,12 @@ export function HouseholdMembersPage({ user }: { user: User }) {
   }
 
   if (!isAdmin)
-    return <Notice kind="error">{tr('households:onlyHouseholdAdmin4')}</Notice>;
+    return (
+      <Card>
+        <h2>{tr('common:members')}</h2>
+        <p className="muted">{tr('households:membersAdminOnly')}</p>
+      </Card>
+    );
 
   return (
     <div className="narrow household-members-page">

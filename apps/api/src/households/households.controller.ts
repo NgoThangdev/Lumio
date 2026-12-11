@@ -31,9 +31,9 @@ export class HouseholdsController {
   @Post()
   create(
     @Req() request: AuthenticatedRequest,
-    @Body() body: { name?: unknown },
+    @Body() body: { name?: unknown; locale?: unknown },
   ) {
-    return this.households.create(request.actorId, body?.name);
+    return this.households.create(request.actorId, body?.name, body?.locale);
   }
 
   @Patch(':householdId')

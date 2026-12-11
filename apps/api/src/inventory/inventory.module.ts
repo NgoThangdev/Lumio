@@ -1,7 +1,11 @@
 import { Module } from '@nestjs/common';
 import { PrismaModule } from '../prisma/prisma.module.js';
 import { AuthModule } from '../auth/auth.module.js';
-import { InventoryController } from './inventory.controller.js';
+import {
+  InventoryController,
+  ItemTemplatesController,
+} from './inventory.controller.js';
+import { ItemTemplatesService } from './item-templates.service.js';
 import { InventoryService } from './inventory.service.js';
 import { InventoryStateService } from './inventory-state.service.js';
 import { StockIntelligenceController } from './stock-intelligence.controller.js';
@@ -21,6 +25,7 @@ import { InventoryItemLifecycleService } from './inventory-item-lifecycle.servic
 @Module({
   imports: [PrismaModule, AuthModule],
   controllers: [
+    ItemTemplatesController,
     InventoryController,
     StockIntelligenceController,
     CatalogController,
@@ -29,6 +34,7 @@ import { InventoryItemLifecycleService } from './inventory-item-lifecycle.servic
     RecentActivityController,
   ],
   providers: [
+    ItemTemplatesService,
     InventoryService,
     InventoryItemLifecycleService,
     InventoryStateService,
