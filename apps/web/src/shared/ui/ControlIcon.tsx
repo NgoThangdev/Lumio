@@ -1,5 +1,6 @@
 import homeIconUrl from '../assets/illustrations/controls/homeicon.svg?url';
 import clipboardUrl from '../assets/illustrations/controls/clipboard.svg?url';
+import mealUrl from '../assets/illustrations/controls/meal.svg?url';
 import shoppingCartUrl from '../assets/illustrations/controls/shoppingcart.svg?url';
 import warehouseUrl from '../assets/illustrations/controls/warehouse.svg?url';
 import settingsUrl from '../assets/illustrations/controls/setting.svg?url';
@@ -12,6 +13,7 @@ import addUserUrl from '../assets/illustrations/controls/adduser.svg?url';
 const controlUrls = {
   homeicon: homeIconUrl,
   clipboard: clipboardUrl,
+  meal: mealUrl,
   shoppingcart: shoppingCartUrl,
   warehouse: warehouseUrl,
   setting: settingsUrl,

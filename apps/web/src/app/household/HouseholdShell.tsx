@@ -9,6 +9,7 @@ export function HouseholdShell({ children }: { children: ReactNode }) {
   const household = useHousehold();
   const { pathname } = useLocation();
   const home = pathname.endsWith('/home');
+  const meals = /\/meals(?:\/|$)/.test(pathname);
   const shopping = pathname.includes('/shopping');
   const tripDetail =
     shopping &&
@@ -59,26 +60,30 @@ export function HouseholdShell({ children }: { children: ReactNode }) {
             <p className="eyebrow">{household.name}</p>
             {!item && (
               <h1>
-                {home
-                  ? tr('common:home')
-                  : shopping
-                    ? tr('common:shopping2')
-                    : locationCheck
-                      ? tr('common:locationCheck')
-                      : members
-                        ? tr('common:householdTab')
-                        : tr('common:inventory')}
+                {meals
+                  ? tr('meals:title')
+                  : home
+                    ? tr('common:home')
+                    : shopping
+                      ? tr('common:shopping2')
+                      : locationCheck
+                        ? tr('common:locationCheck')
+                        : members
+                          ? tr('common:householdTab')
+                          : tr('common:inventory')}
               </h1>
             )}
             {!item && (
               <p className="page-subtitle">
-                {home
-                  ? tr('common:calmerWayCare')
-                  : shopping
-                    ? tr('common:littlePlanningHappier')
-                    : members
-                      ? tr('common:manageSharesHousehold')
-                      : tr('common:sHomeNeeds')}
+                {meals
+                  ? tr('meals:subtitle')
+                  : home
+                    ? tr('common:calmerWayCare')
+                    : shopping
+                      ? tr('common:littlePlanningHappier')
+                      : members
+                        ? tr('common:manageSharesHousehold')
+                        : tr('common:sHomeNeeds')}
               </p>
             )}
           </div>
@@ -86,6 +91,8 @@ export function HouseholdShell({ children }: { children: ReactNode }) {
             <Link className="secondary" to={`${base}/inventory`}>
               {tr('common:allItems')}
             </Link>
+          ) : meals ? (
+            <Doodle kind="meal" className="heading-doodle" />
           ) : household.role === 'ADMIN' && !members ? (
             <Link
               className="secondary members-link"
@@ -117,12 +124,22 @@ export function HouseholdShell({ children }: { children: ReactNode }) {
           <span>{tr('common:home')}</span>
         </Link>
         <Link
-          className={!home && !shopping && !members ? 'selected' : ''}
-          aria-current={!home && !shopping && !members ? 'page' : undefined}
+          className={!home && !meals && !shopping && !members ? 'selected' : ''}
+          aria-current={
+            !home && !meals && !shopping && !members ? 'page' : undefined
+          }
           to={`${base}/inventory`}
         >
           <ControlIcon name="clipboard" />
           <span>{tr('common:inventory')}</span>
+        </Link>
+        <Link
+          className={meals ? 'selected' : ''}
+          aria-current={meals ? 'page' : undefined}
+          to={`${base}/meals`}
+        >
+          <ControlIcon name="meal" />
+          <span>{tr('meals:title')}</span>
         </Link>
         <Link
           className={shopping ? 'selected' : ''}

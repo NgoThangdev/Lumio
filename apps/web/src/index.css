@@ -599,6 +599,7 @@ em {
 }
 .workspace-nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin: 0 0 30px;
 }
@@ -852,7 +853,7 @@ em {
   background: var(--surface-nav);
   border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
   box-shadow: var(--shadow-nav);
 }
@@ -2688,15 +2689,17 @@ details[open] > .action-summary .disclosure-arrow {
     border-top: 1px solid var(--border);
     box-shadow: var(--shadow-nav);
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 4px;
   }
   .workspace-nav a {
     border-radius: 16px;
     flex-direction: column;
     gap: 0;
-    padding: 3px 7px 6px;
-    font-size: 12px;
+    padding: 3px 1px 6px;
+    font-size: 11px;
+    min-width: 44px;
+    white-space: nowrap;
     min-height: 70px;
   }
   .workspace-nav a.selected {

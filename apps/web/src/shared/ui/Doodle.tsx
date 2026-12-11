@@ -16,6 +16,7 @@ export type IllustrationKey =
   | 'home'
   | 'household'
   | 'inventory'
+  | 'meal'
   | 'inventories'
   | 'basket'
   | 'shopping'
@@ -93,6 +94,7 @@ const controlIllustrations: Record<
   home: controlUrl('home'),
   household: controlUrl('household'),
   inventory: controlUrl('inventory', 'inventories'),
+  meal: controlUrl('meal'),
   inventories: controlUrl('inventories', 'inventory'),
   basket: controlUrl('shopping'),
   shopping: controlUrl('shopping'),
@@ -374,13 +376,17 @@ function illustrationForItem(name: string) {
 export function Doodle({
   kind = 'jar',
   itemName,
+  inventoryKey,
   className = '',
 }: {
   kind?: IllustrationKey;
   itemName?: string;
+  inventoryKey?: string | null;
   className?: string;
 }) {
-  const src = itemName ? illustrationForItem(itemName) : illustrations[kind];
+  const src =
+    (inventoryKey ? inventoryUrls.get(normalize(inventoryKey)) : undefined) ??
+    (itemName ? illustrationForItem(itemName) : illustrations[kind]);
   return (
     <img
       className={`doodle ${className}`.trim()}
