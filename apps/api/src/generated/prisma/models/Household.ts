@@ -320,6 +320,7 @@ export type HouseholdWhereInput = {
   locations?: Prisma.LocationListRelationFilter
   locationStockChecks?: Prisma.LocationStockCheckListRelationFilter
   tags?: Prisma.TagListRelationFilter
+  recipes?: Prisma.RecipeListRelationFilter
 }
 
 export type HouseholdOrderByWithRelationInput = {
@@ -349,6 +350,7 @@ export type HouseholdOrderByWithRelationInput = {
   locations?: Prisma.LocationOrderByRelationAggregateInput
   locationStockChecks?: Prisma.LocationStockCheckOrderByRelationAggregateInput
   tags?: Prisma.TagOrderByRelationAggregateInput
+  recipes?: Prisma.RecipeOrderByRelationAggregateInput
 }
 
 export type HouseholdWhereUniqueInput = Prisma.AtLeast<{
@@ -381,6 +383,7 @@ export type HouseholdWhereUniqueInput = Prisma.AtLeast<{
   locations?: Prisma.LocationListRelationFilter
   locationStockChecks?: Prisma.LocationStockCheckListRelationFilter
   tags?: Prisma.TagListRelationFilter
+  recipes?: Prisma.RecipeListRelationFilter
 }, "id">
 
 export type HouseholdOrderByWithAggregationInput = {
@@ -452,6 +455,7 @@ export type HouseholdCreateInput = {
   locations?: Prisma.LocationCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdUncheckedCreateInput = {
@@ -481,6 +485,7 @@ export type HouseholdUncheckedCreateInput = {
   locations?: Prisma.LocationUncheckedCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdUpdateInput = {
@@ -510,6 +515,7 @@ export type HouseholdUpdateInput = {
   locations?: Prisma.LocationUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdUncheckedUpdateInput = {
@@ -539,6 +545,7 @@ export type HouseholdUncheckedUpdateInput = {
   locations?: Prisma.LocationUncheckedUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdCreateManyInput = {
@@ -770,6 +777,20 @@ export type HouseholdUpdateOneRequiredWithoutInventoryItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.HouseholdUpdateToOneWithWhereWithoutInventoryItemsInput, Prisma.HouseholdUpdateWithoutInventoryItemsInput>, Prisma.HouseholdUncheckedUpdateWithoutInventoryItemsInput>
 }
 
+export type HouseholdCreateNestedOneWithoutRecipesInput = {
+  create?: Prisma.XOR<Prisma.HouseholdCreateWithoutRecipesInput, Prisma.HouseholdUncheckedCreateWithoutRecipesInput>
+  connectOrCreate?: Prisma.HouseholdCreateOrConnectWithoutRecipesInput
+  connect?: Prisma.HouseholdWhereUniqueInput
+}
+
+export type HouseholdUpdateOneRequiredWithoutRecipesNestedInput = {
+  create?: Prisma.XOR<Prisma.HouseholdCreateWithoutRecipesInput, Prisma.HouseholdUncheckedCreateWithoutRecipesInput>
+  connectOrCreate?: Prisma.HouseholdCreateOrConnectWithoutRecipesInput
+  upsert?: Prisma.HouseholdUpsertWithoutRecipesInput
+  connect?: Prisma.HouseholdWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.HouseholdUpdateToOneWithWhereWithoutRecipesInput, Prisma.HouseholdUpdateWithoutRecipesInput>, Prisma.HouseholdUncheckedUpdateWithoutRecipesInput>
+}
+
 export type HouseholdCreateNestedOneWithoutItemChangesInput = {
   create?: Prisma.XOR<Prisma.HouseholdCreateWithoutItemChangesInput, Prisma.HouseholdUncheckedCreateWithoutItemChangesInput>
   connectOrCreate?: Prisma.HouseholdCreateOrConnectWithoutItemChangesInput
@@ -880,6 +901,7 @@ export type HouseholdCreateWithoutCategoriesInput = {
   locations?: Prisma.LocationCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdUncheckedCreateWithoutCategoriesInput = {
@@ -908,6 +930,7 @@ export type HouseholdUncheckedCreateWithoutCategoriesInput = {
   locations?: Prisma.LocationUncheckedCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdCreateOrConnectWithoutCategoriesInput = {
@@ -952,6 +975,7 @@ export type HouseholdUpdateWithoutCategoriesInput = {
   locations?: Prisma.LocationUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdUncheckedUpdateWithoutCategoriesInput = {
@@ -980,6 +1004,7 @@ export type HouseholdUncheckedUpdateWithoutCategoriesInput = {
   locations?: Prisma.LocationUncheckedUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdCreateWithoutLocationsInput = {
@@ -1008,6 +1033,7 @@ export type HouseholdCreateWithoutLocationsInput = {
   categories?: Prisma.CategoryCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdUncheckedCreateWithoutLocationsInput = {
@@ -1036,6 +1062,7 @@ export type HouseholdUncheckedCreateWithoutLocationsInput = {
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdCreateOrConnectWithoutLocationsInput = {
@@ -1080,6 +1107,7 @@ export type HouseholdUpdateWithoutLocationsInput = {
   categories?: Prisma.CategoryUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdUncheckedUpdateWithoutLocationsInput = {
@@ -1108,6 +1136,7 @@ export type HouseholdUncheckedUpdateWithoutLocationsInput = {
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdCreateWithoutTagsInput = {
@@ -1136,6 +1165,7 @@ export type HouseholdCreateWithoutTagsInput = {
   categories?: Prisma.CategoryCreateNestedManyWithoutHouseholdInput
   locations?: Prisma.LocationCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdUncheckedCreateWithoutTagsInput = {
@@ -1164,6 +1194,7 @@ export type HouseholdUncheckedCreateWithoutTagsInput = {
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutHouseholdInput
   locations?: Prisma.LocationUncheckedCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdCreateOrConnectWithoutTagsInput = {
@@ -1208,6 +1239,7 @@ export type HouseholdUpdateWithoutTagsInput = {
   categories?: Prisma.CategoryUpdateManyWithoutHouseholdNestedInput
   locations?: Prisma.LocationUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdUncheckedUpdateWithoutTagsInput = {
@@ -1236,6 +1268,7 @@ export type HouseholdUncheckedUpdateWithoutTagsInput = {
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutHouseholdNestedInput
   locations?: Prisma.LocationUncheckedUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdCreateWithoutMembershipsInput = {
@@ -1264,6 +1297,7 @@ export type HouseholdCreateWithoutMembershipsInput = {
   locations?: Prisma.LocationCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdUncheckedCreateWithoutMembershipsInput = {
@@ -1292,6 +1326,7 @@ export type HouseholdUncheckedCreateWithoutMembershipsInput = {
   locations?: Prisma.LocationUncheckedCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdCreateOrConnectWithoutMembershipsInput = {
@@ -1336,6 +1371,7 @@ export type HouseholdUpdateWithoutMembershipsInput = {
   locations?: Prisma.LocationUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdUncheckedUpdateWithoutMembershipsInput = {
@@ -1364,6 +1400,7 @@ export type HouseholdUncheckedUpdateWithoutMembershipsInput = {
   locations?: Prisma.LocationUncheckedUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdCreateWithoutInvitationsInput = {
@@ -1392,6 +1429,7 @@ export type HouseholdCreateWithoutInvitationsInput = {
   locations?: Prisma.LocationCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdUncheckedCreateWithoutInvitationsInput = {
@@ -1420,6 +1458,7 @@ export type HouseholdUncheckedCreateWithoutInvitationsInput = {
   locations?: Prisma.LocationUncheckedCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdCreateOrConnectWithoutInvitationsInput = {
@@ -1464,6 +1503,7 @@ export type HouseholdUpdateWithoutInvitationsInput = {
   locations?: Prisma.LocationUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdUncheckedUpdateWithoutInvitationsInput = {
@@ -1492,6 +1532,7 @@ export type HouseholdUncheckedUpdateWithoutInvitationsInput = {
   locations?: Prisma.LocationUncheckedUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdCreateWithoutInventoryItemsInput = {
@@ -1520,6 +1561,7 @@ export type HouseholdCreateWithoutInventoryItemsInput = {
   locations?: Prisma.LocationCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdUncheckedCreateWithoutInventoryItemsInput = {
@@ -1548,6 +1590,7 @@ export type HouseholdUncheckedCreateWithoutInventoryItemsInput = {
   locations?: Prisma.LocationUncheckedCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdCreateOrConnectWithoutInventoryItemsInput = {
@@ -1592,6 +1635,7 @@ export type HouseholdUpdateWithoutInventoryItemsInput = {
   locations?: Prisma.LocationUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdUncheckedUpdateWithoutInventoryItemsInput = {
@@ -1611,6 +1655,139 @@ export type HouseholdUncheckedUpdateWithoutInventoryItemsInput = {
   defaultExpiryReminderDays?: Prisma.IntFieldUpdateOperationsInput | number
   memberships?: Prisma.MembershipUncheckedUpdateManyWithoutHouseholdNestedInput
   invitations?: Prisma.HouseholdInvitationUncheckedUpdateManyWithoutHouseholdNestedInput
+  inventoryActions?: Prisma.InventoryActionUncheckedUpdateManyWithoutHouseholdNestedInput
+  inventoryStateActions?: Prisma.InventoryStateActionUncheckedUpdateManyWithoutHouseholdNestedInput
+  inventoryUndos?: Prisma.InventoryUndoUncheckedUpdateManyWithoutHouseholdNestedInput
+  itemChanges?: Prisma.InventoryItemChangeUncheckedUpdateManyWithoutHouseholdNestedInput
+  shoppingTrips?: Prisma.ShoppingTripUncheckedUpdateManyWithoutHouseholdNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutHouseholdNestedInput
+  locations?: Prisma.LocationUncheckedUpdateManyWithoutHouseholdNestedInput
+  locationStockChecks?: Prisma.LocationStockCheckUncheckedUpdateManyWithoutHouseholdNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutHouseholdNestedInput
+}
+
+export type HouseholdCreateWithoutRecipesInput = {
+  id?: string
+  name: string
+  deletionRequestId?: string | null
+  deletionRequestedAt?: Date | string | null
+  deletionDueAt?: Date | string | null
+  defaultShoppingCycleDays?: number
+  defaultStore?: string | null
+  defaultTrackingMode?: $Enums.TrackingMode | null
+  defaultPrimaryUnit?: string | null
+  defaultLowStockThreshold?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  defaultBuyThreshold?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  defaultTargetStock?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  defaultSafetyBuffer?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultExpiryReminderDays?: number
+  memberships?: Prisma.MembershipCreateNestedManyWithoutHouseholdInput
+  invitations?: Prisma.HouseholdInvitationCreateNestedManyWithoutHouseholdInput
+  inventoryItems?: Prisma.InventoryItemCreateNestedManyWithoutHouseholdInput
+  inventoryActions?: Prisma.InventoryActionCreateNestedManyWithoutHouseholdInput
+  inventoryStateActions?: Prisma.InventoryStateActionCreateNestedManyWithoutHouseholdInput
+  inventoryUndos?: Prisma.InventoryUndoCreateNestedManyWithoutHouseholdInput
+  itemChanges?: Prisma.InventoryItemChangeCreateNestedManyWithoutHouseholdInput
+  shoppingTrips?: Prisma.ShoppingTripCreateNestedManyWithoutHouseholdInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutHouseholdInput
+  locations?: Prisma.LocationCreateNestedManyWithoutHouseholdInput
+  locationStockChecks?: Prisma.LocationStockCheckCreateNestedManyWithoutHouseholdInput
+  tags?: Prisma.TagCreateNestedManyWithoutHouseholdInput
+}
+
+export type HouseholdUncheckedCreateWithoutRecipesInput = {
+  id?: string
+  name: string
+  deletionRequestId?: string | null
+  deletionRequestedAt?: Date | string | null
+  deletionDueAt?: Date | string | null
+  defaultShoppingCycleDays?: number
+  defaultStore?: string | null
+  defaultTrackingMode?: $Enums.TrackingMode | null
+  defaultPrimaryUnit?: string | null
+  defaultLowStockThreshold?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  defaultBuyThreshold?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  defaultTargetStock?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  defaultSafetyBuffer?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultExpiryReminderDays?: number
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutHouseholdInput
+  invitations?: Prisma.HouseholdInvitationUncheckedCreateNestedManyWithoutHouseholdInput
+  inventoryItems?: Prisma.InventoryItemUncheckedCreateNestedManyWithoutHouseholdInput
+  inventoryActions?: Prisma.InventoryActionUncheckedCreateNestedManyWithoutHouseholdInput
+  inventoryStateActions?: Prisma.InventoryStateActionUncheckedCreateNestedManyWithoutHouseholdInput
+  inventoryUndos?: Prisma.InventoryUndoUncheckedCreateNestedManyWithoutHouseholdInput
+  itemChanges?: Prisma.InventoryItemChangeUncheckedCreateNestedManyWithoutHouseholdInput
+  shoppingTrips?: Prisma.ShoppingTripUncheckedCreateNestedManyWithoutHouseholdInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutHouseholdInput
+  locations?: Prisma.LocationUncheckedCreateNestedManyWithoutHouseholdInput
+  locationStockChecks?: Prisma.LocationStockCheckUncheckedCreateNestedManyWithoutHouseholdInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutHouseholdInput
+}
+
+export type HouseholdCreateOrConnectWithoutRecipesInput = {
+  where: Prisma.HouseholdWhereUniqueInput
+  create: Prisma.XOR<Prisma.HouseholdCreateWithoutRecipesInput, Prisma.HouseholdUncheckedCreateWithoutRecipesInput>
+}
+
+export type HouseholdUpsertWithoutRecipesInput = {
+  update: Prisma.XOR<Prisma.HouseholdUpdateWithoutRecipesInput, Prisma.HouseholdUncheckedUpdateWithoutRecipesInput>
+  create: Prisma.XOR<Prisma.HouseholdCreateWithoutRecipesInput, Prisma.HouseholdUncheckedCreateWithoutRecipesInput>
+  where?: Prisma.HouseholdWhereInput
+}
+
+export type HouseholdUpdateToOneWithWhereWithoutRecipesInput = {
+  where?: Prisma.HouseholdWhereInput
+  data: Prisma.XOR<Prisma.HouseholdUpdateWithoutRecipesInput, Prisma.HouseholdUncheckedUpdateWithoutRecipesInput>
+}
+
+export type HouseholdUpdateWithoutRecipesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  defaultShoppingCycleDays?: Prisma.IntFieldUpdateOperationsInput | number
+  defaultStore?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultTrackingMode?: Prisma.NullableEnumTrackingModeFieldUpdateOperationsInput | $Enums.TrackingMode | null
+  defaultPrimaryUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultLowStockThreshold?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  defaultBuyThreshold?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  defaultTargetStock?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  defaultSafetyBuffer?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultExpiryReminderDays?: Prisma.IntFieldUpdateOperationsInput | number
+  memberships?: Prisma.MembershipUpdateManyWithoutHouseholdNestedInput
+  invitations?: Prisma.HouseholdInvitationUpdateManyWithoutHouseholdNestedInput
+  inventoryItems?: Prisma.InventoryItemUpdateManyWithoutHouseholdNestedInput
+  inventoryActions?: Prisma.InventoryActionUpdateManyWithoutHouseholdNestedInput
+  inventoryStateActions?: Prisma.InventoryStateActionUpdateManyWithoutHouseholdNestedInput
+  inventoryUndos?: Prisma.InventoryUndoUpdateManyWithoutHouseholdNestedInput
+  itemChanges?: Prisma.InventoryItemChangeUpdateManyWithoutHouseholdNestedInput
+  shoppingTrips?: Prisma.ShoppingTripUpdateManyWithoutHouseholdNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutHouseholdNestedInput
+  locations?: Prisma.LocationUpdateManyWithoutHouseholdNestedInput
+  locationStockChecks?: Prisma.LocationStockCheckUpdateManyWithoutHouseholdNestedInput
+  tags?: Prisma.TagUpdateManyWithoutHouseholdNestedInput
+}
+
+export type HouseholdUncheckedUpdateWithoutRecipesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  defaultShoppingCycleDays?: Prisma.IntFieldUpdateOperationsInput | number
+  defaultStore?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultTrackingMode?: Prisma.NullableEnumTrackingModeFieldUpdateOperationsInput | $Enums.TrackingMode | null
+  defaultPrimaryUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultLowStockThreshold?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  defaultBuyThreshold?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  defaultTargetStock?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  defaultSafetyBuffer?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  defaultExpiryReminderDays?: Prisma.IntFieldUpdateOperationsInput | number
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutHouseholdNestedInput
+  invitations?: Prisma.HouseholdInvitationUncheckedUpdateManyWithoutHouseholdNestedInput
+  inventoryItems?: Prisma.InventoryItemUncheckedUpdateManyWithoutHouseholdNestedInput
   inventoryActions?: Prisma.InventoryActionUncheckedUpdateManyWithoutHouseholdNestedInput
   inventoryStateActions?: Prisma.InventoryStateActionUncheckedUpdateManyWithoutHouseholdNestedInput
   inventoryUndos?: Prisma.InventoryUndoUncheckedUpdateManyWithoutHouseholdNestedInput
@@ -1648,6 +1825,7 @@ export type HouseholdCreateWithoutItemChangesInput = {
   locations?: Prisma.LocationCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdUncheckedCreateWithoutItemChangesInput = {
@@ -1676,6 +1854,7 @@ export type HouseholdUncheckedCreateWithoutItemChangesInput = {
   locations?: Prisma.LocationUncheckedCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdCreateOrConnectWithoutItemChangesInput = {
@@ -1720,6 +1899,7 @@ export type HouseholdUpdateWithoutItemChangesInput = {
   locations?: Prisma.LocationUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdUncheckedUpdateWithoutItemChangesInput = {
@@ -1748,6 +1928,7 @@ export type HouseholdUncheckedUpdateWithoutItemChangesInput = {
   locations?: Prisma.LocationUncheckedUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdCreateWithoutInventoryStateActionsInput = {
@@ -1776,6 +1957,7 @@ export type HouseholdCreateWithoutInventoryStateActionsInput = {
   locations?: Prisma.LocationCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdUncheckedCreateWithoutInventoryStateActionsInput = {
@@ -1804,6 +1986,7 @@ export type HouseholdUncheckedCreateWithoutInventoryStateActionsInput = {
   locations?: Prisma.LocationUncheckedCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdCreateOrConnectWithoutInventoryStateActionsInput = {
@@ -1848,6 +2031,7 @@ export type HouseholdUpdateWithoutInventoryStateActionsInput = {
   locations?: Prisma.LocationUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdUncheckedUpdateWithoutInventoryStateActionsInput = {
@@ -1876,6 +2060,7 @@ export type HouseholdUncheckedUpdateWithoutInventoryStateActionsInput = {
   locations?: Prisma.LocationUncheckedUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdCreateWithoutShoppingTripsInput = {
@@ -1904,6 +2089,7 @@ export type HouseholdCreateWithoutShoppingTripsInput = {
   locations?: Prisma.LocationCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdUncheckedCreateWithoutShoppingTripsInput = {
@@ -1932,6 +2118,7 @@ export type HouseholdUncheckedCreateWithoutShoppingTripsInput = {
   locations?: Prisma.LocationUncheckedCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdCreateOrConnectWithoutShoppingTripsInput = {
@@ -1976,6 +2163,7 @@ export type HouseholdUpdateWithoutShoppingTripsInput = {
   locations?: Prisma.LocationUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdUncheckedUpdateWithoutShoppingTripsInput = {
@@ -2004,6 +2192,7 @@ export type HouseholdUncheckedUpdateWithoutShoppingTripsInput = {
   locations?: Prisma.LocationUncheckedUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdCreateWithoutLocationStockChecksInput = {
@@ -2032,6 +2221,7 @@ export type HouseholdCreateWithoutLocationStockChecksInput = {
   categories?: Prisma.CategoryCreateNestedManyWithoutHouseholdInput
   locations?: Prisma.LocationCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdUncheckedCreateWithoutLocationStockChecksInput = {
@@ -2060,6 +2250,7 @@ export type HouseholdUncheckedCreateWithoutLocationStockChecksInput = {
   categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutHouseholdInput
   locations?: Prisma.LocationUncheckedCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdCreateOrConnectWithoutLocationStockChecksInput = {
@@ -2104,6 +2295,7 @@ export type HouseholdUpdateWithoutLocationStockChecksInput = {
   categories?: Prisma.CategoryUpdateManyWithoutHouseholdNestedInput
   locations?: Prisma.LocationUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdUncheckedUpdateWithoutLocationStockChecksInput = {
@@ -2132,6 +2324,7 @@ export type HouseholdUncheckedUpdateWithoutLocationStockChecksInput = {
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutHouseholdNestedInput
   locations?: Prisma.LocationUncheckedUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdCreateWithoutInventoryActionsInput = {
@@ -2160,6 +2353,7 @@ export type HouseholdCreateWithoutInventoryActionsInput = {
   locations?: Prisma.LocationCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdUncheckedCreateWithoutInventoryActionsInput = {
@@ -2188,6 +2382,7 @@ export type HouseholdUncheckedCreateWithoutInventoryActionsInput = {
   locations?: Prisma.LocationUncheckedCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdCreateOrConnectWithoutInventoryActionsInput = {
@@ -2232,6 +2427,7 @@ export type HouseholdUpdateWithoutInventoryActionsInput = {
   locations?: Prisma.LocationUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdUncheckedUpdateWithoutInventoryActionsInput = {
@@ -2260,6 +2456,7 @@ export type HouseholdUncheckedUpdateWithoutInventoryActionsInput = {
   locations?: Prisma.LocationUncheckedUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdCreateWithoutInventoryUndosInput = {
@@ -2288,6 +2485,7 @@ export type HouseholdCreateWithoutInventoryUndosInput = {
   locations?: Prisma.LocationCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdUncheckedCreateWithoutInventoryUndosInput = {
@@ -2316,6 +2514,7 @@ export type HouseholdUncheckedCreateWithoutInventoryUndosInput = {
   locations?: Prisma.LocationUncheckedCreateNestedManyWithoutHouseholdInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedCreateNestedManyWithoutHouseholdInput
   tags?: Prisma.TagUncheckedCreateNestedManyWithoutHouseholdInput
+  recipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutHouseholdInput
 }
 
 export type HouseholdCreateOrConnectWithoutInventoryUndosInput = {
@@ -2360,6 +2559,7 @@ export type HouseholdUpdateWithoutInventoryUndosInput = {
   locations?: Prisma.LocationUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUpdateManyWithoutHouseholdNestedInput
 }
 
 export type HouseholdUncheckedUpdateWithoutInventoryUndosInput = {
@@ -2388,6 +2588,7 @@ export type HouseholdUncheckedUpdateWithoutInventoryUndosInput = {
   locations?: Prisma.LocationUncheckedUpdateManyWithoutHouseholdNestedInput
   locationStockChecks?: Prisma.LocationStockCheckUncheckedUpdateManyWithoutHouseholdNestedInput
   tags?: Prisma.TagUncheckedUpdateManyWithoutHouseholdNestedInput
+  recipes?: Prisma.RecipeUncheckedUpdateManyWithoutHouseholdNestedInput
 }
 
 
@@ -2408,6 +2609,7 @@ export type HouseholdCountOutputType = {
   locations: number
   locationStockChecks: number
   tags: number
+  recipes: number
 }
 
 export type HouseholdCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2423,6 +2625,7 @@ export type HouseholdCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   locations?: boolean | HouseholdCountOutputTypeCountLocationsArgs
   locationStockChecks?: boolean | HouseholdCountOutputTypeCountLocationStockChecksArgs
   tags?: boolean | HouseholdCountOutputTypeCountTagsArgs
+  recipes?: boolean | HouseholdCountOutputTypeCountRecipesArgs
 }
 
 /**
@@ -2519,6 +2722,13 @@ export type HouseholdCountOutputTypeCountTagsArgs<ExtArgs extends runtime.Types.
   where?: Prisma.TagWhereInput
 }
 
+/**
+ * HouseholdCountOutputType without action
+ */
+export type HouseholdCountOutputTypeCountRecipesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RecipeWhereInput
+}
+
 
 export type HouseholdSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2547,6 +2757,7 @@ export type HouseholdSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   locations?: boolean | Prisma.Household$locationsArgs<ExtArgs>
   locationStockChecks?: boolean | Prisma.Household$locationStockChecksArgs<ExtArgs>
   tags?: boolean | Prisma.Household$tagsArgs<ExtArgs>
+  recipes?: boolean | Prisma.Household$recipesArgs<ExtArgs>
   _count?: boolean | Prisma.HouseholdCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["household"]>
 
@@ -2615,6 +2826,7 @@ export type HouseholdInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   locations?: boolean | Prisma.Household$locationsArgs<ExtArgs>
   locationStockChecks?: boolean | Prisma.Household$locationStockChecksArgs<ExtArgs>
   tags?: boolean | Prisma.Household$tagsArgs<ExtArgs>
+  recipes?: boolean | Prisma.Household$recipesArgs<ExtArgs>
   _count?: boolean | Prisma.HouseholdCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type HouseholdIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2635,6 +2847,7 @@ export type $HouseholdPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     locations: Prisma.$LocationPayload<ExtArgs>[]
     locationStockChecks: Prisma.$LocationStockCheckPayload<ExtArgs>[]
     tags: Prisma.$TagPayload<ExtArgs>[]
+    recipes: Prisma.$RecipePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3057,6 +3270,7 @@ export interface Prisma__HouseholdClient<T, Null = never, ExtArgs extends runtim
   locations<T extends Prisma.Household$locationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Household$locationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   locationStockChecks<T extends Prisma.Household$locationStockChecksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Household$locationStockChecksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LocationStockCheckPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tags<T extends Prisma.Household$tagsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Household$tagsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recipes<T extends Prisma.Household$recipesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Household$recipesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecipePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3778,6 +3992,30 @@ export type Household$tagsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.TagScalarFieldEnum | Prisma.TagScalarFieldEnum[]
+}
+
+/**
+ * Household.recipes
+ */
+export type Household$recipesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Recipe
+   */
+  select?: Prisma.RecipeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Recipe
+   */
+  omit?: Prisma.RecipeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecipeInclude<ExtArgs> | null
+  where?: Prisma.RecipeWhereInput
+  orderBy?: Prisma.RecipeOrderByWithRelationInput | Prisma.RecipeOrderByWithRelationInput[]
+  cursor?: Prisma.RecipeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RecipeScalarFieldEnum | Prisma.RecipeScalarFieldEnum[]
 }
 
 /**

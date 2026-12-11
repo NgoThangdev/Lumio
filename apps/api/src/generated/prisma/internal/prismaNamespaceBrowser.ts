@@ -64,6 +64,8 @@ export const ModelName = {
   Membership: 'Membership',
   HouseholdInvitation: 'HouseholdInvitation',
   InventoryItem: 'InventoryItem',
+  Recipe: 'Recipe',
+  RecipeIngredient: 'RecipeIngredient',
   InventoryItemChange: 'InventoryItemChange',
   InventoryItemTag: 'InventoryItemTag',
   InventoryStateAction: 'InventoryStateAction',
@@ -288,6 +290,31 @@ export const InventoryItemScalarFieldEnum = {
 } as const
 
 export type InventoryItemScalarFieldEnum = (typeof InventoryItemScalarFieldEnum)[keyof typeof InventoryItemScalarFieldEnum]
+
+
+export const RecipeScalarFieldEnum = {
+  id: 'id',
+  householdId: 'householdId',
+  name: 'name',
+  nameKey: 'nameKey',
+  servings: 'servings',
+  archivedAt: 'archivedAt',
+  createdByUserId: 'createdByUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RecipeScalarFieldEnum = (typeof RecipeScalarFieldEnum)[keyof typeof RecipeScalarFieldEnum]
+
+
+export const RecipeIngredientScalarFieldEnum = {
+  id: 'id',
+  recipeId: 'recipeId',
+  itemId: 'itemId',
+  quantity: 'quantity'
+} as const
+
+export type RecipeIngredientScalarFieldEnum = (typeof RecipeIngredientScalarFieldEnum)[keyof typeof RecipeIngredientScalarFieldEnum]
 
 
 export const InventoryItemChangeScalarFieldEnum = {

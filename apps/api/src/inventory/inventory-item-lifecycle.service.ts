@@ -396,6 +396,8 @@ export class InventoryItemLifecycleService {
         // Every ShoppingEntry, including a completed or skipped one, is history.
         if (await tx.shoppingEntry.count({ where: { itemId } }))
           throw new ConflictException('ITEM_HAS_SHOPPING_ENTRY');
+        if (await tx.recipeIngredient.count({ where: { itemId } }))
+          throw new ConflictException('ITEM_IN_RECIPE');
         if (
           (await tx.tripStockCheck.count({ where: { itemId } })) ||
           (await tx.locationStockCheck.count({ where: { itemId } }))

@@ -36,6 +36,7 @@ function setup(role: 'ADMIN' | 'MEMBER' = 'ADMIN') {
       count: vi.fn().mockResolvedValue(0),
     },
     tripStockCheck: { count: vi.fn().mockResolvedValue(0) },
+    recipeIngredient: { count: vi.fn().mockResolvedValue(0) },
     locationStockCheck: { count: vi.fn().mockResolvedValue(0) },
     inventoryUndo: { count: vi.fn().mockResolvedValue(0) },
     inventoryAction: {
@@ -210,6 +211,7 @@ describe('Inventory item metadata and lifecycle', () => {
     ).rejects.toMatchObject({ status: 400 });
     for (const [table, code] of [
       ['shoppingEntry', 'ITEM_HAS_SHOPPING_ENTRY'],
+      ['recipeIngredient', 'ITEM_IN_RECIPE'],
       ['tripStockCheck', 'ITEM_HAS_STOCK_CHECK'],
       ['locationStockCheck', 'ITEM_HAS_STOCK_CHECK'],
       ['inventoryUndo', 'ITEM_HAS_UNDO'],

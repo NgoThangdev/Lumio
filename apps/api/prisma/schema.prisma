@@ -115,6 +115,7 @@ model User {
   locationStockChecks LocationStockCheck[]
   notificationPreference NotificationPreference?
   notificationIntents NotificationIntent[]
+  createdRecipes Recipe[] @relation("RecipeCreator")
 }
 
 model UserSession {
@@ -219,6 +220,7 @@ model Household {
   locations Location[]
   locationStockChecks LocationStockCheck[]
   tags Tag[]
+  recipes Recipe[]
 
   @@index([deletionDueAt])
 }
@@ -336,8 +338,39 @@ model InventoryItem {
   stockChecks TripStockCheck[]
   locationStockChecks LocationStockCheck[]
   changes InventoryItemChange[]
+  recipeIngredients RecipeIngredient[]
 
   @@index([householdId, archivedAt])
+}
+
+// Active recipe names require a hand-written partial unique index in migration SQL:
+// recipes_household_id_name_key_active_key on ("householdId", "nameKey") WHERE "archivedAt" IS NULL.
+model Recipe {
+  id String @id @default(uuid())
+  householdId String
+  name String
+  nameKey String
+  servings Int
+  archivedAt DateTime?
+  createdByUserId String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  household Household @relation(fields: [householdId], references: [id])
+  createdBy User @relation("RecipeCreator", fields: [createdByUserId], references: [id])
+  ingredients RecipeIngredient[]
+
+  @@index([householdId, archivedAt])
+}
+
+model RecipeIngredient {
+  id String @id @default(uuid())
+  recipeId String
+  itemId String
+  quantity Decimal? @db.Decimal(18, 6)
+  recipe Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  item InventoryItem @relation(fields: [itemId], references: [id])
+
+  @@unique([recipeId, itemId])
 }
 
 model InventoryItemChange {

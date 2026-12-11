@@ -7,6 +7,7 @@ import {
 } from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { CATALOG_NAME_MAX, normalizeCatalogName } from './catalog-name.js';
 import {
   checkActiveHousehold,
   requireActiveHousehold,
@@ -61,10 +62,10 @@ const categorySelect = {
 function catalogName(value: unknown) {
   if (typeof value !== 'string')
     throw new BadRequestException('Name is required.');
-  const name = value.normalize('NFKC').trim().replace(/\s+/g, ' ');
-  if (!name || name.length > 80)
+  const { name, nameKey } = normalizeCatalogName(value);
+  if (!name || name.length > CATALOG_NAME_MAX)
     throw new BadRequestException('Name must be 1 to 80 characters.');
-  return { name, nameKey: name.toLocaleLowerCase('en-US') };
+  return { name, nameKey };
 }
 
 function renameInput(input: unknown) {
