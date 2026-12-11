@@ -54,6 +54,7 @@ export type InventoryItemMinAggregateOutputType = {
   id: string | null
   householdId: string | null
   name: string | null
+  illustrationKey: string | null
   primaryUnit: string | null
   categoryId: string | null
   currentLocationId: string | null
@@ -83,6 +84,7 @@ export type InventoryItemMaxAggregateOutputType = {
   id: string | null
   householdId: string | null
   name: string | null
+  illustrationKey: string | null
   primaryUnit: string | null
   categoryId: string | null
   currentLocationId: string | null
@@ -112,6 +114,7 @@ export type InventoryItemCountAggregateOutputType = {
   id: number
   householdId: number
   name: number
+  illustrationKey: number
   primaryUnit: number
   categoryId: number
   currentLocationId: number
@@ -167,6 +170,7 @@ export type InventoryItemMinAggregateInputType = {
   id?: true
   householdId?: true
   name?: true
+  illustrationKey?: true
   primaryUnit?: true
   categoryId?: true
   currentLocationId?: true
@@ -196,6 +200,7 @@ export type InventoryItemMaxAggregateInputType = {
   id?: true
   householdId?: true
   name?: true
+  illustrationKey?: true
   primaryUnit?: true
   categoryId?: true
   currentLocationId?: true
@@ -225,6 +230,7 @@ export type InventoryItemCountAggregateInputType = {
   id?: true
   householdId?: true
   name?: true
+  illustrationKey?: true
   primaryUnit?: true
   categoryId?: true
   currentLocationId?: true
@@ -341,6 +347,7 @@ export type InventoryItemGroupByOutputType = {
   id: string
   householdId: string
   name: string
+  illustrationKey: string | null
   primaryUnit: string
   categoryId: string | null
   currentLocationId: string | null
@@ -393,6 +400,7 @@ export type InventoryItemWhereInput = {
   id?: Prisma.StringFilter<"InventoryItem"> | string
   householdId?: Prisma.StringFilter<"InventoryItem"> | string
   name?: Prisma.StringFilter<"InventoryItem"> | string
+  illustrationKey?: Prisma.StringNullableFilter<"InventoryItem"> | string | null
   primaryUnit?: Prisma.StringFilter<"InventoryItem"> | string
   categoryId?: Prisma.StringNullableFilter<"InventoryItem"> | string | null
   currentLocationId?: Prisma.StringNullableFilter<"InventoryItem"> | string | null
@@ -436,6 +444,7 @@ export type InventoryItemOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   householdId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  illustrationKey?: Prisma.SortOrderInput | Prisma.SortOrder
   primaryUnit?: Prisma.SortOrder
   categoryId?: Prisma.SortOrderInput | Prisma.SortOrder
   currentLocationId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -482,6 +491,7 @@ export type InventoryItemWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.InventoryItemWhereInput | Prisma.InventoryItemWhereInput[]
   householdId?: Prisma.StringFilter<"InventoryItem"> | string
   name?: Prisma.StringFilter<"InventoryItem"> | string
+  illustrationKey?: Prisma.StringNullableFilter<"InventoryItem"> | string | null
   primaryUnit?: Prisma.StringFilter<"InventoryItem"> | string
   categoryId?: Prisma.StringNullableFilter<"InventoryItem"> | string | null
   currentLocationId?: Prisma.StringNullableFilter<"InventoryItem"> | string | null
@@ -525,6 +535,7 @@ export type InventoryItemOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   householdId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  illustrationKey?: Prisma.SortOrderInput | Prisma.SortOrder
   primaryUnit?: Prisma.SortOrder
   categoryId?: Prisma.SortOrderInput | Prisma.SortOrder
   currentLocationId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -562,6 +573,7 @@ export type InventoryItemScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"InventoryItem"> | string
   householdId?: Prisma.StringWithAggregatesFilter<"InventoryItem"> | string
   name?: Prisma.StringWithAggregatesFilter<"InventoryItem"> | string
+  illustrationKey?: Prisma.StringNullableWithAggregatesFilter<"InventoryItem"> | string | null
   primaryUnit?: Prisma.StringWithAggregatesFilter<"InventoryItem"> | string
   categoryId?: Prisma.StringNullableWithAggregatesFilter<"InventoryItem"> | string | null
   currentLocationId?: Prisma.StringNullableWithAggregatesFilter<"InventoryItem"> | string | null
@@ -590,6 +602,7 @@ export type InventoryItemScalarWhereWithAggregatesInput = {
 export type InventoryItemCreateInput = {
   id?: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   trackingMode?: $Enums.TrackingMode
   currentLevel?: $Enums.StockLevel | null
@@ -629,6 +642,7 @@ export type InventoryItemUncheckedCreateInput = {
   id?: string
   householdId: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   categoryId?: string | null
   currentLocationId?: string | null
@@ -666,6 +680,7 @@ export type InventoryItemUncheckedCreateInput = {
 export type InventoryItemUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   trackingMode?: Prisma.EnumTrackingModeFieldUpdateOperationsInput | $Enums.TrackingMode
   currentLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
@@ -705,6 +720,7 @@ export type InventoryItemUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -743,6 +759,7 @@ export type InventoryItemCreateManyInput = {
   id?: string
   householdId: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   categoryId?: string | null
   currentLocationId?: string | null
@@ -771,6 +788,7 @@ export type InventoryItemCreateManyInput = {
 export type InventoryItemUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   trackingMode?: Prisma.EnumTrackingModeFieldUpdateOperationsInput | $Enums.TrackingMode
   currentLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
@@ -796,6 +814,7 @@ export type InventoryItemUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -835,6 +854,7 @@ export type InventoryItemCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   householdId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  illustrationKey?: Prisma.SortOrder
   primaryUnit?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   currentLocationId?: Prisma.SortOrder
@@ -876,6 +896,7 @@ export type InventoryItemMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   householdId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  illustrationKey?: Prisma.SortOrder
   primaryUnit?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   currentLocationId?: Prisma.SortOrder
@@ -905,6 +926,7 @@ export type InventoryItemMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   householdId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  illustrationKey?: Prisma.SortOrder
   primaryUnit?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   currentLocationId?: Prisma.SortOrder
@@ -1302,6 +1324,7 @@ export type InventoryItemUpdateOneRequiredWithoutUndosNestedInput = {
 export type InventoryItemCreateWithoutHouseholdInput = {
   id?: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   trackingMode?: $Enums.TrackingMode
   currentLevel?: $Enums.StockLevel | null
@@ -1339,6 +1362,7 @@ export type InventoryItemCreateWithoutHouseholdInput = {
 export type InventoryItemUncheckedCreateWithoutHouseholdInput = {
   id?: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   categoryId?: string | null
   currentLocationId?: string | null
@@ -1406,6 +1430,7 @@ export type InventoryItemScalarWhereInput = {
   id?: Prisma.StringFilter<"InventoryItem"> | string
   householdId?: Prisma.StringFilter<"InventoryItem"> | string
   name?: Prisma.StringFilter<"InventoryItem"> | string
+  illustrationKey?: Prisma.StringNullableFilter<"InventoryItem"> | string | null
   primaryUnit?: Prisma.StringFilter<"InventoryItem"> | string
   categoryId?: Prisma.StringNullableFilter<"InventoryItem"> | string | null
   currentLocationId?: Prisma.StringNullableFilter<"InventoryItem"> | string | null
@@ -1434,6 +1459,7 @@ export type InventoryItemScalarWhereInput = {
 export type InventoryItemCreateWithoutCategoryInput = {
   id?: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   trackingMode?: $Enums.TrackingMode
   currentLevel?: $Enums.StockLevel | null
@@ -1472,6 +1498,7 @@ export type InventoryItemUncheckedCreateWithoutCategoryInput = {
   id?: string
   householdId: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   currentLocationId?: string | null
   backupLocationId?: string | null
@@ -1534,6 +1561,7 @@ export type InventoryItemUpdateManyWithWhereWithoutCategoryInput = {
 export type InventoryItemCreateWithoutCurrentLocationInput = {
   id?: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   trackingMode?: $Enums.TrackingMode
   currentLevel?: $Enums.StockLevel | null
@@ -1572,6 +1600,7 @@ export type InventoryItemUncheckedCreateWithoutCurrentLocationInput = {
   id?: string
   householdId: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   categoryId?: string | null
   backupLocationId?: string | null
@@ -1618,6 +1647,7 @@ export type InventoryItemCreateManyCurrentLocationInputEnvelope = {
 export type InventoryItemCreateWithoutBackupLocationInput = {
   id?: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   trackingMode?: $Enums.TrackingMode
   currentLevel?: $Enums.StockLevel | null
@@ -1656,6 +1686,7 @@ export type InventoryItemUncheckedCreateWithoutBackupLocationInput = {
   id?: string
   householdId: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   categoryId?: string | null
   currentLocationId?: string | null
@@ -1702,6 +1733,7 @@ export type InventoryItemCreateManyBackupLocationInputEnvelope = {
 export type InventoryItemCreateWithoutPreferredRestockLocationInput = {
   id?: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   trackingMode?: $Enums.TrackingMode
   currentLevel?: $Enums.StockLevel | null
@@ -1740,6 +1772,7 @@ export type InventoryItemUncheckedCreateWithoutPreferredRestockLocationInput = {
   id?: string
   householdId: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   categoryId?: string | null
   currentLocationId?: string | null
@@ -1834,6 +1867,7 @@ export type InventoryItemUpdateManyWithWhereWithoutPreferredRestockLocationInput
 export type InventoryItemCreateWithoutChangesInput = {
   id?: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   trackingMode?: $Enums.TrackingMode
   currentLevel?: $Enums.StockLevel | null
@@ -1872,6 +1906,7 @@ export type InventoryItemUncheckedCreateWithoutChangesInput = {
   id?: string
   householdId: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   categoryId?: string | null
   currentLocationId?: string | null
@@ -1924,6 +1959,7 @@ export type InventoryItemUpdateToOneWithWhereWithoutChangesInput = {
 export type InventoryItemUpdateWithoutChangesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   trackingMode?: Prisma.EnumTrackingModeFieldUpdateOperationsInput | $Enums.TrackingMode
   currentLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
@@ -1962,6 +1998,7 @@ export type InventoryItemUncheckedUpdateWithoutChangesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1998,6 +2035,7 @@ export type InventoryItemUncheckedUpdateWithoutChangesInput = {
 export type InventoryItemCreateWithoutTagLinksInput = {
   id?: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   trackingMode?: $Enums.TrackingMode
   currentLevel?: $Enums.StockLevel | null
@@ -2036,6 +2074,7 @@ export type InventoryItemUncheckedCreateWithoutTagLinksInput = {
   id?: string
   householdId: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   categoryId?: string | null
   currentLocationId?: string | null
@@ -2088,6 +2127,7 @@ export type InventoryItemUpdateToOneWithWhereWithoutTagLinksInput = {
 export type InventoryItemUpdateWithoutTagLinksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   trackingMode?: Prisma.EnumTrackingModeFieldUpdateOperationsInput | $Enums.TrackingMode
   currentLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
@@ -2126,6 +2166,7 @@ export type InventoryItemUncheckedUpdateWithoutTagLinksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2162,6 +2203,7 @@ export type InventoryItemUncheckedUpdateWithoutTagLinksInput = {
 export type InventoryItemCreateWithoutStateActionsInput = {
   id?: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   trackingMode?: $Enums.TrackingMode
   currentLevel?: $Enums.StockLevel | null
@@ -2200,6 +2242,7 @@ export type InventoryItemUncheckedCreateWithoutStateActionsInput = {
   id?: string
   householdId: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   categoryId?: string | null
   currentLocationId?: string | null
@@ -2252,6 +2295,7 @@ export type InventoryItemUpdateToOneWithWhereWithoutStateActionsInput = {
 export type InventoryItemUpdateWithoutStateActionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   trackingMode?: Prisma.EnumTrackingModeFieldUpdateOperationsInput | $Enums.TrackingMode
   currentLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
@@ -2290,6 +2334,7 @@ export type InventoryItemUncheckedUpdateWithoutStateActionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2326,6 +2371,7 @@ export type InventoryItemUncheckedUpdateWithoutStateActionsInput = {
 export type InventoryItemCreateWithoutShoppingEntriesInput = {
   id?: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   trackingMode?: $Enums.TrackingMode
   currentLevel?: $Enums.StockLevel | null
@@ -2364,6 +2410,7 @@ export type InventoryItemUncheckedCreateWithoutShoppingEntriesInput = {
   id?: string
   householdId: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   categoryId?: string | null
   currentLocationId?: string | null
@@ -2416,6 +2463,7 @@ export type InventoryItemUpdateToOneWithWhereWithoutShoppingEntriesInput = {
 export type InventoryItemUpdateWithoutShoppingEntriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   trackingMode?: Prisma.EnumTrackingModeFieldUpdateOperationsInput | $Enums.TrackingMode
   currentLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
@@ -2454,6 +2502,7 @@ export type InventoryItemUncheckedUpdateWithoutShoppingEntriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2490,6 +2539,7 @@ export type InventoryItemUncheckedUpdateWithoutShoppingEntriesInput = {
 export type InventoryItemCreateWithoutStockChecksInput = {
   id?: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   trackingMode?: $Enums.TrackingMode
   currentLevel?: $Enums.StockLevel | null
@@ -2528,6 +2578,7 @@ export type InventoryItemUncheckedCreateWithoutStockChecksInput = {
   id?: string
   householdId: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   categoryId?: string | null
   currentLocationId?: string | null
@@ -2580,6 +2631,7 @@ export type InventoryItemUpdateToOneWithWhereWithoutStockChecksInput = {
 export type InventoryItemUpdateWithoutStockChecksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   trackingMode?: Prisma.EnumTrackingModeFieldUpdateOperationsInput | $Enums.TrackingMode
   currentLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
@@ -2618,6 +2670,7 @@ export type InventoryItemUncheckedUpdateWithoutStockChecksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2654,6 +2707,7 @@ export type InventoryItemUncheckedUpdateWithoutStockChecksInput = {
 export type InventoryItemCreateWithoutLocationStockChecksInput = {
   id?: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   trackingMode?: $Enums.TrackingMode
   currentLevel?: $Enums.StockLevel | null
@@ -2692,6 +2746,7 @@ export type InventoryItemUncheckedCreateWithoutLocationStockChecksInput = {
   id?: string
   householdId: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   categoryId?: string | null
   currentLocationId?: string | null
@@ -2744,6 +2799,7 @@ export type InventoryItemUpdateToOneWithWhereWithoutLocationStockChecksInput = {
 export type InventoryItemUpdateWithoutLocationStockChecksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   trackingMode?: Prisma.EnumTrackingModeFieldUpdateOperationsInput | $Enums.TrackingMode
   currentLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
@@ -2782,6 +2838,7 @@ export type InventoryItemUncheckedUpdateWithoutLocationStockChecksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2818,6 +2875,7 @@ export type InventoryItemUncheckedUpdateWithoutLocationStockChecksInput = {
 export type InventoryItemCreateWithoutBatchesInput = {
   id?: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   trackingMode?: $Enums.TrackingMode
   currentLevel?: $Enums.StockLevel | null
@@ -2856,6 +2914,7 @@ export type InventoryItemUncheckedCreateWithoutBatchesInput = {
   id?: string
   householdId: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   categoryId?: string | null
   currentLocationId?: string | null
@@ -2908,6 +2967,7 @@ export type InventoryItemUpdateToOneWithWhereWithoutBatchesInput = {
 export type InventoryItemUpdateWithoutBatchesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   trackingMode?: Prisma.EnumTrackingModeFieldUpdateOperationsInput | $Enums.TrackingMode
   currentLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
@@ -2946,6 +3006,7 @@ export type InventoryItemUncheckedUpdateWithoutBatchesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2982,6 +3043,7 @@ export type InventoryItemUncheckedUpdateWithoutBatchesInput = {
 export type InventoryItemCreateWithoutActionsInput = {
   id?: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   trackingMode?: $Enums.TrackingMode
   currentLevel?: $Enums.StockLevel | null
@@ -3020,6 +3082,7 @@ export type InventoryItemUncheckedCreateWithoutActionsInput = {
   id?: string
   householdId: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   categoryId?: string | null
   currentLocationId?: string | null
@@ -3072,6 +3135,7 @@ export type InventoryItemUpdateToOneWithWhereWithoutActionsInput = {
 export type InventoryItemUpdateWithoutActionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   trackingMode?: Prisma.EnumTrackingModeFieldUpdateOperationsInput | $Enums.TrackingMode
   currentLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
@@ -3110,6 +3174,7 @@ export type InventoryItemUncheckedUpdateWithoutActionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3146,6 +3211,7 @@ export type InventoryItemUncheckedUpdateWithoutActionsInput = {
 export type InventoryItemCreateWithoutUndosInput = {
   id?: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   trackingMode?: $Enums.TrackingMode
   currentLevel?: $Enums.StockLevel | null
@@ -3184,6 +3250,7 @@ export type InventoryItemUncheckedCreateWithoutUndosInput = {
   id?: string
   householdId: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   categoryId?: string | null
   currentLocationId?: string | null
@@ -3236,6 +3303,7 @@ export type InventoryItemUpdateToOneWithWhereWithoutUndosInput = {
 export type InventoryItemUpdateWithoutUndosInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   trackingMode?: Prisma.EnumTrackingModeFieldUpdateOperationsInput | $Enums.TrackingMode
   currentLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
@@ -3274,6 +3342,7 @@ export type InventoryItemUncheckedUpdateWithoutUndosInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3310,6 +3379,7 @@ export type InventoryItemUncheckedUpdateWithoutUndosInput = {
 export type InventoryItemCreateManyHouseholdInput = {
   id?: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   categoryId?: string | null
   currentLocationId?: string | null
@@ -3338,6 +3408,7 @@ export type InventoryItemCreateManyHouseholdInput = {
 export type InventoryItemUpdateWithoutHouseholdInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   trackingMode?: Prisma.EnumTrackingModeFieldUpdateOperationsInput | $Enums.TrackingMode
   currentLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
@@ -3375,6 +3446,7 @@ export type InventoryItemUpdateWithoutHouseholdInput = {
 export type InventoryItemUncheckedUpdateWithoutHouseholdInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3412,6 +3484,7 @@ export type InventoryItemUncheckedUpdateWithoutHouseholdInput = {
 export type InventoryItemUncheckedUpdateManyWithoutHouseholdInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3441,6 +3514,7 @@ export type InventoryItemCreateManyCategoryInput = {
   id?: string
   householdId: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   currentLocationId?: string | null
   backupLocationId?: string | null
@@ -3468,6 +3542,7 @@ export type InventoryItemCreateManyCategoryInput = {
 export type InventoryItemUpdateWithoutCategoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   trackingMode?: Prisma.EnumTrackingModeFieldUpdateOperationsInput | $Enums.TrackingMode
   currentLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
@@ -3506,6 +3581,7 @@ export type InventoryItemUncheckedUpdateWithoutCategoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   currentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   backupLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3543,6 +3619,7 @@ export type InventoryItemUncheckedUpdateManyWithoutCategoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   currentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   backupLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3571,6 +3648,7 @@ export type InventoryItemCreateManyCurrentLocationInput = {
   id?: string
   householdId: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   categoryId?: string | null
   backupLocationId?: string | null
@@ -3599,6 +3677,7 @@ export type InventoryItemCreateManyBackupLocationInput = {
   id?: string
   householdId: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   categoryId?: string | null
   currentLocationId?: string | null
@@ -3627,6 +3706,7 @@ export type InventoryItemCreateManyPreferredRestockLocationInput = {
   id?: string
   householdId: string
   name: string
+  illustrationKey?: string | null
   primaryUnit: string
   categoryId?: string | null
   currentLocationId?: string | null
@@ -3654,6 +3734,7 @@ export type InventoryItemCreateManyPreferredRestockLocationInput = {
 export type InventoryItemUpdateWithoutCurrentLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   trackingMode?: Prisma.EnumTrackingModeFieldUpdateOperationsInput | $Enums.TrackingMode
   currentLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
@@ -3692,6 +3773,7 @@ export type InventoryItemUncheckedUpdateWithoutCurrentLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   backupLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3729,6 +3811,7 @@ export type InventoryItemUncheckedUpdateManyWithoutCurrentLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   backupLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3756,6 +3839,7 @@ export type InventoryItemUncheckedUpdateManyWithoutCurrentLocationInput = {
 export type InventoryItemUpdateWithoutBackupLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   trackingMode?: Prisma.EnumTrackingModeFieldUpdateOperationsInput | $Enums.TrackingMode
   currentLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
@@ -3794,6 +3878,7 @@ export type InventoryItemUncheckedUpdateWithoutBackupLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3831,6 +3916,7 @@ export type InventoryItemUncheckedUpdateManyWithoutBackupLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3858,6 +3944,7 @@ export type InventoryItemUncheckedUpdateManyWithoutBackupLocationInput = {
 export type InventoryItemUpdateWithoutPreferredRestockLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   trackingMode?: Prisma.EnumTrackingModeFieldUpdateOperationsInput | $Enums.TrackingMode
   currentLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
@@ -3896,6 +3983,7 @@ export type InventoryItemUncheckedUpdateWithoutPreferredRestockLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3933,6 +4021,7 @@ export type InventoryItemUncheckedUpdateManyWithoutPreferredRestockLocationInput
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  illustrationKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryUnit?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4064,6 +4153,7 @@ export type InventoryItemSelect<ExtArgs extends runtime.Types.Extensions.Interna
   id?: boolean
   householdId?: boolean
   name?: boolean
+  illustrationKey?: boolean
   primaryUnit?: boolean
   categoryId?: boolean
   currentLocationId?: boolean
@@ -4108,6 +4198,7 @@ export type InventoryItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   householdId?: boolean
   name?: boolean
+  illustrationKey?: boolean
   primaryUnit?: boolean
   categoryId?: boolean
   currentLocationId?: boolean
@@ -4142,6 +4233,7 @@ export type InventoryItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   householdId?: boolean
   name?: boolean
+  illustrationKey?: boolean
   primaryUnit?: boolean
   categoryId?: boolean
   currentLocationId?: boolean
@@ -4176,6 +4268,7 @@ export type InventoryItemSelectScalar = {
   id?: boolean
   householdId?: boolean
   name?: boolean
+  illustrationKey?: boolean
   primaryUnit?: boolean
   categoryId?: boolean
   currentLocationId?: boolean
@@ -4201,7 +4294,7 @@ export type InventoryItemSelectScalar = {
   recommendedDaysAfterOpening?: boolean
 }
 
-export type InventoryItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "householdId" | "name" | "primaryUnit" | "categoryId" | "currentLocationId" | "backupLocationId" | "preferredRestockLocationId" | "trackingMode" | "currentLevel" | "isPresent" | "backupCount" | "lowAtLevel" | "buyAtLevel" | "minimumStock" | "lowStockThreshold" | "buyThreshold" | "targetStock" | "safetyBuffer" | "expiryReminderDays" | "neverRunOut" | "predictionEnabled" | "stockRevision" | "archivedAt" | "openedTrackingEnabled" | "recommendedDaysAfterOpening", ExtArgs["result"]["inventoryItem"]>
+export type InventoryItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "householdId" | "name" | "illustrationKey" | "primaryUnit" | "categoryId" | "currentLocationId" | "backupLocationId" | "preferredRestockLocationId" | "trackingMode" | "currentLevel" | "isPresent" | "backupCount" | "lowAtLevel" | "buyAtLevel" | "minimumStock" | "lowStockThreshold" | "buyThreshold" | "targetStock" | "safetyBuffer" | "expiryReminderDays" | "neverRunOut" | "predictionEnabled" | "stockRevision" | "archivedAt" | "openedTrackingEnabled" | "recommendedDaysAfterOpening", ExtArgs["result"]["inventoryItem"]>
 export type InventoryItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   household?: boolean | Prisma.HouseholdDefaultArgs<ExtArgs>
   category?: boolean | Prisma.InventoryItem$categoryArgs<ExtArgs>
@@ -4256,6 +4349,7 @@ export type $InventoryItemPayload<ExtArgs extends runtime.Types.Extensions.Inter
     id: string
     householdId: string
     name: string
+    illustrationKey: string | null
     primaryUnit: string
     categoryId: string | null
     currentLocationId: string | null
@@ -4719,6 +4813,7 @@ export interface InventoryItemFieldRefs {
   readonly id: Prisma.FieldRef<"InventoryItem", 'String'>
   readonly householdId: Prisma.FieldRef<"InventoryItem", 'String'>
   readonly name: Prisma.FieldRef<"InventoryItem", 'String'>
+  readonly illustrationKey: Prisma.FieldRef<"InventoryItem", 'String'>
   readonly primaryUnit: Prisma.FieldRef<"InventoryItem", 'String'>
   readonly categoryId: Prisma.FieldRef<"InventoryItem", 'String'>
   readonly currentLocationId: Prisma.FieldRef<"InventoryItem", 'String'>

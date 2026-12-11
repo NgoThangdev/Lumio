@@ -2,7 +2,7 @@
 
 ## Quick start
 
-Any household Member may call `GET /api/households/:householdId/item-templates?locale=vi|en`. It returns an array of `{ key, name, trackingMode, primaryUnit, categoryId, locationId, defaultStart }` for T1–T30. Names and units use the requested locale. Category and location IDs match the household catalog against both Vietnamese and English default catalog name keys (NFKC, then `toLocaleLowerCase('en-US')`); unmatched renamed or deleted options return `null`. `defaultStart` has the same mode-specific shape as Add Item's `initialStock`.
+Any household Member may call `GET /api/households/:householdId/item-templates?locale=vi|en`. It returns an array of `{ key, name, illustrationKey, trackingMode, primaryUnit, categoryId, locationId, defaultStart }` for T1–T30. Names and units use the requested locale. Category and location IDs match the household catalog against both Vietnamese and English default catalog name keys (NFKC, then `toLocaleLowerCase('en-US')`); unmatched renamed or deleted options return `null`. `defaultStart` has the same mode-specific shape as Add Item's `initialStock`.
 
 Any household Member may call `POST /api/households/:householdId/items/bulk`:
 
@@ -20,17 +20,18 @@ Any household Member may call `POST /api/households/:householdId/items/bulk`:
 }
 ```
 
-The array accepts at most 30 distinct template keys (an empty array is a no-op). Category and location are required, non-null household IDs. Initial stock uses the exact Add Item mode-specific validation and date handling below. Only `templateKey`, `categoryId`, `locationId`, and `initialStock` are read from each entry. Name, unit, tracking mode, quantity/five-level thresholds, never-run-out and prediction settings come from the template; extra client fields are ignored. Prediction is enabled only for T1–T10.
+The array accepts at most 30 distinct template keys (an empty array is a no-op). Category and location are required, non-null household IDs. Initial stock uses the exact Add Item mode-specific validation and date handling below. Only `templateKey`, `categoryId`, `locationId`, and `initialStock` are read from each entry. Name, illustrationKey, unit, tracking mode, quantity/five-level thresholds, never-run-out and prediction settings come from the template; extra client fields are ignored. Prediction is enabled only for T1–T10. Each created item stores the template's `illustrationKey` (`string | null`), also returned by GET item-templates; client `illustrationKey` overrides in bulk entries are ignored.
 
 The 201 response is `{ created: [...], skipped: [{ templateKey, reason: "ACTIVE_ITEM_NAME_EXISTS" }] }`; created entries use the existing Add Item response shape. A template is skipped when either its Vietnamese or English name, normalized with NFKC and `toLocaleLowerCase('en-US')`, matches an active item in this household. Archived items do not cause skips. Entries retain request order within each response array.
 
-All creation runs in one transaction using the shared Add Item creation logic, including initial stock/state records, preferred restock location, and stock revisions. Invalid locale, more than 30 entries, unknown or repeated template keys, invalid stock, or missing/null/foreign catalog IDs return 400 and leave nothing created. Invalid entries still fail even if their names would otherwise be skipped. Both routes require an authenticated household member and an active household, following existing access errors. No schema change is required.
+All creation runs in one transaction using the shared Add Item creation logic, including initial stock/state records, preferred restock location, and stock revisions. Invalid locale, more than 30 entries, unknown or repeated template keys, invalid stock, or missing/null/foreign catalog IDs return 400 and leave nothing created. Invalid entries still fail even if their names would otherwise be skipped. Both routes require an authenticated household member and an active household, following existing access errors.
 
 This contract is implemented in `POST /api/households/:householdId/items`. The actor is derived from the server-managed session. A household member may add an item; household Admins create catalog options.
 
 ```json
 {
   "name": "Milk",
+  "illustrationKey": "milk",
   "primaryUnit": "box",
   "trackingMode": "QUANTITY",
   "categoryId": "household-category-id",
@@ -39,6 +40,8 @@ This contract is implemented in `POST /api/households/:householdId/items`. The a
   "initialStock": { "quantity": "6", "expiryDate": "2026-10-20", "purchaseDate": "2026-10-10", "freezeDate": null }
 }
 ```
+
+`illustrationKey` is optional on `POST /api/households/:householdId/items`; omitted or explicit `null` stores `null`, and a valid string stores that key. The created item response includes `illustrationKey`. `illustrationKey` is `string | null`. `null` means the FE guesses the icon from the item name. The FE owns the icon set and falls back when a key has no matching asset. The API validates format only, not a closed list: non-null values must match `^[a-z0-9-]{1,64}$` exactly. Wrong types, empty strings, uppercase letters, whitespace, and values longer than 64 characters return `400 INVALID_ILLUSTRATION_KEY` on item writes. Existing items remain `null` without backfill.
 
 `trackingMode` also accepts `FIVE_LEVEL` with `initialStock: { "level": "QUARTER", "backupCount": 2 }`, or `PRESENCE_BACKUP` with `initialStock: { "present": true, "backupCount": 1 }`. The level values are exactly `FULL`, `THREE_QUARTERS`, `HALF`, `QUARTER`, and `EMPTY`. Backup count defaults to zero and must be a non-negative 32-bit integer. Tags are optional. For the new contract, category, location, and initial stock are required and all IDs must belong to the URL household. Quantity is a decimal string in the item's primary unit, with at most six fractional digits and Decimal(18,6) bounds. Exact `"0"` is accepted; it creates no batch or stock-change activity and cannot have any batch date.
 

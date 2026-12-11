@@ -64,6 +64,7 @@ export class ItemTemplatesService {
       return Object.entries(ITEM_TEMPLATES).map(([key, template]) => ({
         key,
         name: template.name[locale],
+        illustrationKey: template.illustrationKey,
         trackingMode: template.trackingMode,
         primaryUnit: template.unit[locale],
         categoryId: categoryIds.get(template.categoryCode) ?? null,

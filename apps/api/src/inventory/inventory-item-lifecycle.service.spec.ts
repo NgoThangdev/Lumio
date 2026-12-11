@@ -4,6 +4,7 @@ function setup(role: 'ADMIN' | 'MEMBER' = 'ADMIN') {
   const item = {
     id: 'item',
     name: 'Milk',
+    illustrationKey: null as string | null,
     categoryId: 'category',
     preferredRestockLocationId: 'shelf',
     archivedAt: null as Date | null,
@@ -89,6 +90,7 @@ describe('Inventory item metadata and lifecycle', () => {
       where: { id: 'item' },
       data: {
         name: 'Fresh Milk',
+        illustrationKey: null,
         categoryId: 'category',
         preferredRestockLocationId: 'shelf',
       },
@@ -222,5 +224,29 @@ describe('Inventory item metadata and lifecycle', () => {
       ).rejects.toMatchObject({ status: 409, response: { message: code } });
     }
     expect(tx.inventoryItem.delete).not.toHaveBeenCalled();
+  });
+});
+
+it('sets and resets illustration metadata, skipping identical values', async () => {
+  const { service, tx, item } = setup();
+  await service.edit('admin', 'home', 'item', { illustrationKey: 'milk' });
+  expect(item.illustrationKey).toBe('milk');
+  expect(item.stockRevision).toBe(9);
+  expect(tx.inventoryItemChange.create).toHaveBeenLastCalledWith({
+    data: expect.objectContaining({
+      before: expect.objectContaining({ illustrationKey: null }),
+      after: expect.objectContaining({ illustrationKey: 'milk' }),
+    }),
+  });
+  await service.edit('admin', 'home', 'item', { illustrationKey: 'milk' });
+  expect(tx.inventoryItemChange.create).toHaveBeenCalledTimes(1);
+  expect(tx.inventoryItem.update).toHaveBeenCalledTimes(1);
+  await service.edit('admin', 'home', 'item', { illustrationKey: null });
+  expect(item.illustrationKey).toBeNull();
+  expect(tx.inventoryItemChange.create).toHaveBeenLastCalledWith({
+    data: expect.objectContaining({
+      before: expect.objectContaining({ illustrationKey: 'milk' }),
+      after: expect.objectContaining({ illustrationKey: null }),
+    }),
   });
 });

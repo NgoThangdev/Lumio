@@ -20,6 +20,7 @@ import {
 import { addCalendarDays } from './stock-intelligence.js';
 import { StockIntelligenceService } from './stock-intelligence.service.js';
 import { MAX_QUANTITY, parseQuantity } from './quantity-validation.js';
+import { parseIllustrationKey } from './illustration-key.js';
 import { parseAddItem } from './add-item-input.js';
 import { parseBulkAddItems } from './bulk-add-items-input.js';
 import type { ItemTemplate } from './item-templates.js';
@@ -79,6 +80,7 @@ export interface RestockQuantityInput extends UseQuantityInput {
 }
 
 export interface CreateItemInput extends AddItemFields {
+  illustrationKey?: unknown;
   actorId: string;
   householdId: string;
   name: string;
@@ -135,6 +137,7 @@ export class InventoryService {
     actorId,
     householdId,
     name,
+    illustrationKey,
     primaryUnit,
     trackingMode = 'QUANTITY',
     categoryId,
@@ -147,6 +150,7 @@ export class InventoryService {
     safetyBuffer,
     expiryReminderDays,
   }: CreateItemInput) {
+    const parsedIllustrationKey = parseIllustrationKey(illustrationKey);
     const itemName = name.trim();
     const unit = primaryUnit.trim();
     if (!itemName || !unit) {
@@ -185,6 +189,7 @@ export class InventoryService {
           actorId,
           householdId,
           name: itemName,
+          illustrationKey: parsedIllustrationKey ?? null,
           primaryUnit: unit,
           trackingMode,
           lowStockThreshold,
@@ -230,6 +235,7 @@ export class InventoryService {
       actorId,
       householdId,
       name: itemName,
+      illustrationKey,
       primaryUnit: unit,
       trackingMode = 'QUANTITY',
       lowStockThreshold,
@@ -341,6 +347,9 @@ export class InventoryService {
           : {}),
         householdId,
         name: itemName,
+        illustrationKey: template
+          ? template.illustrationKey
+          : ((illustrationKey as string | null | undefined) ?? null),
         primaryUnit: unit,
         trackingMode,
         lowStockThreshold: low,

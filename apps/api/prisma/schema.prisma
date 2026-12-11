@@ -298,6 +298,7 @@ model InventoryItem {
   id          String            @id @default(uuid())
   householdId String
   name        String
+  illustrationKey String? @db.VarChar(64)
   primaryUnit String
   categoryId String?
   currentLocationId String?

@@ -228,6 +228,7 @@ export class ShoppingService {
                 select: {
                   id: true,
                   name: true,
+                  illustrationKey: true,
                   primaryUnit: true,
                   trackingMode: true,
                   openedTrackingEnabled: true,

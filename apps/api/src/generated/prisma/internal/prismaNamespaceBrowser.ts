@@ -261,6 +261,7 @@ export const InventoryItemScalarFieldEnum = {
   id: 'id',
   householdId: 'householdId',
   name: 'name',
+  illustrationKey: 'illustrationKey',
   primaryUnit: 'primaryUnit',
   categoryId: 'categoryId',
   currentLocationId: 'currentLocationId',
