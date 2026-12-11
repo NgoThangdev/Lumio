@@ -70,3 +70,27 @@ test('a member starts an empty inventory with three tracking modes', async ({
       page.locator('.inventory-row').filter({ hasText: name }).first(),
     ).toBeVisible();
 });
+
+test('reselecting a template restores the values entered before unselect', async ({
+  page,
+  household,
+}) => {
+  await page.addInitScript(() => localStorage.setItem('lumio-language', 'en'));
+  const member = await household.createMember();
+  await household.authenticate(page, member);
+  await page.goto(
+    `/households/${household.household.id}/inventory/quick-start`,
+  );
+  const row = page
+    .locator(
+      '[data-testid="quick-start-template"][data-tracking-mode="QUANTITY"]',
+    )
+    .first();
+  const checkbox = row.getByRole('checkbox');
+  await checkbox.check();
+  await row.getByRole('spinbutton').fill('7');
+  await checkbox.uncheck();
+  await expect(row.getByRole('spinbutton')).toHaveCount(0);
+  await checkbox.check();
+  await expect(row.getByRole('spinbutton')).toHaveValue('7');
+});
