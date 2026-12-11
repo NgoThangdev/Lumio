@@ -32,7 +32,7 @@
   "browser": "This browser",
   "browserSupportOffline": "This browser cannot open Lumio without a connection.",
   "timezone": "Timezone:",
-  "lowStockAlertDescription": "When the backend marks stock as low or out.",
+  "lowStockAlertDescription": "Get an alert when an item is running low or out of stock.",
   "shoppingReminderDescription": "Shopping reminders, when available.",
   "dailyDigestDescription": "A daily summary, when delivery is available.",
   "householdEventDescription": "Optional household event alerts, when available.",

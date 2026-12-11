@@ -39,6 +39,9 @@ export function ShoppingFinishPanel({
   onConfirmLocation: () => void;
 }) {
   if (trip.archivedAt) return null;
+  const requiredLocationItemName = trip.entries.find(
+    (entry) => entry.item.id === requiredLocationItemId,
+  )?.item.name;
   return (
     <>
       {trip.status === 'SHOPPING' && (
@@ -64,8 +67,11 @@ export function ShoppingFinishPanel({
           {requiredLocationItemId && (
             <div className="location-retry-panel">
               <Notice kind="error">
-                {tr('shopping:apiRequiresLocation')} {requiredLocationItemId}
-                {tr('shopping:tripStockCommitted')}
+                {requiredLocationItemName
+                  ? tr('shopping:finishRequiresLocation', {
+                      name: requiredLocationItemName,
+                    })
+                  : tr('shopping:finishRequiresLocationGeneric')}
               </Notice>
               {locationsError && (
                 <Notice kind="error">
@@ -74,7 +80,11 @@ export function ShoppingFinishPanel({
                 </Notice>
               )}
               <label>
-                {tr('shopping:locationItem')} {requiredLocationItemId}
+                {requiredLocationItemName
+                  ? tr('shopping:finishLocationLabel', {
+                      name: requiredLocationItemName,
+                    })
+                  : tr('shopping:finishLocationLabelGeneric')}
                 <select
                   value={retryLocationId}
                   onChange={(event) =>

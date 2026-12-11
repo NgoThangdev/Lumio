@@ -33,6 +33,12 @@ describe('Household shopping settings (database; requires migration)', () => {
     await prisma.membership.deleteMany({
       where: { householdId: { in: households } },
     });
+    await prisma.category.deleteMany({
+      where: { householdId: { in: households } },
+    });
+    await prisma.location.deleteMany({
+      where: { householdId: { in: households } },
+    });
     await prisma.household.deleteMany({ where: { id: { in: households } } });
     await prisma.userSession.deleteMany({ where: { userId: { in: users } } });
     await prisma.user.deleteMany({ where: { id: { in: users } } });

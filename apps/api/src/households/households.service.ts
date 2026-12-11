@@ -15,6 +15,7 @@ import {
   requireActiveInvitationHousehold,
 } from './active-household.js';
 import { HouseholdPurgeService } from './household-purge.service.js';
+import { DEFAULT_CATALOG } from './default-catalog.js';
 import {
   hasNumericDefaults,
   parseDefaultUpdate,
@@ -588,16 +589,43 @@ export class HouseholdsService {
     });
   }
 
-  async create(actorId: string, name: unknown) {
+  async create(actorId: string, name: unknown, locale: unknown = 'en') {
     if (typeof name !== 'string' || !name.trim()) {
       throw new BadRequestException('Household name is required.');
     }
-    return this.prisma.household.create({
-      data: {
-        name: name.trim(),
-        memberships: { create: { userId: actorId, role: 'ADMIN' } },
-      },
-      select: { id: true, name: true },
+    if (locale !== 'vi' && locale !== 'en')
+      throw new BadRequestException('INVALID_LOCALE');
+    const catalogLocale = locale;
+    return this.prisma.$transaction(async (tx) => {
+      const household = await tx.household.create({
+        data: {
+          name: name.trim(),
+          memberships: { create: { userId: actorId, role: 'ADMIN' } },
+        },
+        select: { id: true, name: true },
+      });
+      await tx.category.createMany({
+        data: DEFAULT_CATALOG.categories.map((category) => {
+          const name = category.names[catalogLocale].normalize('NFKC');
+          return {
+            householdId: household.id,
+            name,
+            nameKey: name.toLocaleLowerCase('en-US'),
+            shoppingSection: category.shoppingSection,
+          };
+        }),
+      });
+      await tx.location.createMany({
+        data: DEFAULT_CATALOG.locations.map((location) => {
+          const name = location.names[catalogLocale].normalize('NFKC');
+          return {
+            householdId: household.id,
+            name,
+            nameKey: name.toLocaleLowerCase('en-US'),
+          };
+        }),
+      });
+      return household;
     });
   }
 

@@ -1,3 +1,4 @@
+import { EmptyHouseholdActions } from '../EmptyHouseholdActions';
 import { Link } from 'react-router';
 import type {
   CatalogOption,
@@ -10,8 +11,17 @@ import { Doodle } from '@/shared/ui/Doodle';
 import { ControlIcon } from '@/shared/ui/ControlIcon';
 import { formatNumber, localizedEnum, tr } from '@/shared/i18n';
 import { localizedError } from '@/shared/i18n';
+import { InventoryQuickUseButton } from './InventoryQuickUseButton';
+import { quickUseActionFor, type QuickUseAction } from './inventoryQuickUse';
 import { InventoryLifecycleSwipe } from './InventoryLifecycleSwipe';
 import type { InventoryIntent } from './inventoryIntent';
+import './inventoryQuickUse.css';
+
+type QuickUseControls = {
+  pendingItemId: string | null;
+  disabled: boolean;
+  onRun: (item: Item, action: QuickUseAction) => void;
+};
 
 function locationLabel(item: Item, locations?: CatalogOption[]) {
   if (item.trackingMode === 'QUANTITY') {
@@ -50,7 +60,9 @@ function InventoryItemRow({
   householdId,
   isAdmin,
   onSaved,
+  quickUse,
 }: {
+  quickUse: QuickUseControls;
   item: Item;
   assessment: InventoryRead['items'][number]['assessment'];
   base: string;
@@ -62,6 +74,11 @@ function InventoryItemRow({
   isAdmin: boolean;
   onSaved: (message: string, kind: 'success' | 'error') => void;
 }) {
+  const action = quickUseActionFor(
+    item,
+    stock ? stock.quantity : assessment.eligibleStock,
+    stock,
+  );
   const amount =
     item.trackingMode === 'QUANTITY'
       ? `${formatNumber(stock ? (stock.quantity ?? '—') : (assessment.eligibleStock ?? '—'))} ${item.primaryUnit}`
@@ -78,7 +95,7 @@ function InventoryItemRow({
       onSaved={onSaved}
     >
       <Link
-        className={`row inventory-row${isAdmin ? ' has-swipe-actions' : ''}`}
+        className={`row inventory-row${isAdmin ? ' has-swipe-actions' : ''}${action ? ' has-quick-use' : ''}`}
         draggable={false}
         to={`${base}/inventory/${item.id}${intent ? `?action=${intent}` : ''}`}
       >
@@ -98,10 +115,19 @@ function InventoryItemRow({
             <StockBadge status="USE_SOON" />
           )}
         </span>
-        {!isAdmin && (
+        {!isAdmin && !action && (
           <span className="row-arrow" aria-hidden="true">
             ›
           </span>
+        )}
+        {action && (
+          <InventoryQuickUseButton
+            name={item.name}
+            action={action}
+            pending={quickUse.pendingItemId === item.id}
+            disabled={quickUse.disabled}
+            onRun={() => quickUse.onRun(item, action)}
+          />
         )}
       </Link>
     </InventoryLifecycleSwipe>
@@ -117,10 +143,13 @@ export function InventoryResults({
   intent,
   locations,
   hasFilters,
+  hasActiveItems,
   householdId,
   isAdmin,
   onLifecycleSaved,
+  quickUse,
 }: {
+  quickUse: QuickUseControls;
   inventory?: InventoryRead;
   isPending: boolean;
   error: Error | null;
@@ -129,6 +158,7 @@ export function InventoryResults({
   intent: InventoryIntent | null;
   locations?: CatalogOption[];
   hasFilters: boolean;
+  hasActiveItems?: boolean;
   householdId: string;
   isAdmin: boolean;
   onLifecycleSaved: (message: string, kind: 'success' | 'error') => void;
@@ -141,6 +171,8 @@ export function InventoryResults({
     );
   if (error) return <Notice kind="error">{localizedError(error)}</Notice>;
   if (!inventory) return null;
+  if (inventory.items.length === 0 && !hasFilters && hasActiveItems === false)
+    return <EmptyHouseholdActions base={base} />;
   if (inventory.items.length === 0)
     return (
       <div className="empty">
@@ -169,6 +201,7 @@ export function InventoryResults({
             householdId={householdId}
             isAdmin={isAdmin}
             onSaved={onLifecycleSaved}
+            quickUse={quickUse}
           />
         ))}
       </div>
@@ -215,6 +248,7 @@ export function InventoryResults({
                   householdId={householdId}
                   isAdmin={isAdmin}
                   onSaved={onLifecycleSaved}
+                  quickUse={quickUse}
                 />
               )
             );

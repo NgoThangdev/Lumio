@@ -203,8 +203,8 @@ describe('Household deletion request lifecycle (database)', () => {
     expect(preview.body.counts).toEqual({
       members: 2,
       invitations: 0,
-      categories: 1,
-      locations: 0,
+      categories: 13,
+      locations: 9,
       tags: 0,
       activeItems: 1,
       archivedItems: 0,

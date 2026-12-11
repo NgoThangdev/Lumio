@@ -212,7 +212,7 @@ describe('Catalog rename and safe removal (database)', () => {
       .delete(`/api/households/${home}/tags/${tag.body.id}`)
       .set('Cookie', admin.cookie)
       .expect(404);
-    const duplicate = await category(admin.cookie, home, 'Drinks');
+    const duplicate = await category(admin.cookie, home, 'Party drinks');
     const collision = await request(app.getHttpServer())
       .patch(`/api/households/${home}/categories/${duplicate}`)
       .set('Cookie', admin.cookie)

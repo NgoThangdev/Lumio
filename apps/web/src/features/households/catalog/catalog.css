@@ -1,0 +1,35 @@
+﻿.catalog-tabs,
+.catalog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+.catalog-tabs {
+  margin-block: 1rem;
+}
+.catalog-tabs > button {
+  flex: 1 1 5rem;
+}
+.catalog-page {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.catalog-page .category-section-row {
+  display: block;
+  min-width: 0;
+}
+.catalog-page input,
+.catalog-page select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+}
+.catalog-page label,
+.catalog-page .field-stack {
+  min-width: 0;
+}
+.catalog-list {
+  list-style: none;
+  padding: 0;
+}

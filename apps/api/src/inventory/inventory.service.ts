@@ -21,7 +21,9 @@ import { addCalendarDays } from './stock-intelligence.js';
 import { StockIntelligenceService } from './stock-intelligence.service.js';
 import { MAX_QUANTITY, parseQuantity } from './quantity-validation.js';
 import { parseAddItem } from './add-item-input.js';
-import type { AddItemFields } from './add-item-input.js';
+import { parseBulkAddItems } from './bulk-add-items-input.js';
+import type { ItemTemplate } from './item-templates.js';
+import type { AddItemFields, ParsedAddItem } from './add-item-input.js';
 import { undoEligibility } from './undo-eligibility.js';
 import { resolveRestockLocation } from './stock-location.js';
 import {
@@ -177,190 +179,291 @@ export class InventoryService {
         );
       }
 
-      let categoryDefaults: Awaited<ReturnType<typeof tx.category.findFirst>> =
-        null;
-      if (addItem) {
-        const [category, location, tags] = await Promise.all([
-          tx.category.findFirst({
-            where: { id: addItem.categoryId, householdId },
-          }),
-          tx.location.findFirst({
-            where: { id: addItem.locationId, householdId },
-            select: { id: true },
-          }),
-          tx.tag.findMany({
-            where: { id: { in: addItem.tagIds }, householdId },
-            select: { id: true },
-          }),
-        ]);
-        if (!category || !location || tags.length !== addItem.tagIds.length) {
-          throw new BadRequestException(
-            'Category, location, and tags must belong to this household.',
-          );
-        }
-        categoryDefaults = category;
-      }
-
-      const householdDefaults = await tx.household.findUniqueOrThrow({
-        where: { id: householdId },
-        select: {
-          defaultTrackingMode: true,
-          defaultPrimaryUnit: true,
-          defaultLowStockThreshold: true,
-          defaultBuyThreshold: true,
-          defaultTargetStock: true,
-          defaultSafetyBuffer: true,
-          defaultExpiryReminderDays: true,
-        },
-      });
-      const defaults = resolveQuantityDefaults(
-        trackingMode,
-        unit,
-        householdDefaults,
-        categoryDefaults,
-      );
-      if (
-        trackingMode !== 'QUANTITY' &&
-        [
+      return this.createItemInTransaction(
+        tx,
+        {
+          actorId,
+          householdId,
+          name: itemName,
+          primaryUnit: unit,
+          trackingMode,
           lowStockThreshold,
           buyThreshold,
           targetStock,
           safetyBuffer,
           expiryReminderDays,
-        ].some((value) => value !== undefined)
-      )
-        throw new BadRequestException(
-          'Quantity stock rules require QUANTITY tracking.',
-        );
-      const low =
-        lowStockThreshold === undefined
-          ? defaults.lowStockThreshold
-          : settingDecimal(lowStockThreshold, 'Low threshold');
-      const buy =
-        buyThreshold === undefined
-          ? defaults.buyThreshold
-          : settingDecimal(buyThreshold, 'Buy threshold');
-      const target =
-        targetStock === undefined
-          ? defaults.targetStock
-          : settingDecimal(targetStock, 'Target stock');
-      if (target?.isZero())
-        throw new BadRequestException(
-          'Target stock must be greater than zero.',
-        );
-      validateThresholdOrder({
-        defaultLowStockThreshold: low,
-        defaultBuyThreshold: buy,
-        defaultTargetStock: target,
+        },
+        addItem,
+      );
+    });
+  }
+
+  private async validateAddItemReferences(
+    tx: Prisma.TransactionClient,
+    householdId: string,
+    addItem: ParsedAddItem,
+  ) {
+    const [category, location, tags] = await Promise.all([
+      tx.category.findFirst({
+        where: { id: addItem.categoryId, householdId },
+      }),
+      tx.location.findFirst({
+        where: { id: addItem.locationId, householdId },
+        select: { id: true },
+      }),
+      tx.tag.findMany({
+        where: { id: { in: addItem.tagIds }, householdId },
+        select: { id: true },
+      }),
+    ]);
+    if (!category || !location || tags.length !== addItem.tagIds.length) {
+      throw new BadRequestException(
+        'Category, location, and tags must belong to this household.',
+      );
+    }
+    return category;
+  }
+
+  private async createItemInTransaction(
+    tx: Prisma.TransactionClient,
+    {
+      actorId,
+      householdId,
+      name: itemName,
+      primaryUnit: unit,
+      trackingMode = 'QUANTITY',
+      lowStockThreshold,
+      buyThreshold,
+      targetStock,
+      safetyBuffer,
+      expiryReminderDays,
+    }: CreateItemInput,
+    addItem: ParsedAddItem | null,
+    template?: ItemTemplate,
+  ) {
+    const categoryDefaults = addItem
+      ? await this.validateAddItemReferences(tx, householdId, addItem)
+      : null;
+
+    const householdDefaults = await tx.household.findUniqueOrThrow({
+      where: { id: householdId },
+      select: {
+        defaultTrackingMode: true,
+        defaultPrimaryUnit: true,
+        defaultLowStockThreshold: true,
+        defaultBuyThreshold: true,
+        defaultTargetStock: true,
+        defaultSafetyBuffer: true,
+        defaultExpiryReminderDays: true,
+      },
+    });
+    const defaults = resolveQuantityDefaults(
+      trackingMode,
+      unit,
+      householdDefaults,
+      categoryDefaults,
+    );
+    if (
+      trackingMode !== 'QUANTITY' &&
+      [
+        lowStockThreshold,
+        buyThreshold,
+        targetStock,
+        safetyBuffer,
+        expiryReminderDays,
+      ].some((value) => value !== undefined)
+    )
+      throw new BadRequestException(
+        'Quantity stock rules require QUANTITY tracking.',
+      );
+    const low =
+      lowStockThreshold === undefined
+        ? defaults.lowStockThreshold
+        : settingDecimal(lowStockThreshold, 'Low threshold');
+    const buy =
+      buyThreshold === undefined
+        ? defaults.buyThreshold
+        : settingDecimal(buyThreshold, 'Buy threshold');
+    const target =
+      targetStock === undefined
+        ? defaults.targetStock
+        : settingDecimal(targetStock, 'Target stock');
+    if (target?.isZero())
+      throw new BadRequestException('Target stock must be greater than zero.');
+    validateThresholdOrder({
+      defaultLowStockThreshold: low,
+      defaultBuyThreshold: buy,
+      defaultTargetStock: target,
+    });
+    if (
+      safetyBuffer !== undefined &&
+      (typeof safetyBuffer !== 'string' ||
+        !/^[1-2](?:\.\d{1,2})?$|^3(?:\.0{1,2})?$/.test(safetyBuffer))
+    )
+      throw new BadRequestException('INVALID_SAFETY_BUFFER');
+    if (
+      expiryReminderDays !== undefined &&
+      (!Number.isInteger(expiryReminderDays) ||
+        (expiryReminderDays as number) < 0 ||
+        (expiryReminderDays as number) > 30)
+    )
+      throw new BadRequestException('INVALID_EXPIRY_REMINDER_DAYS');
+
+    const stock = addItem?.initialStock;
+    const currentLevel =
+      trackingMode === 'FIVE_LEVEL'
+        ? stock && 'level' in stock
+          ? stock.level
+          : 'EMPTY'
+        : null;
+    const isPresent =
+      trackingMode === 'PRESENCE_BACKUP'
+        ? stock && 'present' in stock
+          ? stock.present
+          : false
+        : null;
+    const backupCount =
+      stock && 'backupCount' in stock ? (stock.backupCount ?? 0) : 0;
+
+    const item = await tx.inventoryItem.create({
+      data: {
+        ...(template
+          ? {
+              neverRunOut: template.neverRunOut,
+              predictionEnabled: template.predictionEnabled,
+              ...(template.trackingMode === 'FIVE_LEVEL'
+                ? {
+                    lowAtLevel: template.config.lowAtLevel,
+                    buyAtLevel: template.config.buyAtLevel,
+                  }
+                : {}),
+            }
+          : {}),
+        householdId,
+        name: itemName,
+        primaryUnit: unit,
+        trackingMode,
+        lowStockThreshold: low,
+        buyThreshold: buy,
+        targetStock: target,
+        safetyBuffer:
+          safetyBuffer === undefined
+            ? defaults.safetyBuffer
+            : new Prisma.Decimal(safetyBuffer as string),
+        expiryReminderDays:
+          expiryReminderDays === undefined
+            ? defaults.expiryReminderDays
+            : (expiryReminderDays as number),
+        currentLevel,
+        isPresent,
+        backupCount,
+        categoryId: addItem?.categoryId ?? null,
+        currentLocationId:
+          addItem && trackingMode !== 'QUANTITY' ? addItem.locationId : null,
+        backupLocationId:
+          addItem && trackingMode !== 'QUANTITY' ? addItem.locationId : null,
+        preferredRestockLocationId: addItem?.locationId ?? null,
+      },
+    });
+    if (!addItem) return item;
+    if (addItem.tagIds.length > 0) {
+      await tx.inventoryItemTag.createMany({
+        data: addItem.tagIds.map((tagId) => ({ itemId: item.id, tagId })),
       });
-      if (
-        safetyBuffer !== undefined &&
-        (typeof safetyBuffer !== 'string' ||
-          !/^[1-2](?:\.\d{1,2})?$|^3(?:\.0{1,2})?$/.test(safetyBuffer))
-      )
-        throw new BadRequestException('INVALID_SAFETY_BUFFER');
-      if (
-        expiryReminderDays !== undefined &&
-        (!Number.isInteger(expiryReminderDays) ||
-          (expiryReminderDays as number) < 0 ||
-          (expiryReminderDays as number) > 30)
-      )
-        throw new BadRequestException('INVALID_EXPIRY_REMINDER_DAYS');
-
-      const stock = addItem?.initialStock;
-      const currentLevel =
-        trackingMode === 'FIVE_LEVEL'
-          ? stock && 'level' in stock
-            ? stock.level
-            : 'EMPTY'
-          : null;
-      const isPresent =
-        trackingMode === 'PRESENCE_BACKUP'
-          ? stock && 'present' in stock
-            ? stock.present
-            : false
-          : null;
-      const backupCount =
-        stock && 'backupCount' in stock ? (stock.backupCount ?? 0) : 0;
-
-      const item = await tx.inventoryItem.create({
+    }
+    if (stock && 'quantity' in stock && stock.quantity !== '0') {
+      await this.createBatchAction(tx, {
+        actorId,
+        householdId,
+        itemId: item.id,
+        quantity: stock.quantity,
+        expiryDate: stock.expiryDate,
+        purchaseDate: stock.purchaseDate,
+        freezeDate: stock.freezeDate,
+        locationId: addItem.locationId,
+        type: 'INITIAL_STOCK',
+      });
+    } else if (stock && !('quantity' in stock)) {
+      await tx.inventoryStateAction.create({
         data: {
           householdId,
-          name: itemName,
-          primaryUnit: unit,
-          trackingMode,
-          lowStockThreshold: low,
-          buyThreshold: buy,
-          targetStock: target,
-          safetyBuffer:
-            safetyBuffer === undefined
-              ? defaults.safetyBuffer
-              : new Prisma.Decimal(safetyBuffer as string),
-          expiryReminderDays:
-            expiryReminderDays === undefined
-              ? defaults.expiryReminderDays
-              : (expiryReminderDays as number),
-          currentLevel,
-          isPresent,
-          backupCount,
-          categoryId: addItem?.categoryId ?? null,
-          currentLocationId:
-            addItem && trackingMode !== 'QUANTITY' ? addItem.locationId : null,
-          backupLocationId:
-            addItem && trackingMode !== 'QUANTITY' ? addItem.locationId : null,
-          preferredRestockLocationId: addItem?.locationId ?? null,
-        },
-      });
-      if (!addItem) return item;
-      if (addItem.tagIds.length > 0) {
-        await tx.inventoryItemTag.createMany({
-          data: addItem.tagIds.map((tagId) => ({ itemId: item.id, tagId })),
-        });
-      }
-      if (stock && 'quantity' in stock && stock.quantity !== '0') {
-        await this.createBatchAction(tx, {
-          actorId,
-          householdId,
           itemId: item.id,
-          quantity: stock.quantity,
-          expiryDate: stock.expiryDate,
-          purchaseDate: stock.purchaseDate,
-          freezeDate: stock.freezeDate,
-          locationId: addItem.locationId,
-          type: 'INITIAL_STOCK',
-        });
-      } else if (stock && !('quantity' in stock)) {
-        await tx.inventoryStateAction.create({
-          data: {
-            householdId,
-            itemId: item.id,
-            userId: actorId,
-            type: 'INITIALIZE',
-            beforeLevel: null,
-            afterLevel: currentLevel,
-            beforePresent: null,
-            afterPresent: isPresent,
-            beforeBackupCount: 0,
-            afterBackupCount: backupCount,
-          },
-        });
-      }
-      return tx.inventoryItem.findUniqueOrThrow({
-        where: { id: item.id },
-        include: {
-          category: true,
-          currentLocation: true,
-          backupLocation: true,
-          preferredRestockLocation: true,
-          tagLinks: { include: { tag: true } },
-          batches: { include: { location: true } },
-          actions: {
-            include: { allocations: true, openTransfer: true, undo: true },
-          },
-          stateActions: { include: { undo: true } },
-          undos: true,
+          userId: actorId,
+          type: 'INITIALIZE',
+          beforeLevel: null,
+          afterLevel: currentLevel,
+          beforePresent: null,
+          afterPresent: isPresent,
+          beforeBackupCount: 0,
+          afterBackupCount: backupCount,
         },
       });
+    }
+    return tx.inventoryItem.findUniqueOrThrow({
+      where: { id: item.id },
+      include: {
+        category: true,
+        currentLocation: true,
+        backupLocation: true,
+        preferredRestockLocation: true,
+        tagLinks: { include: { tag: true } },
+        batches: { include: { location: true } },
+        actions: {
+          include: { allocations: true, openTransfer: true, undo: true },
+        },
+        stateActions: { include: { undo: true } },
+        undos: true,
+      },
+    });
+  }
+
+  async bulkCreateItems(actorId: string, householdId: string, body: unknown) {
+    const { locale, items } = parseBulkAddItems(body);
+    return this.prisma.$transaction(async (tx) => {
+      await requireActiveHousehold(tx, actorId, householdId);
+      const activeItems = await tx.inventoryItem.findMany({
+        where: { householdId, archivedAt: null },
+        select: { name: true },
+      });
+      const normalize = (name: string) =>
+        name.normalize('NFKC').toLocaleLowerCase('en-US');
+      const names = new Set(activeItems.map(({ name }) => normalize(name)));
+      const created = [];
+      const skipped: Array<{ templateKey: string; reason: string }> = [];
+      for (const { templateKey, template, addItem } of items) {
+        if (
+          Object.values(template.name).some((name) =>
+            names.has(normalize(name)),
+          )
+        ) {
+          // Invalid references must fail even when this template would be skipped.
+          await this.validateAddItemReferences(tx, householdId, addItem);
+          skipped.push({ templateKey, reason: 'ACTIVE_ITEM_NAME_EXISTS' });
+          continue;
+        }
+        const item = await this.createItemInTransaction(
+          tx,
+          {
+            actorId,
+            householdId,
+            name: template.name[locale],
+            primaryUnit: template.unit[locale],
+            trackingMode: template.trackingMode,
+            ...(template.trackingMode === 'QUANTITY'
+              ? {
+                  lowStockThreshold: String(template.config.low),
+                  buyThreshold: String(template.config.buy),
+                  targetStock: String(template.config.target),
+                }
+              : {}),
+          },
+          addItem,
+          template,
+        );
+        created.push(item);
+        names.add(normalize(item.name));
+      }
+      return { created, skipped };
     });
   }
 

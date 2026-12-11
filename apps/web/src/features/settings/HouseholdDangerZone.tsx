@@ -1,11 +1,15 @@
-import type { User } from '@/shared/api/types';
+import type { Household, User } from '@/shared/api/types';
 import { tr } from '@/shared/i18n';
 import { HouseholdDeletionSection } from './HouseholdDeletionSection';
-import { useSettingsHousehold } from './useSettingsHousehold';
 
-/** Admin-only, collapsed deletion area for the household selected in Settings. */
-export function HouseholdDangerZone({ user }: { user: User }) {
-  const { selected } = useSettingsHousehold();
+/** Admin-only, collapsed deletion area for the current household. */
+export function HouseholdDangerZone({
+  user,
+  household: selected,
+}: {
+  user: User;
+  household: Household;
+}) {
   if (selected?.role !== 'ADMIN') return null;
 
   return (

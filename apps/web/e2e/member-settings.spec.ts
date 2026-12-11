@@ -1,13 +1,13 @@
 import { expect, test } from './fixtures';
 
-test('Settings reserves household name and Danger zone for Admin', async ({
+test('Household management reserves household name and Danger zone for Admin', async ({
   page,
   household,
 }) => {
   // createMember creates an Admin invitation, registers a user, then accepts it.
   const member = await household.createMember();
   await household.authenticate(page, member);
-  await page.goto(`/settings?householdId=${household.household.id}`);
+  await page.goto(`/households/${household.household.id}/manage`);
   await expect(
     page.getByText('Your role: Member, view only', { exact: true }),
   ).toBeVisible();
@@ -19,7 +19,7 @@ test('Settings reserves household name and Danger zone for Admin', async ({
   );
 
   await household.authenticate(page);
-  await page.goto(`/settings?householdId=${household.household.id}`);
+  await page.goto(`/households/${household.household.id}/manage`);
   await expect(
     page.getByText('Your role: Admin', { exact: true }),
   ).toBeVisible();
