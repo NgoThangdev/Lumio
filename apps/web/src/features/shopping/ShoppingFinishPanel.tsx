@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import type { CatalogOption } from '@/shared/api/types';
 import { localizedError, tr } from '@/shared/i18n';
 import { Notice } from '@/shared/ui/primitives';
@@ -38,6 +39,10 @@ export function ShoppingFinishPanel({
   onFinish: () => void;
   onConfirmLocation: () => void;
 }) {
+  const locationSelect = useRef<HTMLSelectElement>(null);
+  useEffect(() => {
+    if (requiredLocationItemId && !busy) locationSelect.current?.focus();
+  }, [requiredLocationItemId, busy]);
   if (trip.archivedAt) return null;
   const requiredLocationItemName = trip.entries.find(
     (entry) => entry.item.id === requiredLocationItemId,
@@ -86,6 +91,7 @@ export function ShoppingFinishPanel({
                     })
                   : tr('shopping:finishLocationLabelGeneric')}
                 <select
+                  ref={locationSelect}
                   value={retryLocationId}
                   onChange={(event) =>
                     onRetryLocationChange(event.target.value)
@@ -112,7 +118,7 @@ export function ShoppingFinishPanel({
         </section>
       )}
       {trip.status === 'RESTOCKED' && (
-        <div className="message success" role="status">
+        <div className="card muted">
           {tr('shopping:finished2')}{' '}
           {purchasedQuantityCount > 0 &&
             `${tr('shopping:quantityPurchasesAdded')} `}

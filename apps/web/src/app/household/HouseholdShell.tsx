@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
 import { useHousehold } from '@/shared/household/HouseholdContext';
 import { tr } from '@/shared/i18n';
@@ -21,6 +21,30 @@ export function HouseholdShell({ children }: { children: ReactNode }) {
     pathname.endsWith('/manage') ||
     pathname.includes('/manage/');
   const base = `/households/${household.id}`;
+  const navigation = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const nav = navigation.current;
+    if (!nav) return;
+    const root = document.documentElement;
+    const updateOffset = () => {
+      // The measured fixed bar already includes its safe-area padding.
+      const height =
+        getComputedStyle(nav).position === 'fixed'
+          ? Math.max(0, window.innerHeight - nav.getBoundingClientRect().top)
+          : 0;
+      root.style.setProperty('--snackbar-navigation-height', `${height}px`);
+    };
+    updateOffset();
+    const observer = new ResizeObserver(updateOffset);
+    observer.observe(nav);
+    window.addEventListener('resize', updateOffset);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', updateOffset);
+      root.style.removeProperty('--snackbar-navigation-height');
+    };
+  }, [home]);
 
   return (
     <>
@@ -80,6 +104,7 @@ export function HouseholdShell({ children }: { children: ReactNode }) {
         </div>
       )}
       <nav
+        ref={navigation}
         className={`workspace-nav${home ? ' home-nav' : ''}`}
         aria-label={tr('common:householdSectionsTitle')}
       >

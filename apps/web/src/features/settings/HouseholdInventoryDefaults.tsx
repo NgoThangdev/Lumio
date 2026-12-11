@@ -1,9 +1,15 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { api } from '@/shared/api/client';
+import {
+  api,
+  ApiError,
+  isMutationOutcomeUnknown,
+  OfflineBeforeSendError,
+} from '@/shared/api/client';
 import type { Household, TrackingMode } from '@/shared/api/types';
 import { localizedEnum, localizedError, tr } from '@/shared/i18n';
 import { Button, Card, Notice } from '@/shared/ui/primitives';
+import { useSnackbar } from '@/shared/ui/Snackbar';
 import {
   InventoryDefaultNumberFields,
   type InventoryDefaultNumbers,
@@ -20,6 +26,7 @@ export function HouseholdInventoryDefaults({
   household: Household;
 }) {
   const queryClient = useQueryClient();
+  const { notify } = useSnackbar();
   const key = ['household-inventory-defaults', household.id] as const;
   const query = useQuery({
     queryKey: key,
@@ -28,12 +35,10 @@ export function HouseholdInventoryDefaults({
   });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [notice, setNotice] = useState('');
   async function save(change: Partial<Defaults>) {
     if (busy || household.role !== 'ADMIN') return;
     setBusy(true);
     setError('');
-    setNotice('');
     try {
       const updated = await api<Defaults>(
         `/households/${household.id}/inventory-defaults`,
@@ -41,10 +46,30 @@ export function HouseholdInventoryDefaults({
         change,
       );
       queryClient.setQueryData(key, updated);
-      setNotice(tr('settings:inventoryDefaultsSaved'));
+      notify({
+        kind: 'success',
+        message: tr('settings:inventoryDefaultsSaved'),
+      });
       void queryClient.invalidateQueries({ queryKey: key });
     } catch (cause) {
-      setError(localizedError(cause));
+      if (isMutationOutcomeUnknown(cause)) {
+        setError(tr('settings:inventoryDefaultsSaveUncertain'));
+        void queryClient.invalidateQueries({ queryKey: key });
+      } else if (cause instanceof ApiError && cause.status === 400) {
+        setError(localizedError(cause));
+      } else {
+        notify({
+          kind: 'error',
+          message:
+            cause instanceof OfflineBeforeSendError
+              ? localizedError(cause)
+              : tr('settings:saveFailed'),
+          action: {
+            label: tr('common:retry'),
+            onClick: () => void save(change),
+          },
+        });
+      }
     } finally {
       setBusy(false);
     }
@@ -58,7 +83,6 @@ export function HouseholdInventoryDefaults({
         <Notice kind="error">{localizedError(query.error)}</Notice>
       )}
       {error && <Notice kind="error">{error}</Notice>}
-      {notice && <Notice kind="success">{notice}</Notice>}
       {query.data && (
         <>
           {household.role === 'ADMIN' ? (

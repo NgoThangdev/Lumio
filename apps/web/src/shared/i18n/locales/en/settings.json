@@ -83,6 +83,7 @@
   "sectionSaveUncertain": "The result is uncertain. Reload the category list before trying again.",
   "shoppingDefaultsRefreshWarning": "Defaults were saved, but current assessments could not refresh. Reload to check them.",
   "shoppingDefaultsSaveUncertain": "The save result is uncertain. Reload these defaults before trying again.",
+  "inventoryDefaultsSaveUncertain": "The save result is uncertain. Reload the inventory defaults before trying again.",
   "vietnamese": "Vietnamese",
   "mappingSaveFailed": "Mapping could not be saved.",
   "shoppingDefaultsSaveFailed": "Defaults could not be saved.",
@@ -180,5 +181,14 @@
   "catalogBack": "Back to Household",
   "catalogSaved": "Catalog updated.",
   "catalogMappingRejected": "Mapping was not saved: {{error}}",
-  "catalogName": "Name"
+  "catalogName": "Name",
+  "catalogCreated": "Added {{name}}",
+  "catalogRenamed": "Renamed {{name}}",
+  "catalogDeleted": "Deleted {{name}}",
+  "householdRenamed": "Renamed {{name}}",
+  "catalogInvalidName": "Enter a name of 1–80 characters.",
+  "catalogChangeFailed": "Could not save the catalog change. Try again.",
+  "saveFailed": "Could not save these settings. Try again.",
+  "invalidShoppingCycle": "Enter a whole number of days from 1 to 30.",
+  "invalidDefaultStore": "Enter a store name of up to 120 characters, or leave it blank."
 }

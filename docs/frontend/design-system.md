@@ -46,6 +46,47 @@ Below 700px, the main content uses a single-column layout and shared navigation 
 
 ## Adding a screen or component
 
+### Submit feedback
+
+`shared/ui/Snackbar.tsx` exports `SnackbarProvider` and `useSnackbar`. The provider
+is mounted once in `App`, above session routing, so notifications persist across
+navigation. Feature components can call
+`notify({ kind: 'success' | 'error', message, action?: { label, onClick } })`.
+Translate messages and action labels through i18n; keep messages short, name the
+item when available, and never show raw API codes. Use `common:retry` for a generic
+Retry action. The dismiss label is `common:snackbarClose` in English and Vietnamese.
+
+Only one snackbar is visible; a new notification replaces the current one.
+Success lasts 4.5 seconds, or 9 seconds with an action. Errors stay until dismissed
+or replaced. Activating an action dismisses that notification before invoking its
+callback. A close button dismisses persistent errors; errors may include an optional
+Retry action. Pointer hover or keyboard focus pauses the success timer and leaving
+or moving focus resumes the remaining time. A permanently mounted live region uses
+`role=status` with `aria-live=polite` for success and `role=alert` for errors. The
+component uses theme-aware status tokens in both light and dark themes, 44px
+controls, wrapping text, and animation only when reduced motion is off.
+
+The snackbar sits above the safe-area inset and fixed household navigation.
+`HouseholdShell` measures the navigation's occupied height (including safe-area
+padding) into `--snackbar-navigation-height`, updating on resize and clearing it
+on unmount. Without fixed navigation, only the safe-area inset and gap apply.
+The snackbar does not intercept clicks outside its own surface.
+
+Use snackbars for submit outcomes and non-field server/network errors. Keep field
+validation inline and scroll/focus the first invalid field. Use dialogs only for
+destructive confirmation. Keep persistent Notices/banners for ongoing state,
+including unknown mutation outcomes and pending household deletion. An unknown
+mutation outcome must remain visible inline so the user can check before retrying.
+The inventory quick-use Undo bar (`InventoryQuickUseStatus`) remains a separate
+component with its existing behavior and positioning.
+
+Wave 1 uses this feedback pattern for Add Item, Quick start bulk add, Shopping
+finish trip, catalog create/rename/delete, and settings saves (household name,
+inventory defaults, shopping defaults, and notification preferences). Quick start
+may retain its result card alongside the success snackbar. Keep catalog conflict
+messages, including category-in-use errors, understandable. The P2 inventory
+quick-use Undo bar is not a snackbar adoption target.
+
 Follow master prompt section 3 (friendly, calm, mobile-first, low information density) and the user-approved Home / Inventory / Item Detail references. The images guide presentation; they do not establish API support for depicted actions.
 
 1. Reuse tokens, primitives and the shared illustration mapping. Do not introduce another palette, card radius, font family or icon set per feature. Write colors, shadows and overlays as `var(--token)`, not hex or `rgba` literals; add a token only when it is used in two or more places or needs its own dark-mode value, and define it in both the light `:root` and `:root[data-theme='dark']` blocks unless one value fits both themes.

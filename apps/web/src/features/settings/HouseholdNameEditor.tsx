@@ -1,23 +1,28 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { api, MutationOutcomeUnknownError } from '@/shared/api/client';
+import {
+  api,
+  ApiError,
+  isMutationOutcomeUnknown,
+  OfflineBeforeSendError,
+} from '@/shared/api/client';
 import { keys } from '@/shared/api/keys';
 import type { Household } from '@/shared/api/types';
 import { localizedError, tr } from '@/shared/i18n';
 import { Button, Notice } from '@/shared/ui/primitives';
+import { useSnackbar } from '@/shared/ui/Snackbar';
 
 export function HouseholdNameEditor({ household }: { household: Household }) {
   const queryClient = useQueryClient();
+  const { notify } = useSnackbar();
   const [name, setName] = useState(household.name);
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
-  async function save() {
-    const next = name.trim();
+  async function save(value = name) {
+    const next = value.trim();
     if (busy || !next || next.length > 120 || next === household.name) return;
     setBusy(true);
-    setMessage('');
     setError('');
     try {
       const renamed = await api<{ id: string; name: string }>(
@@ -31,16 +36,30 @@ export function HouseholdNameEditor({ household }: { household: Household }) {
         ),
       );
       setName(renamed.name);
-      setMessage(tr('settings:householdNameSaved'));
+      notify({
+        kind: 'success',
+        message: tr('settings:householdRenamed', { name: renamed.name }),
+      });
       void queryClient.invalidateQueries({ queryKey: keys.households });
     } catch (cause) {
-      setError(
-        cause instanceof MutationOutcomeUnknownError
-          ? tr('settings:householdNameUncertain')
-          : localizedError(cause),
-      );
-      if (cause instanceof MutationOutcomeUnknownError)
+      if (isMutationOutcomeUnknown(cause)) {
+        setError(tr('settings:householdNameUncertain'));
         void queryClient.invalidateQueries({ queryKey: keys.households });
+      } else if (cause instanceof ApiError && cause.status === 400) {
+        setError(tr('settings:invalidHouseholdName'));
+      } else {
+        notify({
+          kind: 'error',
+          message:
+            cause instanceof OfflineBeforeSendError
+              ? localizedError(cause)
+              : tr('settings:saveFailed'),
+          action: {
+            label: tr('common:retry'),
+            onClick: () => void save(next),
+          },
+        });
+      }
     } finally {
       setBusy(false);
     }
@@ -56,11 +75,9 @@ export function HouseholdNameEditor({ household }: { household: Household }) {
           disabled={busy}
           onChange={(event) => {
             setName(event.target.value);
-            setMessage('');
           }}
         />
       </label>
-      {message && <Notice kind="success">{message}</Notice>}
       {error && <Notice kind="error">{error}</Notice>}
       <Button
         disabled={busy || !name.trim() || name.trim() === household.name}

@@ -14,6 +14,7 @@ import {
 } from '@/shared/shoppingSections';
 import { localizedEnum, localizedError, tr } from '@/shared/i18n';
 import { Notice } from '@/shared/ui/primitives';
+import { useSnackbar } from '@/shared/ui/Snackbar';
 import { DefaultRow, type DefaultChange } from './CategoryDefaultsEditor';
 
 export type CatalogCategory = CategoryOption & {
@@ -32,9 +33,9 @@ export function CategorySettingsPanel({
   setBusy: (id: string) => void;
 }) {
   const queryClient = useQueryClient();
+  const { notify } = useSnackbar();
   const categoryKey = keys.catalog(household.id, 'categories');
   const [error, setError] = useState('');
-  const [notice, setNotice] = useState('');
 
   async function save(
     change: DefaultChange | { shoppingSection: CategoryShoppingSection | null },
@@ -43,7 +44,6 @@ export function CategorySettingsPanel({
     const section = 'shoppingSection' in change;
     setBusy(category.id);
     setError('');
-    setNotice('');
     try {
       const saved = await api<CatalogCategory>(
         `/households/${household.id}/categories/${category.id}${section ? '' : '/inventory-defaults'}`,
@@ -55,14 +55,15 @@ export function CategorySettingsPanel({
           entry.id === saved.id ? { ...entry, ...saved } : entry,
         ),
       );
-      setNotice(
-        section
+      notify({
+        kind: 'success',
+        message: section
           ? tr('settings:nowAppearsUnder', {
               name: saved.name,
               section: localizedEnum(saved.shoppingSection ?? 'OTHER'),
             })
           : tr('settings:inventoryDefaultSaved', { name: saved.name }),
-      );
+      });
       const refreshes = await Promise.allSettled([
         queryClient.invalidateQueries(
           { queryKey: categoryKey, exact: true, refetchType: 'all' },
@@ -81,22 +82,45 @@ export function CategorySettingsPanel({
           : []),
       ]);
       if (refreshes.some((result) => result.status === 'rejected'))
-        setError(tr('settings:catalogSavedRefreshWarning'));
+        notify({
+          kind: 'error',
+          message: tr('settings:catalogSavedRefreshWarning'),
+        });
     } catch (cause) {
-      setError(
+      const message =
         cause instanceof OfflineBeforeSendError
           ? localizedError(cause)
           : isMutationOutcomeUnknown(cause)
             ? tr('settings:catalogChangeResult')
             : section
               ? tr('settings:catalogMappingRejected', {
-                  error: localizedError(cause),
+                  error:
+                    cause instanceof ApiError && cause.status === 400
+                      ? localizedError(cause)
+                      : tr('settings:saveFailed'),
                 })
               : tr('settings:inventoryDefaultRejected', {
                   name: category.name,
-                  error: localizedError(cause),
-                }),
-      );
+                  error:
+                    cause instanceof ApiError && cause.status === 400
+                      ? localizedError(cause)
+                      : tr('settings:saveFailed'),
+                });
+      if (
+        isMutationOutcomeUnknown(cause) ||
+        (cause instanceof ApiError && cause.status === 400)
+      ) {
+        setError(message);
+      } else {
+        notify({
+          kind: 'error',
+          message,
+          action: {
+            label: tr('common:retry'),
+            onClick: () => void save(change),
+          },
+        });
+      }
       if (isMutationOutcomeUnknown(cause))
         void queryClient.invalidateQueries({ queryKey: categoryKey });
       if (cause instanceof ApiError) {
@@ -112,7 +136,6 @@ export function CategorySettingsPanel({
 
   return (
     <div className="field-stack">
-      {notice && <Notice kind="success">{notice}</Notice>}
       {error && <Notice kind="error">{error}</Notice>}
       <label>
         {tr('settings:shoppingSections')}

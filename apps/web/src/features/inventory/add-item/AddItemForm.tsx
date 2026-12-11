@@ -1,8 +1,5 @@
 import type { Household, TrackingMode } from '@/shared/api/types';
-import {
-  isMutationOutcomeUnknown,
-  OfflineBeforeSendError,
-} from '@/shared/api/client';
+import { isMutationOutcomeUnknown } from '@/shared/api/client';
 import { Button, Card, Notice } from '@/shared/ui/primitives';
 import { localizedError, tr } from '@/shared/i18n';
 import { AddItemCatalogFields } from './AddItemCatalogFields';
@@ -37,14 +34,8 @@ export function AddItemForm({
       <p className="eyebrow">{tr('inventory:makeLittleRoom')}</p>
       <h2 id="add-item-heading">{tr('inventory:addSomethingHome')}</h2>
       <p className="muted">{tr('inventory:choosePlaceStarting')}</p>
-      {form.create.isError && (
-        <Notice kind="error">
-          {form.create.error instanceof OfflineBeforeSendError
-            ? localizedError(form.create.error)
-            : isMutationOutcomeUnknown(form.create.error)
-              ? `The item request outcome is unknown. It may already have been saved. Check Inventory or Item Detail activity before choosing to retry. ${localizedError(form.create.error)}`
-              : `Item creation was rejected. The form is still available. ${localizedError(form.create.error)}`}
-        </Notice>
+      {form.create.isError && isMutationOutcomeUnknown(form.create.error) && (
+        <Notice kind="error">{tr('inventory:addItemOutcomeUnknown')}</Notice>
       )}
       {form.householdDefaults.isError && (
         <Notice kind="error">

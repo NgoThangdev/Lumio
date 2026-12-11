@@ -1,0 +1,79 @@
+.snackbar {
+  position: fixed;
+  z-index: 110;
+  inset-inline: 12px;
+  bottom: calc(
+    max(
+        env(safe-area-inset-bottom, 0px),
+        var(--snackbar-navigation-height, 0px)
+      ) +
+      12px
+  );
+  width: fit-content;
+  max-width: min(600px, calc(100% - 24px));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.snackbar--visible {
+  padding: 8px 12px;
+  border: 1px solid;
+  border-radius: 17px;
+  box-shadow: var(--shadow);
+  pointer-events: auto;
+}
+
+.snackbar--success {
+  color: var(--status-success-fg);
+  background: var(--status-success-bg);
+  border-color: var(--status-success-border);
+}
+
+.snackbar--error {
+  color: var(--status-error-fg);
+  background: var(--status-error-bg);
+  border-color: var(--status-error-border);
+}
+
+.snackbar__message {
+  flex: 1 1 160px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.snackbar__button {
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 17px;
+  font: inherit;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .snackbar--visible {
+    animation: snackbar-enter 160ms ease-out;
+  }
+}
+
+@keyframes snackbar-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
