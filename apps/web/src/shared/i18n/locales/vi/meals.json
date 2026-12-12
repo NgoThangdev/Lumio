@@ -201,5 +201,7 @@
   "shortageSummary": "Thiếu {{shortage}} {{unit}} (cần {{required}}, có {{available}})",
   "cookThisDish": "Nấu món này",
   "saveBeforeCooking": "Lưu món ăn trước khi nấu",
+  "cookShort": "Nấu",
+  "deleteShort": "Xóa",
   "cookProgress": "Đã nấu {{cooked}}/{{total}} món"
 }

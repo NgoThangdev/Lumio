@@ -6,6 +6,7 @@ import { keys } from '@/shared/api/keys';
 import { useHousehold } from '@/shared/household/HouseholdContext';
 import { tr } from '@/shared/i18n';
 import { Button, Card, Notice } from '@/shared/ui/primitives';
+import { ControlIcon } from '@/shared/ui/ControlIcon';
 import { Doodle } from '@/shared/ui/Doodle';
 import { useSnackbar } from '@/shared/ui/Snackbar';
 import { recipesApi, type RecipeDetail } from './recipesApi';
@@ -388,28 +389,48 @@ function RecipeForm({
             {tr('meals:addIngredient')}
           </Button>
           {archived && <p role="alert">{tr('meals:removeArchivedHint')}</p>}
-          <div className="recipe-actions">
+          <Button
+            className="recipe-save"
+            type="submit"
+            disabled={
+              archived || pickerOpen || inventory.isPending || inventory.isError
+            }
+          >
+            {tr('meals:saveRecipe')}
+          </Button>
+        </fieldset>
+      </form>
+      {recipe && (
+        <div className="recipe-secondary">
+          <div className="recipe-secondary-row">
             <Button
-              type="submit"
+              type="button"
+              variant="secondary"
+              aria-label={tr('meals:cookThisDish')}
               disabled={
-                archived ||
-                pickerOpen ||
-                inventory.isPending ||
-                inventory.isError
+                dirty || busy || pickerOpen || confirmArchive || planUncertain
               }
+              aria-describedby={dirty ? 'recipe-save-before-cook' : undefined}
+              onClick={() => setPlanning(true)}
             >
-              {tr('meals:saveRecipe')}
+              <ControlIcon name="meal" />
+              {tr('meals:cookShort')}
             </Button>
-            {recipe && (
-              <Button
-                type="button"
-                variant="secondary"
-                onClick={() => setConfirmArchive(true)}
-              >
-                {tr('meals:archiveRecipe')}
-              </Button>
-            )}
+            <Button
+              type="button"
+              variant="secondary"
+              className="recipe-delete"
+              aria-label={tr('meals:archiveRecipe')}
+              disabled={busy}
+              onClick={() => setConfirmArchive(true)}
+            >
+              <ControlIcon name="trash" />
+              {tr('meals:deleteShort')}
+            </Button>
           </div>
+          {dirty && (
+            <p id="recipe-save-before-cook">{tr('meals:saveBeforeCooking')}</p>
+          )}
           {confirmArchive && (
             <div
               className="recipe-confirm"
@@ -420,6 +441,7 @@ function RecipeForm({
               <div className="recipe-actions">
                 <Button
                   type="button"
+                  disabled={busy}
                   onClick={() => {
                     setErrors({});
                     archive.mutate();
@@ -430,29 +452,13 @@ function RecipeForm({
                 <Button
                   type="button"
                   variant="secondary"
+                  disabled={busy}
                   onClick={() => setConfirmArchive(false)}
                 >
                   {tr('meals:cancel')}
                 </Button>
               </div>
             </div>
-          )}
-        </fieldset>
-      </form>
-      {recipe && (
-        <div className="recipe-actions">
-          <Button
-            type="button"
-            disabled={
-              dirty || busy || pickerOpen || confirmArchive || planUncertain
-            }
-            aria-describedby={dirty ? 'recipe-save-before-cook' : undefined}
-            onClick={() => setPlanning(true)}
-          >
-            {tr('meals:cookThisDish')}
-          </Button>
-          {dirty && (
-            <p id="recipe-save-before-cook">{tr('meals:saveBeforeCooking')}</p>
           )}
         </div>
       )}

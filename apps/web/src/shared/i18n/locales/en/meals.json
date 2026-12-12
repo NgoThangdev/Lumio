@@ -201,5 +201,7 @@
   "shortageSummary": "Short {{shortage}} {{unit}} (need {{required}}, have {{available}})",
   "cookThisDish": "Cook this dish",
   "saveBeforeCooking": "Save the recipe before cooking",
+  "cookShort": "Cook",
+  "deleteShort": "Delete",
   "cookProgress": "Cooked {{cooked}} of {{total}} dishes"
 }

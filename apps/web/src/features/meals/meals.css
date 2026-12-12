@@ -314,3 +314,30 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+.recipe-editor .recipe-save {
+  width: 100%;
+  margin-top: 12px;
+}
+.recipe-secondary {
+  margin-top: 12px;
+}
+.recipe-secondary-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.recipe-secondary-row button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.recipe-secondary-row .recipe-delete:not(:disabled) {
+  color: var(--status-error-fg);
+  border-color: var(--status-error-fg);
+}
+.recipe-secondary .recipe-confirm {
+  margin-top: 12px;
+}

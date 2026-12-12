@@ -8,6 +8,7 @@ import searchUrl from '../assets/illustrations/controls/search.svg?url';
 import logoutUrl from '../assets/illustrations/controls/logout.svg?url';
 import arrowDownUrl from '../assets/illustrations/controls/arrowdown.svg?url';
 import arrowUpUrl from '../assets/illustrations/controls/arrowup.svg?url';
+import trashUrl from '../assets/illustrations/controls/trash.svg?url';
 import addUserUrl from '../assets/illustrations/controls/adduser.svg?url';
 
 const controlUrls = {
@@ -22,6 +23,7 @@ const controlUrls = {
   arrowdown: arrowDownUrl,
   arrowup: arrowUpUrl,
   adduser: addUserUrl,
+  trash: trashUrl,
 } as const;
 
 type ControlIconName = keyof typeof controlUrls;
