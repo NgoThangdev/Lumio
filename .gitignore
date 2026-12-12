@@ -5,7 +5,8 @@ dist/
 .env.*
 !.env.example
 .neon
-.orca/tasks/
+.orca/
+CLAUDE.local.md
 test-results/
 playwright-report/
 blob-report/

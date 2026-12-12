@@ -473,6 +473,23 @@ export type EnumStockLevelWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumStockLevelFilter<$PrismaModel>
 }
 
+export type EnumMealStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.MealStatus | Prisma.EnumMealStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MealStatus[] | Prisma.ListEnumMealStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MealStatus[] | Prisma.ListEnumMealStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMealStatusFilter<$PrismaModel> | $Enums.MealStatus
+}
+
+export type EnumMealStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MealStatus | Prisma.EnumMealStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MealStatus[] | Prisma.ListEnumMealStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MealStatus[] | Prisma.ListEnumMealStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMealStatusWithAggregatesFilter<$PrismaModel> | $Enums.MealStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMealStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMealStatusFilter<$PrismaModel>
+}
+
 export type JsonNullableFilter<$PrismaModel = never> =
 | Prisma.PatchUndefined<
     Prisma.Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
@@ -1069,6 +1086,23 @@ export type NestedEnumStockLevelWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumStockLevelFilter<$PrismaModel>
   _max?: Prisma.NestedEnumStockLevelFilter<$PrismaModel>
+}
+
+export type NestedEnumMealStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.MealStatus | Prisma.EnumMealStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MealStatus[] | Prisma.ListEnumMealStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MealStatus[] | Prisma.ListEnumMealStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMealStatusFilter<$PrismaModel> | $Enums.MealStatus
+}
+
+export type NestedEnumMealStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MealStatus | Prisma.EnumMealStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MealStatus[] | Prisma.ListEnumMealStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MealStatus[] | Prisma.ListEnumMealStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMealStatusWithAggregatesFilter<$PrismaModel> | $Enums.MealStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMealStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMealStatusFilter<$PrismaModel>
 }
 
 export type NestedJsonNullableFilter<$PrismaModel = never> =

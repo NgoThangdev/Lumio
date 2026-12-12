@@ -1,6 +1,8 @@
 import { Prisma } from '../generated/prisma/browser.js';
 import {
   effectiveExpiryDate,
+  isBatchUsableOn,
+  usableQuantityOn,
   planAutomaticOpen,
   planOpenTransfer,
   planUse,
@@ -36,6 +38,24 @@ function allocationStrings(
 }
 
 describe('planUse', () => {
+  it('sums positive usable batches through the expiry boundary', () => {
+    const batches = [
+      batch('boundary', '2', '2026-10-09'),
+      batch('undated', '3', null),
+      batch('expired', '8', '2026-10-08'),
+      batch('zero', '0', null),
+      batch('negative', '-1', null),
+      {
+        ...batch('opened', '4', '2026-10-20'),
+        openedUseByDate: new Date('2026-10-08T00:00:00Z'),
+      },
+    ];
+    expect(
+      batches.map((value) => isBatchUsableOn(value, '2026-10-09')),
+    ).toEqual([true, true, false, false, false, false]);
+    expect(usableQuantityOn(batches, '2026-10-09').toFixed()).toBe('5');
+  });
+
   it('allocates FEFO across batches without changing the input', () => {
     const batches = [
       batch('later', '8', '2026-10-20'),

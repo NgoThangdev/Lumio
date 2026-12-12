@@ -1,4 +1,5 @@
 {
+  "forMeal": "Cho bữa {{date}}",
   "finishRequiresLocation": "Chọn nơi cất {{name}} để hoàn tất. Chưa có hàng nào được thêm vào kho.",
   "finishRequiresLocationGeneric": "Chọn nơi cất hàng vừa mua để hoàn tất. Chưa có hàng nào được thêm vào kho.",
   "finishLocationLabel": "Nơi cất {{name}}",

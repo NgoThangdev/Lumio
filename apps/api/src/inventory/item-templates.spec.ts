@@ -1,3 +1,4 @@
+import { ILLUSTRATION_KEY_PATTERN } from './illustration-key.js';
 import { readFileSync } from 'node:fs';
 import { DEFAULT_CATALOG } from '../households/default-catalog.js';
 import { ItemTemplatesController } from './inventory.controller.js';
@@ -111,6 +112,8 @@ describe('quick-start template data', () => {
             ? { start: 'FULL', lowAtLevel: values[0], buyAtLevel: values[1] }
             : { backupCount: Number(values[0]) };
       expect(ITEM_TEMPLATES[key as keyof typeof ITEM_TEMPLATES]).toEqual({
+        illustrationKey:
+          ITEM_TEMPLATES[key as keyof typeof ITEM_TEMPLATES].illustrationKey,
         name: { vi: viName, en: enName },
         unit: { vi: viUnit, en: enUnit },
         categoryCode,
@@ -143,6 +146,7 @@ describe('item template list', () => {
           expect(items[index]).toMatchObject({
             key: `T${index + 1}`,
             name: template.name[locale],
+            illustrationKey: template.illustrationKey,
             primaryUnit: template.unit[locale],
             categoryId: `home-${template.categoryCode}`,
             locationId: `home-${template.locationCode}`,
@@ -235,4 +239,51 @@ describe('item template list', () => {
     });
     expect(tx.category.findMany).not.toHaveBeenCalled();
   });
+});
+
+it('assigns the approved illustration keys to all 30 templates', () => {
+  const expected = {
+    T1: 'egg-carton',
+    T2: 'milk',
+    T3: 'yogurt',
+    T4: 'pork',
+    T5: 'rice',
+    T6: 'instant-noodles',
+    T7: 'water',
+    T8: 'toilet-paper',
+    T9: 'tissues',
+    T10: 'garbage-bag',
+    T11: null,
+    T12: 'cooking-oil',
+    T13: null,
+    T14: 'sugar',
+    T15: null,
+    T16: null,
+    T17: 'shampoo',
+    T18: 'body-wash',
+    T19: 'soap',
+    T20: 'detergent',
+    T21: null,
+    T22: 'washing-dishes',
+    T23: null,
+    T24: 'salt',
+    T25: 'pepper',
+    T26: 'toothpaste',
+    T27: 'toothbrush',
+    T28: null,
+    T29: null,
+    T30: 'detergent',
+  };
+  expect(
+    Object.fromEntries(
+      Object.entries(ITEM_TEMPLATES).map(([key, template]) => [
+        key,
+        template.illustrationKey,
+      ]),
+    ),
+  ).toEqual(expected);
+  for (const template of Object.values(ITEM_TEMPLATES)) {
+    if (template.illustrationKey !== null)
+      expect(template.illustrationKey).toMatch(ILLUSTRATION_KEY_PATTERN);
+  }
 });

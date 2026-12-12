@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
-import { api } from '@/shared/api/client';
+import { useSnackbar } from '@/shared/ui/Snackbar';
+import { api, isMutationOutcomeUnknown } from '@/shared/api/client';
 import { keys } from '@/shared/api/keys';
 import type {
   CatalogOption,
@@ -12,7 +13,7 @@ import type {
   StockLevel,
   TrackingMode,
 } from '@/shared/api/types';
-import { tr } from '@/shared/i18n';
+import { localizedError, tr } from '@/shared/i18n';
 
 export type QuickPurchaseSeed = { name: string; quantity: string };
 
@@ -24,6 +25,7 @@ export function useAddItemForm({
   quickPurchaseSeed?: QuickPurchaseSeed;
 }) {
   const navigate = useNavigate();
+  const { notify } = useSnackbar();
   const queryClient = useQueryClient();
   const [name, setName] = useState(quickPurchaseSeed?.name ?? '');
   const [manualUnit, setManualUnit] = useState<string | null>(null);
@@ -112,6 +114,11 @@ export function useAddItemForm({
           : {}),
       });
     },
+    onError: (error) => {
+      if (!isMutationOutcomeUnknown(error)) {
+        notify({ kind: 'error', message: localizedError(error) });
+      }
+    },
     onSuccess: async (created) => {
       const refreshes = await Promise.allSettled([
         queryClient.invalidateQueries(
@@ -157,9 +164,11 @@ export function useAddItemForm({
       )
         ? tr('inventory:itemCreatedRefreshWarning')
         : '';
-      void navigate(`${base}/inventory/${created.id}`, {
-        state: { notice: `Item created.${refreshWarning}` },
+      notify({
+        kind: 'success',
+        message: `${tr('inventory:itemAdded', { name: created.name })}${refreshWarning ? ` ${refreshWarning}` : ''}`,
       });
+      void navigate(`${base}/inventory/${created.id}`);
     },
   });
   const quickQuantityValid =

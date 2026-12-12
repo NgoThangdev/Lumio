@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { useHousehold } from '@/shared/household/HouseholdContext';
 import { isMutationOutcomeUnknown } from '@/shared/api/client';
 import { localizedError, tr } from '@/shared/i18n';
+import { useSnackbar } from '@/shared/ui/Snackbar';
 import { Button, Card, Notice } from '@/shared/ui/primitives';
 import {
   useItemTemplates,
@@ -23,6 +24,7 @@ export function QuickStartScreen() {
 }
 function QuickStartForm({ householdId }: { householdId: string }) {
   const { i18n } = useTranslation();
+  const { notify } = useSnackbar();
   const locale = (i18n.resolvedLanguage ?? i18n.language).startsWith('vi')
     ? 'vi'
     : 'en';
@@ -139,9 +141,23 @@ function QuickStartForm({ householdId }: { householdId: string }) {
             },
             {
               onSuccess: (value) => {
+                notify({
+                  kind: 'success',
+                  message: tr('inventory:quickAdded', {
+                    count: value.created.length,
+                  }),
+                });
                 setResult(value);
                 setSelections(new Map());
                 setDrafts(new Map());
+              },
+              onError: (error) => {
+                if (!isMutationOutcomeUnknown(error)) {
+                  notify({
+                    kind: 'error',
+                    message: localizedError(error),
+                  });
+                }
               },
               onSettled: () => {
                 sending.current = false;
@@ -209,16 +225,10 @@ function QuickStartForm({ householdId }: { householdId: string }) {
             ))}
         </fieldset>
         <div className="quick-start-footer">
-          {create.isError && (
+          {create.isError && isMutationOutcomeUnknown(create.error) && (
             <Notice kind="error">
-              {isMutationOutcomeUnknown(create.error) ? (
-                <>
-                  {tr('inventory:quickUnknown')}{' '}
-                  <Link to={base}>{tr('inventory:quickCheck')}</Link>
-                </>
-              ) : (
-                localizedError(create.error)
-              )}
+              {tr('inventory:quickUnknown')}{' '}
+              <Link to={base}>{tr('inventory:quickCheck')}</Link>
             </Notice>
           )}
           {missing > 0 && (

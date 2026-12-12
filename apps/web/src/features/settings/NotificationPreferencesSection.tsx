@@ -3,13 +3,14 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ApiError,
   api,
-  MutationOutcomeUnknownError,
+  isMutationOutcomeUnknown,
   OfflineBeforeSendError,
 } from '@/shared/api/client';
 import { keys } from '@/shared/api/keys';
 import type { NotificationPreferences, User } from '@/shared/api/types';
 import { localizedError, tr } from '@/shared/i18n';
 import { Button, Card, Notice } from '@/shared/ui/primitives';
+import { useSnackbar } from '@/shared/ui/Snackbar';
 
 const categories = [
   [
@@ -40,6 +41,10 @@ const categories = [
 ] as const;
 
 type PreferenceKey = (typeof categories)[number][0];
+type PreferenceBody = Pick<
+  NotificationPreferences,
+  PreferenceKey | 'digestTime' | 'quietHours'
+>;
 
 const SUGGESTED_QUIET_HOURS_DRAFT = { start: '22:00', end: '07:00' } as const;
 const createQuietHoursDraft = (
@@ -49,6 +54,7 @@ const createQuietHoursDraft = (
 
 export function NotificationPreferencesSection({ user }: { user: User }) {
   const queryClient = useQueryClient();
+  const { notify } = useSnackbar();
   const preferenceKey = keys.notificationPreferences(user.id);
   const preferences = useQuery({
     queryKey: preferenceKey,
@@ -69,8 +75,7 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
     quietHoursDraftState ?? createQuietHoursDraft(form?.quietHours ?? null);
   const quietStartInput = useRef<HTMLInputElement>(null);
   const quietEndInput = useRef<HTMLInputElement>(null);
-  const [saved, setSaved] = useState(false);
-  const [refreshWarning, setRefreshWarning] = useState('');
+  const [error, setError] = useState('');
   const save = useMutation({
     mutationFn: (
       body: Pick<NotificationPreferences, PreferenceKey> & {
@@ -88,15 +93,17 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
       setDraft(null);
       setQuietHoursEnabledDraft(null);
       setQuietHoursDraftState(null);
-      setSaved(true);
+      notify({
+        kind: 'success',
+        message: tr('notifications:notificationPreferencesSaved'),
+      });
     },
   });
 
-  async function submit() {
+  async function submit(retryBody?: PreferenceBody) {
     if (!form || save.isPending) return;
-    setSaved(false);
-    setRefreshWarning('');
-    const body = {
+    setError('');
+    const body = retryBody ?? {
       expiryAlertsEnabled: form.expiryAlertsEnabled,
       lowStockAlertsEnabled: form.lowStockAlertsEnabled,
       shoppingRemindersEnabled: form.shoppingRemindersEnabled,
@@ -120,14 +127,33 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
         .then(() => true)
         .catch(() => false);
       if (!refreshed)
-        setRefreshWarning(tr('notifications:preferencesSavedRefreshWarning'));
+        notify({
+          kind: 'error',
+          message: tr('notifications:preferencesSavedRefreshWarning'),
+        });
       else {
         setDraft(null);
         setQuietHoursEnabledDraft(null);
         setQuietHoursDraftState(null);
       }
-    } catch {
-      // The mutation error below distinguishes rejection, pre-send offline, and uncertain outcome.
+    } catch (cause) {
+      if (isMutationOutcomeUnknown(cause)) {
+        setError(tr('notifications:saveResultUncertain'));
+      } else if (cause instanceof ApiError && cause.status === 400) {
+        setError(localizedError(cause));
+      } else {
+        notify({
+          kind: 'error',
+          message:
+            cause instanceof OfflineBeforeSendError
+              ? localizedError(cause)
+              : tr('settings:saveFailed'),
+          action: {
+            label: tr('common:retry'),
+            onClick: () => void submit(body),
+          },
+        });
+      }
     }
   }
 
@@ -157,29 +183,7 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
           </Button>
         </>
       )}
-      {saved && (
-        <Notice kind="success">
-          {tr('notifications:notificationPreferencesSaved')}
-        </Notice>
-      )}
-      {refreshWarning && <Notice kind="error">{refreshWarning}</Notice>}
-      {save.isError && (
-        <Notice kind="error">
-          {save.error instanceof OfflineBeforeSendError
-            ? localizedError(save.error)
-            : save.error instanceof MutationOutcomeUnknownError
-              ? tr('notifications:saveResultUncertain')
-              : save.error instanceof ApiError &&
-                  save.error.status === 400 &&
-                  save.error.code === 'INVALID_DIGEST_TIME'
-                ? tr('notifications:digestTimeSaved', {
-                    error: localizedError(save.error),
-                  })
-                : tr('settings:preferencesSaved', {
-                    error: localizedError(save.error),
-                  })}
-        </Notice>
-      )}
+      {error && <Notice kind="error">{error}</Notice>}
       {form && (
         <Card>
           <p className="eyebrow">{tr('settings:accountAcrossHouseholds')}</p>
@@ -204,7 +208,6 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
                 checked={form[key]}
                 disabled={save.isPending}
                 onChange={(event) => {
-                  setSaved(false);
                   setDraft((current) => ({
                     ...(current ?? form),
                     [key]: event.target.checked,
@@ -222,7 +225,6 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
                 required
                 disabled={save.isPending}
                 onChange={(event) => {
-                  setSaved(false);
                   setDraft((current) => ({
                     ...(current ?? form),
                     digestTime: event.target.value,
@@ -244,7 +246,6 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
                 checked={quietHoursEnabled}
                 disabled={save.isPending}
                 onChange={(event) => {
-                  setSaved(false);
                   setQuietHoursEnabledDraft(event.target.checked);
                   if (event.target.checked)
                     setQuietHoursDraftState(
@@ -263,7 +264,6 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
                     value={quietHoursDraft.start}
                     disabled={save.isPending}
                     onChange={(event) => {
-                      setSaved(false);
                       setQuietHoursDraftState((current) => ({
                         ...(current ?? quietHoursDraft),
                         start: event.target.value,
@@ -279,7 +279,6 @@ export function NotificationPreferencesSection({ user }: { user: User }) {
                     value={quietHoursDraft.end}
                     disabled={save.isPending}
                     onChange={(event) => {
-                      setSaved(false);
                       setQuietHoursDraftState((current) => ({
                         ...(current ?? quietHoursDraft),
                         end: event.target.value,

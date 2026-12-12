@@ -1,4 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
+import { useSnackbar } from '@/shared/ui/Snackbar';
 import { keys } from '@/shared/api/keys';
 import { tr } from '@/shared/i18n';
 import type { Trip } from './shoppingTypes';
@@ -13,7 +14,6 @@ export function useShoppingFinishActions({
   setRetryLocationId,
   run,
   updateTrip,
-  setNotice,
 }: {
   householdId: string;
   base: string;
@@ -22,22 +22,25 @@ export function useShoppingFinishActions({
   retryLocationId: string;
   setRequiredLocationItemId: (value: string) => void;
   setRetryLocationId: (value: string) => void;
-  run: (work: () => Promise<void>) => Promise<void>;
+  run: (work: () => Promise<void>, feedback?: 'finish') => Promise<void>;
   updateTrip: (path: string, method: string, body?: object) => Promise<void>;
-  setNotice: (message: string) => void;
 }) {
   const queryClient = useQueryClient();
+  const { notify } = useSnackbar();
 
   function finish() {
     if (!trip) return;
     void run(async () => {
       await updateTrip(`${base}/${trip.id}/finish`, 'POST');
-      setNotice(tr('shopping:shoppingFinishedNotice'));
+      notify({
+        kind: 'success',
+        message: tr('shopping:shoppingFinishedNotice'),
+      });
       await queryClient.invalidateQueries({
         queryKey: keys.household(householdId),
         refetchType: 'all',
       });
-    });
+    }, 'finish');
   }
 
   function confirmLocation() {
@@ -59,12 +62,15 @@ export function useShoppingFinishActions({
       await updateTrip(`${base}/${trip.id}/finish`, 'POST');
       setRequiredLocationItemId('');
       setRetryLocationId('');
-      setNotice(tr('shopping:shoppingFinishedNotice'));
+      notify({
+        kind: 'success',
+        message: tr('shopping:shoppingFinishedNotice'),
+      });
       await queryClient.invalidateQueries({
         queryKey: keys.household(householdId),
         refetchType: 'all',
       });
-    });
+    }, 'finish');
   }
 
   return { finish, confirmLocation };

@@ -217,6 +217,13 @@ export class HouseholdPurgeService {
       where: { item: { householdId } },
     });
     await tx.stockBatch.deleteMany({ where: { item: { householdId } } });
+    await tx.mealDish.deleteMany({ where: { meal: { householdId } } });
+    await tx.mealCook.deleteMany({ where: { meal: { householdId } } });
+    await tx.meal.deleteMany({ where: { householdId } });
+    await tx.recipeIngredient.deleteMany({
+      where: { recipe: { householdId } },
+    });
+    await tx.recipe.deleteMany({ where: { householdId } });
     await tx.inventoryItem.deleteMany({ where: { householdId } });
     await tx.shoppingTrip.deleteMany({ where: { householdId } });
     await tx.category.deleteMany({ where: { householdId } });

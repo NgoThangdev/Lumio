@@ -153,6 +153,7 @@
   "sectionSaveUncertain": "Chưa xác định được kết quả. Hãy tải lại danh sách danh mục trước khi thử lại.",
   "shoppingDefaultsRefreshWarning": "Đã lưu tùy chọn mặc định nhưng không thể làm mới đánh giá hiện tại. Hãy tải lại để kiểm tra.",
   "shoppingDefaultsSaveUncertain": "Chưa xác định được kết quả lưu. Hãy tải lại các tùy chọn mặc định trước khi thử lại.",
+  "inventoryDefaultsSaveUncertain": "Chưa xác định được kết quả lưu. Hãy tải lại mặc định kho trước khi thử lại.",
   "vietnamese": "Tiếng Việt",
   "mappingSaveFailed": "Không thể lưu cách phân nhóm.",
   "shoppingDefaultsSaveFailed": "Không thể lưu tùy chọn mặc định.",
@@ -180,5 +181,14 @@
   "catalogBack": "Quay lại hộ gia đình",
   "catalogSaved": "Đã cập nhật danh sách.",
   "catalogMappingRejected": "Chưa lưu phân nhóm: {{error}}",
-  "catalogName": "Tên"
+  "catalogName": "Tên",
+  "catalogCreated": "Đã thêm {{name}}",
+  "catalogRenamed": "Đã đổi tên thành {{name}}",
+  "catalogDeleted": "Đã xóa {{name}}",
+  "householdRenamed": "Đã đổi tên thành {{name}}",
+  "catalogInvalidName": "Nhập tên từ 1–80 ký tự.",
+  "catalogChangeFailed": "Không thể lưu thay đổi danh mục. Hãy thử lại.",
+  "saveFailed": "Không thể lưu cài đặt. Hãy thử lại.",
+  "invalidShoppingCycle": "Nhập số ngày nguyên từ 1 đến 30.",
+  "invalidDefaultStore": "Nhập tên cửa hàng tối đa 120 ký tự hoặc để trống."
 }

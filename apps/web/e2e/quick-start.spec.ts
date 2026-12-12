@@ -47,6 +47,9 @@ test('a member starts an empty inventory with three tracking modes', async ({
   await expect(
     page.getByRole('heading', { name: 'Added 3 items', exact: true }),
   ).toBeVisible();
+  await expect(
+    page.getByRole('status').filter({ hasText: 'Added 3 items' }),
+  ).toBeVisible();
   expect(requests).toHaveLength(1);
   const body = requests[0] as {
     locale: string;

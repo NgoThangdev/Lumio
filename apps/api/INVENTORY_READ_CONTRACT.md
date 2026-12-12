@@ -2,9 +2,11 @@
 
 All routes require the existing session cookie and scope data to the URL household. The server supplies stock status and reasons from the existing stock-intelligence assessment; the web app should display them rather than recalculate them.
 
+`illustrationKey` is `string | null`. `null` means the FE guesses the icon from the item name. The FE owns the icon set and falls back when a key has no matching asset. The API validates format only, not a closed list: non-null values must match `^[a-z0-9-]{1,64}$` exactly. Wrong types, empty strings, uppercase letters, whitespace, and values longer than 64 characters return `400 INVALID_ILLUSTRATION_KEY` on item writes. The write endpoints are `POST /api/households/:householdId/items` and `PATCH /api/households/:householdId/items/:itemId`; reads return the stored value.
+
 ## Inventory
 
-`GET /api/households/:householdId/items` **without query parameters** retains its existing array response. Item objects expose `preferredRestockLocationId` and `preferredRestockLocation: { id, name } | null`; these describe the default for future stock writes, not the placement of existing batches. Supplying any supported query parameter opts into `{ items, groups? }`. Each `items[]` entry contains `{ item, assessment }`, with one household-wide assessment per item. Parameters are independent and combined with AND:
+`GET /api/households/:householdId/items` **without query parameters** retains its existing array response. Item objects include `illustrationKey: string | null` in both the plain array and queried `items[].item`. Item objects expose `preferredRestockLocationId` and `preferredRestockLocation: { id, name } | null`; these describe the default for future stock writes, not the placement of existing batches. Supplying any supported query parameter opts into `{ items, groups? }`. Each `items[]` entry contains `{ item, assessment }`, with one household-wide assessment per item. Parameters are independent and combined with AND:
 
 | Parameter | Meaning |
 |---|---|
@@ -22,7 +24,7 @@ Opened/unopened quantities and effective batch expiry follow the [opened quantit
 
 ## Item detail
 
-`GET /api/households/:householdId/items/:itemId` includes the item's numeric `stockRevision` alongside its tracking mode, state, batches, and change history. This existing field is the concurrency token to send as `expectedStockRevision` to the Admin [tracking mode change command](ITEM_LIFECYCLE_CONTRACT.md#tracking-mode-change). A successful command returns the same detail shape with the incremented revision.
+`GET /api/households/:householdId/items/:itemId` includes top-level `illustrationKey: string | null` and the item's numeric `stockRevision` alongside its tracking mode, state, batches, and change history. This existing field is the concurrency token to send as `expectedStockRevision` to the Admin [tracking mode change command](ITEM_LIFECYCLE_CONTRACT.md#tracking-mode-change). A successful command returns the same detail shape with the incremented revision.
 
 ## Home
 

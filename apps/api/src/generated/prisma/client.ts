@@ -107,6 +107,26 @@ export type HouseholdInvitation = Prisma.HouseholdInvitationModel
  */
 export type InventoryItem = Prisma.InventoryItemModel
 /**
+ * Model Recipe
+ * 
+ */
+export type Recipe = Prisma.RecipeModel
+/**
+ * Model RecipeIngredient
+ * 
+ */
+export type RecipeIngredient = Prisma.RecipeIngredientModel
+/**
+ * Model Meal
+ * 
+ */
+export type Meal = Prisma.MealModel
+/**
+ * Model MealDish
+ * 
+ */
+export type MealDish = Prisma.MealDishModel
+/**
  * Model InventoryItemChange
  * 
  */
@@ -166,3 +186,8 @@ export type OpenTransfer = Prisma.OpenTransferModel
  * 
  */
 export type ActionBatchAllocation = Prisma.ActionBatchAllocationModel
+/**
+ * Model MealCook
+ * 
+ */
+export type MealCook = Prisma.MealCookModel

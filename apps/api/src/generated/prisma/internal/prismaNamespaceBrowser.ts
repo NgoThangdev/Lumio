@@ -64,6 +64,10 @@ export const ModelName = {
   Membership: 'Membership',
   HouseholdInvitation: 'HouseholdInvitation',
   InventoryItem: 'InventoryItem',
+  Recipe: 'Recipe',
+  RecipeIngredient: 'RecipeIngredient',
+  Meal: 'Meal',
+  MealDish: 'MealDish',
   InventoryItemChange: 'InventoryItemChange',
   InventoryItemTag: 'InventoryItemTag',
   InventoryStateAction: 'InventoryStateAction',
@@ -75,7 +79,8 @@ export const ModelName = {
   InventoryAction: 'InventoryAction',
   InventoryUndo: 'InventoryUndo',
   OpenTransfer: 'OpenTransfer',
-  ActionBatchAllocation: 'ActionBatchAllocation'
+  ActionBatchAllocation: 'ActionBatchAllocation',
+  MealCook: 'MealCook'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -261,6 +266,7 @@ export const InventoryItemScalarFieldEnum = {
   id: 'id',
   householdId: 'householdId',
   name: 'name',
+  illustrationKey: 'illustrationKey',
   primaryUnit: 'primaryUnit',
   categoryId: 'categoryId',
   currentLocationId: 'currentLocationId',
@@ -289,6 +295,57 @@ export const InventoryItemScalarFieldEnum = {
 export type InventoryItemScalarFieldEnum = (typeof InventoryItemScalarFieldEnum)[keyof typeof InventoryItemScalarFieldEnum]
 
 
+export const RecipeScalarFieldEnum = {
+  id: 'id',
+  householdId: 'householdId',
+  name: 'name',
+  nameKey: 'nameKey',
+  servings: 'servings',
+  archivedAt: 'archivedAt',
+  createdByUserId: 'createdByUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RecipeScalarFieldEnum = (typeof RecipeScalarFieldEnum)[keyof typeof RecipeScalarFieldEnum]
+
+
+export const RecipeIngredientScalarFieldEnum = {
+  id: 'id',
+  recipeId: 'recipeId',
+  itemId: 'itemId',
+  quantity: 'quantity'
+} as const
+
+export type RecipeIngredientScalarFieldEnum = (typeof RecipeIngredientScalarFieldEnum)[keyof typeof RecipeIngredientScalarFieldEnum]
+
+
+export const MealScalarFieldEnum = {
+  id: 'id',
+  householdId: 'householdId',
+  plannedDate: 'plannedDate',
+  status: 'status',
+  createdByUserId: 'createdByUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MealScalarFieldEnum = (typeof MealScalarFieldEnum)[keyof typeof MealScalarFieldEnum]
+
+
+export const MealDishScalarFieldEnum = {
+  cookId: 'cookId',
+  id: 'id',
+  mealId: 'mealId',
+  recipeId: 'recipeId',
+  servings: 'servings',
+  cookedAt: 'cookedAt',
+  cookedByUserId: 'cookedByUserId'
+} as const
+
+export type MealDishScalarFieldEnum = (typeof MealDishScalarFieldEnum)[keyof typeof MealDishScalarFieldEnum]
+
+
 export const InventoryItemChangeScalarFieldEnum = {
   id: 'id',
   householdId: 'householdId',
@@ -312,6 +369,7 @@ export type InventoryItemTagScalarFieldEnum = (typeof InventoryItemTagScalarFiel
 
 
 export const InventoryStateActionScalarFieldEnum = {
+  mealCookId: 'mealCookId',
   id: 'id',
   householdId: 'householdId',
   itemId: 'itemId',
@@ -362,7 +420,8 @@ export const ShoppingEntryScalarFieldEnum = {
   purchaseDate: 'purchaseDate',
   freezeDate: 'freezeDate',
   locationId: 'locationId',
-  moveToTripId: 'moveToTripId'
+  moveToTripId: 'moveToTripId',
+  mealId: 'mealId'
 } as const
 
 export type ShoppingEntryScalarFieldEnum = (typeof ShoppingEntryScalarFieldEnum)[keyof typeof ShoppingEntryScalarFieldEnum]
@@ -416,6 +475,7 @@ export type StockBatchScalarFieldEnum = (typeof StockBatchScalarFieldEnum)[keyof
 
 
 export const InventoryActionScalarFieldEnum = {
+  mealCookId: 'mealCookId',
   id: 'id',
   householdId: 'householdId',
   itemId: 'itemId',
@@ -461,6 +521,17 @@ export const ActionBatchAllocationScalarFieldEnum = {
 } as const
 
 export type ActionBatchAllocationScalarFieldEnum = (typeof ActionBatchAllocationScalarFieldEnum)[keyof typeof ActionBatchAllocationScalarFieldEnum]
+
+
+export const MealCookScalarFieldEnum = {
+  id: 'id',
+  mealId: 'mealId',
+  userId: 'userId',
+  createdAt: 'createdAt',
+  undoneAt: 'undoneAt'
+} as const
+
+export type MealCookScalarFieldEnum = (typeof MealCookScalarFieldEnum)[keyof typeof MealCookScalarFieldEnum]
 
 
 export const SortOrder = {

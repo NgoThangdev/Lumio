@@ -153,7 +153,6 @@ export function ShoppingPage() {
     setRetryLocationId,
     run,
     updateTrip,
-    setNotice,
   });
 
   return (

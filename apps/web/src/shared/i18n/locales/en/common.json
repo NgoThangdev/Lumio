@@ -1,4 +1,5 @@
 {
+  "snackbarClose": "Dismiss notification",
   "householdTab": "Household",
   "calmerWayCare": "A calmer way to care for what’s at home.",
   "littlePlanningHappier": "A little planning. A happier home.",
@@ -299,5 +300,6 @@
   "skipToContent": "Skip to content",
   "householdSwitcherLabel": "Switch household",
   "householdSwitcherChoose": "Choose household",
-  "householdSwitcherCreateManage": "Create / manage households"
+  "householdSwitcherCreateManage": "Create / manage households",
+  "bottomSheetClose": "Close"
 }

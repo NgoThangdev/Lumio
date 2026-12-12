@@ -6,6 +6,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { HouseholdsModule } from './households/households.module.js';
 import { ShoppingModule } from './shopping/shopping.module.js';
+import { RecipesModule } from './meals/recipes.module.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
 
 @Module({
@@ -15,6 +16,7 @@ import { NotificationsModule } from './notifications/notifications.module.js';
     HouseholdsModule,
     InventoryModule,
     ShoppingModule,
+    RecipesModule,
     NotificationsModule,
   ],
   controllers: [AppController],

@@ -74,6 +74,7 @@ describe('bulk template creation', () => {
       { quantity: '0' },
       {
         name: 'Eggs',
+        illustrationKey: 'egg-carton',
         primaryUnit: 'egg',
         trackingMode: 'QUANTITY',
         neverRunOut: false,
@@ -85,6 +86,7 @@ describe('bulk template creation', () => {
       { level: 'HALF', backupCount: 2 },
       {
         name: 'Fish sauce',
+        illustrationKey: null,
         trackingMode: 'FIVE_LEVEL',
         lowAtLevel: 'HALF',
         buyAtLevel: 'QUARTER',
@@ -98,6 +100,7 @@ describe('bulk template creation', () => {
       { present: true, backupCount: 3 },
       {
         name: 'Toothpaste',
+        illustrationKey: 'toothpaste',
         trackingMode: 'PRESENCE_BACKUP',
         neverRunOut: true,
         predictionEnabled: false,
@@ -116,6 +119,7 @@ describe('bulk template creation', () => {
             templateKey,
             initialStock,
             name: 'Override',
+            illustrationKey: 'client-override',
             primaryUnit: 'wrong',
             trackingMode: 'wrong',
             lowStockThreshold: '999',

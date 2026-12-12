@@ -14,8 +14,11 @@ import {
   parseTrackingModeTransition,
 } from './tracking-mode-input.js';
 
+import { parseIllustrationKey } from './illustration-key.js';
+
 const editableFields = new Set([
   'name',
+  'illustrationKey',
   'categoryId',
   'tagIds',
   'preferredRestockLocationId',
@@ -54,6 +57,7 @@ export class InventoryItemLifecycleService {
     itemId: string,
     body: Record<string, unknown>,
   ) {
+    const illustrationKey = parseIllustrationKey(body.illustrationKey);
     const fields = Object.keys(body);
     if (!fields.length || fields.some((field) => !editableFields.has(field)))
       throw new BadRequestException('INVALID_ITEM_METADATA');
@@ -121,12 +125,17 @@ export class InventoryItemLifecycleService {
         }
         const before = {
           name: item.name,
+          illustrationKey: item.illustrationKey,
           categoryId: item.categoryId,
           tagIds: item.tagLinks.map((link) => link.tagId).sort(),
           preferredRestockLocationId: item.preferredRestockLocationId,
         };
         const after = {
           name: 'name' in body ? (body.name as string).trim() : before.name,
+          illustrationKey:
+            illustrationKey === undefined
+              ? before.illustrationKey
+              : illustrationKey,
           categoryId:
             'categoryId' in body
               ? (body.categoryId as string | null)
@@ -145,6 +154,7 @@ export class InventoryItemLifecycleService {
           where: { id: itemId },
           data: {
             name: after.name,
+            illustrationKey: after.illustrationKey,
             categoryId: after.categoryId,
             preferredRestockLocationId: after.preferredRestockLocationId,
           },
@@ -386,6 +396,8 @@ export class InventoryItemLifecycleService {
         // Every ShoppingEntry, including a completed or skipped one, is history.
         if (await tx.shoppingEntry.count({ where: { itemId } }))
           throw new ConflictException('ITEM_HAS_SHOPPING_ENTRY');
+        if (await tx.recipeIngredient.count({ where: { itemId } }))
+          throw new ConflictException('ITEM_IN_RECIPE');
         if (
           (await tx.tripStockCheck.count({ where: { itemId } })) ||
           (await tx.locationStockCheck.count({ where: { itemId } }))
