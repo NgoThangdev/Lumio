@@ -5,6 +5,115 @@
   flex-wrap: wrap;
   gap: 12px;
 }
+
+.meal-trip-picker,
+.meal-trip-picker fieldset,
+.meal-trip-picker label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.meal-trip-picker fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.meal-trip-picker a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.meal-trip-picker input,
+.meal-trip-picker select {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  min-height: 44px;
+}
+.meal-shortage-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.meal-shortage-checkbox input {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+
+.meal-editor,
+.meal-editor fieldset {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.meal-editor fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.meal-editor label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.meal-editor input {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+}
+.meal-editor .meal-checkbox {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 10px;
+}
+.meal-checkbox input {
+  flex: 0 0 22px;
+  width: 22px;
+  min-height: 22px;
+  height: 22px;
+  margin: 0;
+}
+.meal-recipe-choice {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.meal-detail {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.meal-detail summary,
+.meal-detail a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.meal-detail summary {
+  display: list-item;
+  padding: 12px 0;
+  cursor: pointer;
+}
+.meal-stock-list {
+  padding: 0;
+  list-style: none;
+}
+.meal-stock-list > li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.meal-stock-list dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+}
+.meal-stock-list dd {
+  margin: 0;
+}
 .meals-recipes {
   list-style: none;
   padding: 0;

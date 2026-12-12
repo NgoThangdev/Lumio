@@ -6,6 +6,7 @@ import {
 import { tr, type TranslationKey } from '@/shared/i18n';
 
 const messages: Record<string, TranslationKey> = {
+  RECIPE_IN_PLANNED_MEAL: 'meals:recipeInPlannedMeal',
   RECIPE_INPUT_INVALID: 'meals:inputInvalid',
   RECIPE_NAME_REQUIRED: 'meals:nameRequired',
   RECIPE_NAME_TOO_LONG: 'meals:nameTooLong',

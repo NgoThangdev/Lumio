@@ -1,4 +1,5 @@
 {
+  "forMeal": "For meal {{date}}",
   "finishRequiresLocation": "Choose where to put {{name}} to finish. Nothing has been added to stock yet.",
   "finishRequiresLocationGeneric": "Choose where to put this purchase to finish. Nothing has been added to stock yet.",
   "finishLocationLabel": "Where to put {{name}}",

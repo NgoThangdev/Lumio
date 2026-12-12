@@ -12,6 +12,7 @@ import { HouseholdManagePage } from '@/features/households/HouseholdManagePage';
 import { InvitationPage } from '@/features/households/InvitationPage';
 import { HomePage } from '@/features/home/HomePage';
 import { RecipeListPage } from '@/features/meals/RecipeListPage';
+import { MealDetailPage } from '@/features/meals/MealDetailPage';
 import { RecipeEditorPage } from '@/features/meals/RecipeEditorPage';
 import { QuickStartScreen } from '@/features/inventory/quick-start/QuickStartScreen';
 import { InventoryPage } from '@/features/inventory/list/InventoryPage';
@@ -83,6 +84,7 @@ export function AppRoutes({
           <Route path="members" element={<Navigate to="../manage" replace />} />
           <Route path="inventory" element={<InventoryPage />} />
           <Route path="meals" element={<RecipeListPage />} />
+          <Route path="meals/:mealId" element={<MealDetailPage />} />
           <Route path="meals/recipes/new" element={<RecipeEditorPage />} />
           <Route
             path="meals/recipes/:recipeId"

@@ -157,6 +157,7 @@ function RecipeForm({
     }
   }
   async function finished(message: string) {
+    await client.invalidateQueries({ queryKey: keys.meals(householdId) });
     await client.invalidateQueries({ queryKey: keys.recipes(householdId) });
     notify({ kind: 'success', message });
     void navigate(listPath);
@@ -188,6 +189,7 @@ function RecipeForm({
       notify({ kind: 'success', message: tr('meals:archived') });
       await navigate(listPath);
       client.removeQueries({ queryKey: keys.recipe(householdId, recipe!.id) });
+      await client.invalidateQueries({ queryKey: keys.meals(householdId) });
       await client.invalidateQueries({ queryKey: keys.recipes(householdId) });
     },
     onError: handleError,

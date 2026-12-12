@@ -7,6 +7,9 @@ export const keys = {
   pendingDeletions: (userId: string) =>
     ['user', userId, 'pending-deletions'] as const,
   household: (householdId: string) => ['household', householdId] as const,
+  meals: (householdId: string) => ['household', householdId, 'meals'] as const,
+  meal: (householdId: string, mealId: string) =>
+    [...keys.meals(householdId), mealId] as const,
   recipes: (householdId: string) =>
     ['household', householdId, 'recipes'] as const,
   recipe: (householdId: string, recipeId: string) =>
