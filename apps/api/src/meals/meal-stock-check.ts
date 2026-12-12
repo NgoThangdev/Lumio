@@ -68,10 +68,17 @@ export function countShortages(rows: readonly MealStockRow[]): number {
   ).length;
 }
 
-function quantityString(quantity: Decimal | null): string | null {
+export function quantityString(quantity: Decimal | null): string | null {
   return (
     quantity?.toDecimalPlaces(6, Prisma.Decimal.ROUND_HALF_UP).toFixed() ?? null
   );
+}
+
+export function scaleIngredientQuantity(
+  quantity: Decimal,
+  dish: Pick<StockCheckDish, 'servings' | 'recipeServings'>,
+): Decimal {
+  return quantity.mul(dish.servings).div(dish.recipeServings);
 }
 
 /** Checks one meal independently; no stock is reserved or changed. */
@@ -105,7 +112,7 @@ export function computeMealStockCheck(input: MealStockCheckInput): {
         total.hasUnknown = true;
       } else {
         total.knownSum = (total.knownSum ?? new Prisma.Decimal(0)).plus(
-          ingredient.quantity.mul(dish.servings).div(dish.recipeServings),
+          scaleIngredientQuantity(ingredient.quantity, dish),
         );
       }
       total.dishes.push({ recipeId: dish.recipeId, name: dish.recipeName });

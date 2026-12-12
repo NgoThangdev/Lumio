@@ -162,3 +162,8 @@ export type OpenTransfer = Prisma.OpenTransferModel
  * 
  */
 export type ActionBatchAllocation = Prisma.ActionBatchAllocationModel
+/**
+ * Model MealCook
+ * 
+ */
+export type MealCook = Prisma.MealCookModel

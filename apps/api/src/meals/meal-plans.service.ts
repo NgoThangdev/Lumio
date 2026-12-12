@@ -1,3 +1,4 @@
+import { cookUndoInfo } from './cook-validation.js';
 import {
   BadRequestException,
   ConflictException,
@@ -29,7 +30,7 @@ const dateString = (date: Date) => date.toISOString().slice(0, 10);
 export class MealPlansService {
   constructor(private readonly prisma: PrismaService) {}
 
-  private active<T>(
+  active<T>(
     actorId: string,
     householdId: string,
     work: (tx: Tx) => Promise<T>,
@@ -40,13 +41,18 @@ export class MealPlansService {
     });
   }
 
-  private async lockMeal(tx: Tx, householdId: string, mealId: string) {
+  async lockMeal(
+    tx: Tx,
+    householdId: string,
+    mealId: string,
+    allowEnded = false,
+  ) {
     const rows = await tx.$queryRaw<Array<{ status: string }>>`
       SELECT "status" FROM "Meal" WHERE "id" = ${mealId}
       AND "householdId" = ${householdId} FOR UPDATE
     `;
     if (!rows.length) throw new NotFoundException('MEAL_NOT_FOUND');
-    if (rows[0].status !== 'PLANNED')
+    if (!allowEnded && rows[0].status !== 'PLANNED')
       throw new ConflictException('MEAL_NOT_EDITABLE');
   }
 
@@ -156,13 +162,21 @@ export class MealPlansService {
           recipeId: dish.recipeId,
           name: dish.recipe.name,
           servings: dish.servings,
+          cookedAt: dish.cookedAt,
+          cookedByUserId: dish.cookedByUserId,
+          cookId: dish.cookId,
         })),
         shortageCount: countShortages(checks.get(meal.id)!.items),
       }));
     });
   }
 
-  private async read(tx: Tx, householdId: string, mealId: string) {
+  async readInTransaction(
+    tx: Tx,
+    householdId: string,
+    mealId: string,
+    actorId: string,
+  ) {
     const meal = await tx.meal.findFirst({
       where: { id: mealId, householdId },
       include: mealInclude,
@@ -190,6 +204,63 @@ export class MealPlansService {
         servings: dish.servings,
         recipeServings: dish.recipe.servings,
         cookedAt: dish.cookedAt,
+        cookId: dish.cookId,
+        cookedByUserId: dish.cookedByUserId,
+      })),
+      cooks: (
+        await tx.mealCook.findMany({
+          where: { mealId },
+          include: {
+            inventoryActions: {
+              include: {
+                item: {
+                  select: {
+                    stockRevision: true,
+                    trackingMode: true,
+                    openedTrackingEnabled: true,
+                    archivedAt: true,
+                  },
+                },
+              },
+            },
+            stateActions: {
+              include: {
+                item: {
+                  select: {
+                    stockRevision: true,
+                    trackingMode: true,
+                    openedTrackingEnabled: true,
+                    archivedAt: true,
+                  },
+                },
+              },
+            },
+          },
+          orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+        })
+      ).map((cook) => ({
+        id: cook.id,
+        cookedAt: cook.createdAt,
+        userId: cook.userId,
+        undoneAt: cook.undoneAt,
+        undo: cookUndoInfo(
+          cook,
+          actorId,
+          new Date(),
+          [
+            ...cook.inventoryActions.map((action) => ({
+              ...action,
+              kind: 'INVENTORY' as const,
+            })),
+            ...cook.stateActions.map((action) => ({
+              ...action,
+              kind: 'STATE' as const,
+            })),
+          ],
+          meal.status !== 'PLANNED' &&
+            (meal.status !== 'COOKED' ||
+              meal.dishes.some((dish) => !dish.cookedAt)),
+        ),
       })),
       stockCheck: {
         checkDate: check.checkDate,
@@ -214,7 +285,7 @@ export class MealPlansService {
 
   detail(actorId: string, householdId: string, mealId: string) {
     return this.active(actorId, householdId, (tx) =>
-      this.read(tx, householdId, mealId),
+      this.readInTransaction(tx, householdId, mealId, actorId),
     );
   }
 
@@ -277,7 +348,7 @@ export class MealPlansService {
           data: dishes.map((dish) => ({ ...dish, mealId: id })),
         });
       }
-      return this.read(tx, householdId, id);
+      return this.readInTransaction(tx, householdId, id, actorId);
     });
   }
 
@@ -292,9 +363,16 @@ export class MealPlansService {
       await this.lockMeal(tx, householdId, mealId);
       await tx.meal.update({
         where: { id: mealId },
-        data: { status: 'CANCELLED' },
+        data: {
+          status: (await tx.mealDish.findFirst({
+            where: { mealId, cookedAt: { not: null } },
+            select: { id: true },
+          }))
+            ? 'COOKED'
+            : 'CANCELLED',
+        },
       });
-      return this.read(tx, householdId, mealId);
+      return this.readInTransaction(tx, householdId, mealId, actorId);
     });
   }
 
@@ -321,7 +399,12 @@ export class MealPlansService {
       await this.lockMeal(tx, householdId, mealId);
       // Only the write operation locks items, to serialize with item archive.
       await tx.$queryRaw`SELECT "id" FROM "InventoryItem" WHERE "householdId" = ${householdId} AND "id" IN (${Prisma.join(itemIds)}) ORDER BY "id" FOR UPDATE`;
-      const detail = await this.read(tx, householdId, mealId);
+      const detail = await this.readInTransaction(
+        tx,
+        householdId,
+        mealId,
+        actorId,
+      );
       const byId = new Map(
         detail.stockCheck.items.map((row) => [row.itemId, row]),
       );

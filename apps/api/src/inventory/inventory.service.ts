@@ -527,6 +527,30 @@ export class InventoryService {
         null;
       return {
         ...withOpenedStock(item),
+        actions: item.actions.map((action) => ({
+          ...action,
+          ...(action.mealCookId
+            ? {
+                undoEligibility: undoEligibility(
+                  action.createdAt,
+                  false,
+                  'UNDO_PART_OF_MEAL_COOK',
+                ),
+              }
+            : {}),
+        })),
+        stateActions: item.stateActions.map((action) => ({
+          ...action,
+          ...(action.mealCookId
+            ? {
+                undoEligibility: undoEligibility(
+                  action.createdAt,
+                  false,
+                  'UNDO_PART_OF_MEAL_COOK',
+                ),
+              }
+            : {}),
+        })),
         assessment,
         shoppingDate:
           assessment && intelligence ? intelligence.shoppingDate : null,
@@ -993,113 +1017,143 @@ export class InventoryService {
           'Inventory item was not found in this household.',
         );
       }
-      if (lockedItems[0].archivedAt)
-        throw new ConflictException('ITEM_ARCHIVED');
-      if (lockedItems[0].trackingMode !== 'QUANTITY') {
-        throw new BadRequestException(
-          'Use quantity requires QUANTITY tracking.',
-        );
-      }
+      const outcome = await this.useQuantityInTransaction(
+        tx,
+        actorId,
+        householdId,
+        lockedItems[0],
+        requestedQuantity,
+      );
+      return outcome.action!;
+    });
+  }
 
-      let batches = await tx.stockBatch.findMany({
-        where: { itemId },
-        select: {
-          id: true,
-          quantity: true,
-          expiryDate: true,
-          openedAt: true,
-          openedUseByDate: true,
-          createdAt: true,
-        },
-      });
-      const at = new Date();
-      if (lockedItems[0].openedTrackingEnabled) {
-        const opening = planAutomaticOpen(requestedQuantity, batches, at);
-        if (!opening.ok)
-          throw new ConflictException(
-            'Insufficient eligible stock for this Use quantity.',
-          );
-        for (const sourceBatchId of opening.sourceBatchIds) {
-          await this.openOneInTransaction(tx, {
-            actorId,
-            householdId,
-            itemId,
-            sourceBatchId,
-            days: lockedItems[0].recommendedDaysAfterOpening,
-            at,
-          });
-        }
-        if (opening.sourceBatchIds.length > 0) {
-          batches = await tx.stockBatch.findMany({
-            where: { itemId },
-            select: {
-              id: true,
-              quantity: true,
-              expiryDate: true,
-              openedAt: true,
-              openedUseByDate: true,
-              createdAt: true,
-            },
-          });
-        }
-        batches = batches.filter((batch) => batch.openedAt !== null);
-      }
-      const plan = planUse(requestedQuantity, batches, at);
-      if (!plan.ok) {
+  async useQuantityInTransaction(
+    tx: Prisma.TransactionClient,
+    actorId: string,
+    householdId: string,
+    item: {
+      id: string;
+      trackingMode: string;
+      openedTrackingEnabled: boolean;
+      recommendedDaysAfterOpening: number | null;
+      archivedAt: Date | null;
+    },
+    requestedQuantity: InstanceType<typeof Prisma.Decimal>,
+  ) {
+    const itemId = item.id;
+    if (item.archivedAt) throw new ConflictException('ITEM_ARCHIVED');
+    if (item.trackingMode !== 'QUANTITY') {
+      throw new BadRequestException('Use quantity requires QUANTITY tracking.');
+    }
+
+    const actionIds: string[] = [];
+    if (requestedQuantity.isZero())
+      return { action: null, actionIds, deductedQuantity: requestedQuantity };
+    let batches = await tx.stockBatch.findMany({
+      where: { itemId },
+      select: {
+        id: true,
+        quantity: true,
+        expiryDate: true,
+        openedAt: true,
+        openedUseByDate: true,
+        createdAt: true,
+      },
+    });
+    const at = new Date();
+    if (item.openedTrackingEnabled) {
+      const opening = planAutomaticOpen(requestedQuantity, batches, at);
+      if (!opening.ok)
         throw new ConflictException(
           'Insufficient eligible stock for this Use quantity.',
         );
-      }
-
-      for (const allocation of plan.allocations) {
-        const updated = await tx.stockBatch.updateMany({
-          where: {
-            id: allocation.batchId,
-            itemId,
-            quantity: { gte: allocation.quantity },
-          },
-          data: { quantity: { decrement: allocation.quantity } },
+      for (const sourceBatchId of opening.sourceBatchIds) {
+        const opened = await this.openOneInTransaction(tx, {
+          actorId,
+          householdId,
+          itemId,
+          sourceBatchId,
+          days: item.recommendedDaysAfterOpening,
+          at,
         });
-        if (updated.count !== 1) {
-          throw new ConflictException(
-            'Stock changed while using this item; retry the action.',
-          );
-        }
+        actionIds.push(opened.action.id);
       }
-
-      const updatedItem = await tx.inventoryItem.update({
-        where: { id: itemId },
-        data: { stockRevision: { increment: 1 } },
-      });
-
-      const canUndo = !lockedItems[0].openedTrackingEnabled;
-      const action = await tx.inventoryAction.create({
-        data: {
-          household: { connect: { id: householdId } },
-          item: { connect: { id: itemId } },
-          user: { connect: { id: actorId } },
-          type: 'USE',
-          quantity: requestedQuantity,
-          postStockRevision: canUndo ? updatedItem.stockRevision : null,
-          allocations: {
-            create: plan.allocations.map((allocation) => ({
-              batch: { connect: { id: allocation.batchId } },
-              quantity: allocation.quantity,
-              quantityAfter: canUndo
-                ? batches
-                    .find((batch) => batch.id === allocation.batchId)!
-                    .quantity.minus(allocation.quantity)
-                : null,
-            })),
+      if (opening.sourceBatchIds.length > 0) {
+        batches = await tx.stockBatch.findMany({
+          where: { itemId },
+          select: {
+            id: true,
+            quantity: true,
+            expiryDate: true,
+            openedAt: true,
+            openedUseByDate: true,
+            createdAt: true,
           },
+        });
+      }
+      batches = batches.filter((batch) => batch.openedAt !== null);
+    }
+    const plan = planUse(requestedQuantity, batches, at);
+    if (!plan.ok) {
+      throw new ConflictException(
+        'Insufficient eligible stock for this Use quantity.',
+      );
+    }
+
+    for (const allocation of plan.allocations) {
+      const updated = await tx.stockBatch.updateMany({
+        where: {
+          id: allocation.batchId,
+          itemId,
+          quantity: { gte: allocation.quantity },
         },
-        include: { allocations: true },
+        data: { quantity: { decrement: allocation.quantity } },
       });
-      return {
+      if (updated.count !== 1) {
+        throw new ConflictException(
+          'Stock changed while using this item; retry the action.',
+        );
+      }
+    }
+
+    const updatedItem = await tx.inventoryItem.update({
+      where: { id: itemId },
+      data: { stockRevision: { increment: 1 } },
+    });
+
+    const canUndo = !item.openedTrackingEnabled;
+    const action = await tx.inventoryAction.create({
+      data: {
+        household: { connect: { id: householdId } },
+        item: { connect: { id: itemId } },
+        user: { connect: { id: actorId } },
+        type: 'USE',
+        quantity: requestedQuantity,
+        postStockRevision: canUndo ? updatedItem.stockRevision : null,
+        allocations: {
+          create: plan.allocations.map((allocation) => ({
+            batch: { connect: { id: allocation.batchId } },
+            quantity: allocation.quantity,
+            quantityAfter: canUndo
+              ? batches
+                  .find((batch) => batch.id === allocation.batchId)!
+                  .quantity.minus(allocation.quantity)
+              : null,
+          })),
+        },
+      },
+      include: { allocations: true },
+    });
+    actionIds.push(action.id);
+    return {
+      action: {
         ...action,
         undoEligibility: undoEligibility(action.createdAt, canUndo),
-      };
-    });
+      },
+      actionIds,
+      deductedQuantity: requestedQuantity,
+    };
   }
 
   async restockQuantity({

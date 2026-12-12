@@ -35,6 +35,7 @@ export type MealDishSumAggregateOutputType = {
 }
 
 export type MealDishMinAggregateOutputType = {
+  cookId: string | null
   id: string | null
   mealId: string | null
   recipeId: string | null
@@ -44,6 +45,7 @@ export type MealDishMinAggregateOutputType = {
 }
 
 export type MealDishMaxAggregateOutputType = {
+  cookId: string | null
   id: string | null
   mealId: string | null
   recipeId: string | null
@@ -53,6 +55,7 @@ export type MealDishMaxAggregateOutputType = {
 }
 
 export type MealDishCountAggregateOutputType = {
+  cookId: number
   id: number
   mealId: number
   recipeId: number
@@ -72,6 +75,7 @@ export type MealDishSumAggregateInputType = {
 }
 
 export type MealDishMinAggregateInputType = {
+  cookId?: true
   id?: true
   mealId?: true
   recipeId?: true
@@ -81,6 +85,7 @@ export type MealDishMinAggregateInputType = {
 }
 
 export type MealDishMaxAggregateInputType = {
+  cookId?: true
   id?: true
   mealId?: true
   recipeId?: true
@@ -90,6 +95,7 @@ export type MealDishMaxAggregateInputType = {
 }
 
 export type MealDishCountAggregateInputType = {
+  cookId?: true
   id?: true
   mealId?: true
   recipeId?: true
@@ -186,6 +192,7 @@ export type MealDishGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 export type MealDishGroupByOutputType = {
+  cookId: string | null
   id: string
   mealId: string
   recipeId: string
@@ -218,24 +225,28 @@ export type MealDishWhereInput = {
   AND?: Prisma.MealDishWhereInput | Prisma.MealDishWhereInput[]
   OR?: Prisma.MealDishWhereInput[]
   NOT?: Prisma.MealDishWhereInput | Prisma.MealDishWhereInput[]
+  cookId?: Prisma.StringNullableFilter<"MealDish"> | string | null
   id?: Prisma.StringFilter<"MealDish"> | string
   mealId?: Prisma.StringFilter<"MealDish"> | string
   recipeId?: Prisma.StringFilter<"MealDish"> | string
   servings?: Prisma.IntFilter<"MealDish"> | number
   cookedAt?: Prisma.DateTimeNullableFilter<"MealDish"> | Date | string | null
   cookedByUserId?: Prisma.StringNullableFilter<"MealDish"> | string | null
+  cook?: Prisma.XOR<Prisma.MealCookNullableScalarRelationFilter, Prisma.MealCookWhereInput> | null
   meal?: Prisma.XOR<Prisma.MealScalarRelationFilter, Prisma.MealWhereInput>
   recipe?: Prisma.XOR<Prisma.RecipeScalarRelationFilter, Prisma.RecipeWhereInput>
   cookedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type MealDishOrderByWithRelationInput = {
+  cookId?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   mealId?: Prisma.SortOrder
   recipeId?: Prisma.SortOrder
   servings?: Prisma.SortOrder
   cookedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   cookedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  cook?: Prisma.MealCookOrderByWithRelationInput
   meal?: Prisma.MealOrderByWithRelationInput
   recipe?: Prisma.RecipeOrderByWithRelationInput
   cookedBy?: Prisma.UserOrderByWithRelationInput
@@ -247,17 +258,20 @@ export type MealDishWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.MealDishWhereInput | Prisma.MealDishWhereInput[]
   OR?: Prisma.MealDishWhereInput[]
   NOT?: Prisma.MealDishWhereInput | Prisma.MealDishWhereInput[]
+  cookId?: Prisma.StringNullableFilter<"MealDish"> | string | null
   mealId?: Prisma.StringFilter<"MealDish"> | string
   recipeId?: Prisma.StringFilter<"MealDish"> | string
   servings?: Prisma.IntFilter<"MealDish"> | number
   cookedAt?: Prisma.DateTimeNullableFilter<"MealDish"> | Date | string | null
   cookedByUserId?: Prisma.StringNullableFilter<"MealDish"> | string | null
+  cook?: Prisma.XOR<Prisma.MealCookNullableScalarRelationFilter, Prisma.MealCookWhereInput> | null
   meal?: Prisma.XOR<Prisma.MealScalarRelationFilter, Prisma.MealWhereInput>
   recipe?: Prisma.XOR<Prisma.RecipeScalarRelationFilter, Prisma.RecipeWhereInput>
   cookedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id" | "mealId_recipeId">
 
 export type MealDishOrderByWithAggregationInput = {
+  cookId?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   mealId?: Prisma.SortOrder
   recipeId?: Prisma.SortOrder
@@ -275,6 +289,7 @@ export type MealDishScalarWhereWithAggregatesInput = {
   AND?: Prisma.MealDishScalarWhereWithAggregatesInput | Prisma.MealDishScalarWhereWithAggregatesInput[]
   OR?: Prisma.MealDishScalarWhereWithAggregatesInput[]
   NOT?: Prisma.MealDishScalarWhereWithAggregatesInput | Prisma.MealDishScalarWhereWithAggregatesInput[]
+  cookId?: Prisma.StringNullableWithAggregatesFilter<"MealDish"> | string | null
   id?: Prisma.StringWithAggregatesFilter<"MealDish"> | string
   mealId?: Prisma.StringWithAggregatesFilter<"MealDish"> | string
   recipeId?: Prisma.StringWithAggregatesFilter<"MealDish"> | string
@@ -287,12 +302,14 @@ export type MealDishCreateInput = {
   id?: string
   servings: number
   cookedAt?: Date | string | null
+  cook?: Prisma.MealCookCreateNestedOneWithoutDishesInput
   meal: Prisma.MealCreateNestedOneWithoutDishesInput
   recipe: Prisma.RecipeCreateNestedOneWithoutMealDishesInput
   cookedBy?: Prisma.UserCreateNestedOneWithoutCookedMealDishesInput
 }
 
 export type MealDishUncheckedCreateInput = {
+  cookId?: string | null
   id?: string
   mealId: string
   recipeId: string
@@ -305,12 +322,14 @@ export type MealDishUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   servings?: Prisma.IntFieldUpdateOperationsInput | number
   cookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cook?: Prisma.MealCookUpdateOneWithoutDishesNestedInput
   meal?: Prisma.MealUpdateOneRequiredWithoutDishesNestedInput
   recipe?: Prisma.RecipeUpdateOneRequiredWithoutMealDishesNestedInput
   cookedBy?: Prisma.UserUpdateOneWithoutCookedMealDishesNestedInput
 }
 
 export type MealDishUncheckedUpdateInput = {
+  cookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   mealId?: Prisma.StringFieldUpdateOperationsInput | string
   recipeId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -320,6 +339,7 @@ export type MealDishUncheckedUpdateInput = {
 }
 
 export type MealDishCreateManyInput = {
+  cookId?: string | null
   id?: string
   mealId: string
   recipeId: string
@@ -335,6 +355,7 @@ export type MealDishUpdateManyMutationInput = {
 }
 
 export type MealDishUncheckedUpdateManyInput = {
+  cookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   mealId?: Prisma.StringFieldUpdateOperationsInput | string
   recipeId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -359,6 +380,7 @@ export type MealDishMealIdRecipeIdCompoundUniqueInput = {
 }
 
 export type MealDishCountOrderByAggregateInput = {
+  cookId?: Prisma.SortOrder
   id?: Prisma.SortOrder
   mealId?: Prisma.SortOrder
   recipeId?: Prisma.SortOrder
@@ -372,6 +394,7 @@ export type MealDishAvgOrderByAggregateInput = {
 }
 
 export type MealDishMaxOrderByAggregateInput = {
+  cookId?: Prisma.SortOrder
   id?: Prisma.SortOrder
   mealId?: Prisma.SortOrder
   recipeId?: Prisma.SortOrder
@@ -381,6 +404,7 @@ export type MealDishMaxOrderByAggregateInput = {
 }
 
 export type MealDishMinOrderByAggregateInput = {
+  cookId?: Prisma.SortOrder
   id?: Prisma.SortOrder
   mealId?: Prisma.SortOrder
   recipeId?: Prisma.SortOrder
@@ -519,15 +543,59 @@ export type MealDishUncheckedUpdateManyWithoutMealNestedInput = {
   deleteMany?: Prisma.MealDishScalarWhereInput | Prisma.MealDishScalarWhereInput[]
 }
 
+export type MealDishCreateNestedManyWithoutCookInput = {
+  create?: Prisma.XOR<Prisma.MealDishCreateWithoutCookInput, Prisma.MealDishUncheckedCreateWithoutCookInput> | Prisma.MealDishCreateWithoutCookInput[] | Prisma.MealDishUncheckedCreateWithoutCookInput[]
+  connectOrCreate?: Prisma.MealDishCreateOrConnectWithoutCookInput | Prisma.MealDishCreateOrConnectWithoutCookInput[]
+  createMany?: Prisma.MealDishCreateManyCookInputEnvelope
+  connect?: Prisma.MealDishWhereUniqueInput | Prisma.MealDishWhereUniqueInput[]
+}
+
+export type MealDishUncheckedCreateNestedManyWithoutCookInput = {
+  create?: Prisma.XOR<Prisma.MealDishCreateWithoutCookInput, Prisma.MealDishUncheckedCreateWithoutCookInput> | Prisma.MealDishCreateWithoutCookInput[] | Prisma.MealDishUncheckedCreateWithoutCookInput[]
+  connectOrCreate?: Prisma.MealDishCreateOrConnectWithoutCookInput | Prisma.MealDishCreateOrConnectWithoutCookInput[]
+  createMany?: Prisma.MealDishCreateManyCookInputEnvelope
+  connect?: Prisma.MealDishWhereUniqueInput | Prisma.MealDishWhereUniqueInput[]
+}
+
+export type MealDishUpdateManyWithoutCookNestedInput = {
+  create?: Prisma.XOR<Prisma.MealDishCreateWithoutCookInput, Prisma.MealDishUncheckedCreateWithoutCookInput> | Prisma.MealDishCreateWithoutCookInput[] | Prisma.MealDishUncheckedCreateWithoutCookInput[]
+  connectOrCreate?: Prisma.MealDishCreateOrConnectWithoutCookInput | Prisma.MealDishCreateOrConnectWithoutCookInput[]
+  upsert?: Prisma.MealDishUpsertWithWhereUniqueWithoutCookInput | Prisma.MealDishUpsertWithWhereUniqueWithoutCookInput[]
+  createMany?: Prisma.MealDishCreateManyCookInputEnvelope
+  set?: Prisma.MealDishWhereUniqueInput | Prisma.MealDishWhereUniqueInput[]
+  disconnect?: Prisma.MealDishWhereUniqueInput | Prisma.MealDishWhereUniqueInput[]
+  delete?: Prisma.MealDishWhereUniqueInput | Prisma.MealDishWhereUniqueInput[]
+  connect?: Prisma.MealDishWhereUniqueInput | Prisma.MealDishWhereUniqueInput[]
+  update?: Prisma.MealDishUpdateWithWhereUniqueWithoutCookInput | Prisma.MealDishUpdateWithWhereUniqueWithoutCookInput[]
+  updateMany?: Prisma.MealDishUpdateManyWithWhereWithoutCookInput | Prisma.MealDishUpdateManyWithWhereWithoutCookInput[]
+  deleteMany?: Prisma.MealDishScalarWhereInput | Prisma.MealDishScalarWhereInput[]
+}
+
+export type MealDishUncheckedUpdateManyWithoutCookNestedInput = {
+  create?: Prisma.XOR<Prisma.MealDishCreateWithoutCookInput, Prisma.MealDishUncheckedCreateWithoutCookInput> | Prisma.MealDishCreateWithoutCookInput[] | Prisma.MealDishUncheckedCreateWithoutCookInput[]
+  connectOrCreate?: Prisma.MealDishCreateOrConnectWithoutCookInput | Prisma.MealDishCreateOrConnectWithoutCookInput[]
+  upsert?: Prisma.MealDishUpsertWithWhereUniqueWithoutCookInput | Prisma.MealDishUpsertWithWhereUniqueWithoutCookInput[]
+  createMany?: Prisma.MealDishCreateManyCookInputEnvelope
+  set?: Prisma.MealDishWhereUniqueInput | Prisma.MealDishWhereUniqueInput[]
+  disconnect?: Prisma.MealDishWhereUniqueInput | Prisma.MealDishWhereUniqueInput[]
+  delete?: Prisma.MealDishWhereUniqueInput | Prisma.MealDishWhereUniqueInput[]
+  connect?: Prisma.MealDishWhereUniqueInput | Prisma.MealDishWhereUniqueInput[]
+  update?: Prisma.MealDishUpdateWithWhereUniqueWithoutCookInput | Prisma.MealDishUpdateWithWhereUniqueWithoutCookInput[]
+  updateMany?: Prisma.MealDishUpdateManyWithWhereWithoutCookInput | Prisma.MealDishUpdateManyWithWhereWithoutCookInput[]
+  deleteMany?: Prisma.MealDishScalarWhereInput | Prisma.MealDishScalarWhereInput[]
+}
+
 export type MealDishCreateWithoutCookedByInput = {
   id?: string
   servings: number
   cookedAt?: Date | string | null
+  cook?: Prisma.MealCookCreateNestedOneWithoutDishesInput
   meal: Prisma.MealCreateNestedOneWithoutDishesInput
   recipe: Prisma.RecipeCreateNestedOneWithoutMealDishesInput
 }
 
 export type MealDishUncheckedCreateWithoutCookedByInput = {
+  cookId?: string | null
   id?: string
   mealId: string
   recipeId: string
@@ -565,6 +633,7 @@ export type MealDishScalarWhereInput = {
   AND?: Prisma.MealDishScalarWhereInput | Prisma.MealDishScalarWhereInput[]
   OR?: Prisma.MealDishScalarWhereInput[]
   NOT?: Prisma.MealDishScalarWhereInput | Prisma.MealDishScalarWhereInput[]
+  cookId?: Prisma.StringNullableFilter<"MealDish"> | string | null
   id?: Prisma.StringFilter<"MealDish"> | string
   mealId?: Prisma.StringFilter<"MealDish"> | string
   recipeId?: Prisma.StringFilter<"MealDish"> | string
@@ -577,11 +646,13 @@ export type MealDishCreateWithoutRecipeInput = {
   id?: string
   servings: number
   cookedAt?: Date | string | null
+  cook?: Prisma.MealCookCreateNestedOneWithoutDishesInput
   meal: Prisma.MealCreateNestedOneWithoutDishesInput
   cookedBy?: Prisma.UserCreateNestedOneWithoutCookedMealDishesInput
 }
 
 export type MealDishUncheckedCreateWithoutRecipeInput = {
+  cookId?: string | null
   id?: string
   mealId: string
   servings: number
@@ -619,11 +690,13 @@ export type MealDishCreateWithoutMealInput = {
   id?: string
   servings: number
   cookedAt?: Date | string | null
+  cook?: Prisma.MealCookCreateNestedOneWithoutDishesInput
   recipe: Prisma.RecipeCreateNestedOneWithoutMealDishesInput
   cookedBy?: Prisma.UserCreateNestedOneWithoutCookedMealDishesInput
 }
 
 export type MealDishUncheckedCreateWithoutMealInput = {
+  cookId?: string | null
   id?: string
   recipeId: string
   servings: number
@@ -657,7 +730,52 @@ export type MealDishUpdateManyWithWhereWithoutMealInput = {
   data: Prisma.XOR<Prisma.MealDishUpdateManyMutationInput, Prisma.MealDishUncheckedUpdateManyWithoutMealInput>
 }
 
+export type MealDishCreateWithoutCookInput = {
+  id?: string
+  servings: number
+  cookedAt?: Date | string | null
+  meal: Prisma.MealCreateNestedOneWithoutDishesInput
+  recipe: Prisma.RecipeCreateNestedOneWithoutMealDishesInput
+  cookedBy?: Prisma.UserCreateNestedOneWithoutCookedMealDishesInput
+}
+
+export type MealDishUncheckedCreateWithoutCookInput = {
+  id?: string
+  mealId: string
+  recipeId: string
+  servings: number
+  cookedAt?: Date | string | null
+  cookedByUserId?: string | null
+}
+
+export type MealDishCreateOrConnectWithoutCookInput = {
+  where: Prisma.MealDishWhereUniqueInput
+  create: Prisma.XOR<Prisma.MealDishCreateWithoutCookInput, Prisma.MealDishUncheckedCreateWithoutCookInput>
+}
+
+export type MealDishCreateManyCookInputEnvelope = {
+  data: Prisma.MealDishCreateManyCookInput | Prisma.MealDishCreateManyCookInput[]
+  skipDuplicates?: boolean
+}
+
+export type MealDishUpsertWithWhereUniqueWithoutCookInput = {
+  where: Prisma.MealDishWhereUniqueInput
+  update: Prisma.XOR<Prisma.MealDishUpdateWithoutCookInput, Prisma.MealDishUncheckedUpdateWithoutCookInput>
+  create: Prisma.XOR<Prisma.MealDishCreateWithoutCookInput, Prisma.MealDishUncheckedCreateWithoutCookInput>
+}
+
+export type MealDishUpdateWithWhereUniqueWithoutCookInput = {
+  where: Prisma.MealDishWhereUniqueInput
+  data: Prisma.XOR<Prisma.MealDishUpdateWithoutCookInput, Prisma.MealDishUncheckedUpdateWithoutCookInput>
+}
+
+export type MealDishUpdateManyWithWhereWithoutCookInput = {
+  where: Prisma.MealDishScalarWhereInput
+  data: Prisma.XOR<Prisma.MealDishUpdateManyMutationInput, Prisma.MealDishUncheckedUpdateManyWithoutCookInput>
+}
+
 export type MealDishCreateManyCookedByInput = {
+  cookId?: string | null
   id?: string
   mealId: string
   recipeId: string
@@ -669,11 +787,13 @@ export type MealDishUpdateWithoutCookedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   servings?: Prisma.IntFieldUpdateOperationsInput | number
   cookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cook?: Prisma.MealCookUpdateOneWithoutDishesNestedInput
   meal?: Prisma.MealUpdateOneRequiredWithoutDishesNestedInput
   recipe?: Prisma.RecipeUpdateOneRequiredWithoutMealDishesNestedInput
 }
 
 export type MealDishUncheckedUpdateWithoutCookedByInput = {
+  cookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   mealId?: Prisma.StringFieldUpdateOperationsInput | string
   recipeId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -682,6 +802,7 @@ export type MealDishUncheckedUpdateWithoutCookedByInput = {
 }
 
 export type MealDishUncheckedUpdateManyWithoutCookedByInput = {
+  cookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   mealId?: Prisma.StringFieldUpdateOperationsInput | string
   recipeId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -690,6 +811,7 @@ export type MealDishUncheckedUpdateManyWithoutCookedByInput = {
 }
 
 export type MealDishCreateManyRecipeInput = {
+  cookId?: string | null
   id?: string
   mealId: string
   servings: number
@@ -701,11 +823,13 @@ export type MealDishUpdateWithoutRecipeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   servings?: Prisma.IntFieldUpdateOperationsInput | number
   cookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cook?: Prisma.MealCookUpdateOneWithoutDishesNestedInput
   meal?: Prisma.MealUpdateOneRequiredWithoutDishesNestedInput
   cookedBy?: Prisma.UserUpdateOneWithoutCookedMealDishesNestedInput
 }
 
 export type MealDishUncheckedUpdateWithoutRecipeInput = {
+  cookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   mealId?: Prisma.StringFieldUpdateOperationsInput | string
   servings?: Prisma.IntFieldUpdateOperationsInput | number
@@ -714,6 +838,7 @@ export type MealDishUncheckedUpdateWithoutRecipeInput = {
 }
 
 export type MealDishUncheckedUpdateManyWithoutRecipeInput = {
+  cookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   mealId?: Prisma.StringFieldUpdateOperationsInput | string
   servings?: Prisma.IntFieldUpdateOperationsInput | number
@@ -722,6 +847,7 @@ export type MealDishUncheckedUpdateManyWithoutRecipeInput = {
 }
 
 export type MealDishCreateManyMealInput = {
+  cookId?: string | null
   id?: string
   recipeId: string
   servings: number
@@ -733,11 +859,13 @@ export type MealDishUpdateWithoutMealInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   servings?: Prisma.IntFieldUpdateOperationsInput | number
   cookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cook?: Prisma.MealCookUpdateOneWithoutDishesNestedInput
   recipe?: Prisma.RecipeUpdateOneRequiredWithoutMealDishesNestedInput
   cookedBy?: Prisma.UserUpdateOneWithoutCookedMealDishesNestedInput
 }
 
 export type MealDishUncheckedUpdateWithoutMealInput = {
+  cookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   recipeId?: Prisma.StringFieldUpdateOperationsInput | string
   servings?: Prisma.IntFieldUpdateOperationsInput | number
@@ -746,7 +874,44 @@ export type MealDishUncheckedUpdateWithoutMealInput = {
 }
 
 export type MealDishUncheckedUpdateManyWithoutMealInput = {
+  cookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  recipeId?: Prisma.StringFieldUpdateOperationsInput | string
+  servings?: Prisma.IntFieldUpdateOperationsInput | number
+  cookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cookedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type MealDishCreateManyCookInput = {
+  id?: string
+  mealId: string
+  recipeId: string
+  servings: number
+  cookedAt?: Date | string | null
+  cookedByUserId?: string | null
+}
+
+export type MealDishUpdateWithoutCookInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  servings?: Prisma.IntFieldUpdateOperationsInput | number
+  cookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  meal?: Prisma.MealUpdateOneRequiredWithoutDishesNestedInput
+  recipe?: Prisma.RecipeUpdateOneRequiredWithoutMealDishesNestedInput
+  cookedBy?: Prisma.UserUpdateOneWithoutCookedMealDishesNestedInput
+}
+
+export type MealDishUncheckedUpdateWithoutCookInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mealId?: Prisma.StringFieldUpdateOperationsInput | string
+  recipeId?: Prisma.StringFieldUpdateOperationsInput | string
+  servings?: Prisma.IntFieldUpdateOperationsInput | number
+  cookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cookedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type MealDishUncheckedUpdateManyWithoutCookInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mealId?: Prisma.StringFieldUpdateOperationsInput | string
   recipeId?: Prisma.StringFieldUpdateOperationsInput | string
   servings?: Prisma.IntFieldUpdateOperationsInput | number
   cookedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -756,42 +921,49 @@ export type MealDishUncheckedUpdateManyWithoutMealInput = {
 
 
 export type MealDishSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  cookId?: boolean
   id?: boolean
   mealId?: boolean
   recipeId?: boolean
   servings?: boolean
   cookedAt?: boolean
   cookedByUserId?: boolean
+  cook?: boolean | Prisma.MealDish$cookArgs<ExtArgs>
   meal?: boolean | Prisma.MealDefaultArgs<ExtArgs>
   recipe?: boolean | Prisma.RecipeDefaultArgs<ExtArgs>
   cookedBy?: boolean | Prisma.MealDish$cookedByArgs<ExtArgs>
 }, ExtArgs["result"]["mealDish"]>
 
 export type MealDishSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  cookId?: boolean
   id?: boolean
   mealId?: boolean
   recipeId?: boolean
   servings?: boolean
   cookedAt?: boolean
   cookedByUserId?: boolean
+  cook?: boolean | Prisma.MealDish$cookArgs<ExtArgs>
   meal?: boolean | Prisma.MealDefaultArgs<ExtArgs>
   recipe?: boolean | Prisma.RecipeDefaultArgs<ExtArgs>
   cookedBy?: boolean | Prisma.MealDish$cookedByArgs<ExtArgs>
 }, ExtArgs["result"]["mealDish"]>
 
 export type MealDishSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  cookId?: boolean
   id?: boolean
   mealId?: boolean
   recipeId?: boolean
   servings?: boolean
   cookedAt?: boolean
   cookedByUserId?: boolean
+  cook?: boolean | Prisma.MealDish$cookArgs<ExtArgs>
   meal?: boolean | Prisma.MealDefaultArgs<ExtArgs>
   recipe?: boolean | Prisma.RecipeDefaultArgs<ExtArgs>
   cookedBy?: boolean | Prisma.MealDish$cookedByArgs<ExtArgs>
 }, ExtArgs["result"]["mealDish"]>
 
 export type MealDishSelectScalar = {
+  cookId?: boolean
   id?: boolean
   mealId?: boolean
   recipeId?: boolean
@@ -800,18 +972,21 @@ export type MealDishSelectScalar = {
   cookedByUserId?: boolean
 }
 
-export type MealDishOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "mealId" | "recipeId" | "servings" | "cookedAt" | "cookedByUserId", ExtArgs["result"]["mealDish"]>
+export type MealDishOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"cookId" | "id" | "mealId" | "recipeId" | "servings" | "cookedAt" | "cookedByUserId", ExtArgs["result"]["mealDish"]>
 export type MealDishInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  cook?: boolean | Prisma.MealDish$cookArgs<ExtArgs>
   meal?: boolean | Prisma.MealDefaultArgs<ExtArgs>
   recipe?: boolean | Prisma.RecipeDefaultArgs<ExtArgs>
   cookedBy?: boolean | Prisma.MealDish$cookedByArgs<ExtArgs>
 }
 export type MealDishIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  cook?: boolean | Prisma.MealDish$cookArgs<ExtArgs>
   meal?: boolean | Prisma.MealDefaultArgs<ExtArgs>
   recipe?: boolean | Prisma.RecipeDefaultArgs<ExtArgs>
   cookedBy?: boolean | Prisma.MealDish$cookedByArgs<ExtArgs>
 }
 export type MealDishIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  cook?: boolean | Prisma.MealDish$cookArgs<ExtArgs>
   meal?: boolean | Prisma.MealDefaultArgs<ExtArgs>
   recipe?: boolean | Prisma.RecipeDefaultArgs<ExtArgs>
   cookedBy?: boolean | Prisma.MealDish$cookedByArgs<ExtArgs>
@@ -820,11 +995,13 @@ export type MealDishIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 export type $MealDishPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "MealDish"
   objects: {
+    cook: Prisma.$MealCookPayload<ExtArgs> | null
     meal: Prisma.$MealPayload<ExtArgs>
     recipe: Prisma.$RecipePayload<ExtArgs>
     cookedBy: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    cookId: string | null
     id: string
     mealId: string
     recipeId: string
@@ -914,8 +1091,8 @@ export interface MealDishDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    * // Get first 10 MealDishes
    * const mealDishes = await prisma.mealDish.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const mealDishWithIdOnly = await prisma.mealDish.findMany({ select: { id: true } })
+   * // Only select the `cookId`
+   * const mealDishWithCookIdOnly = await prisma.mealDish.findMany({ select: { cookId: true } })
    * 
    */
   findMany<T extends MealDishFindManyArgs>(args?: Prisma.SelectSubset<T, MealDishFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MealDishPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -959,9 +1136,9 @@ export interface MealDishDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    *   ]
    * })
    * 
-   * // Create many MealDishes and only return the `id`
-   * const mealDishWithIdOnly = await prisma.mealDish.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many MealDishes and only return the `cookId`
+   * const mealDishWithCookIdOnly = await prisma.mealDish.createManyAndReturn({
+   *   select: { cookId: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1050,9 +1227,9 @@ export interface MealDishDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    *   ]
    * })
    * 
-   * // Update zero or more MealDishes and only return the `id`
-   * const mealDishWithIdOnly = await prisma.mealDish.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more MealDishes and only return the `cookId`
+   * const mealDishWithCookIdOnly = await prisma.mealDish.updateManyAndReturn({
+   *   select: { cookId: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1225,6 +1402,7 @@ readonly fields: MealDishFieldRefs;
  */
 export interface Prisma__MealDishClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  cook<T extends Prisma.MealDish$cookArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MealDish$cookArgs<ExtArgs>>): Prisma.Prisma__MealCookClient<runtime.Types.Result.GetResult<Prisma.$MealCookPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   meal<T extends Prisma.MealDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MealDefaultArgs<ExtArgs>>): Prisma.Prisma__MealClient<runtime.Types.Result.GetResult<Prisma.$MealPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   recipe<T extends Prisma.RecipeDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RecipeDefaultArgs<ExtArgs>>): Prisma.Prisma__RecipeClient<runtime.Types.Result.GetResult<Prisma.$RecipePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   cookedBy<T extends Prisma.MealDish$cookedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MealDish$cookedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -1257,6 +1435,7 @@ export interface Prisma__MealDishClient<T, Null = never, ExtArgs extends runtime
  * Fields of the MealDish model
  */
 export interface MealDishFieldRefs {
+  readonly cookId: Prisma.FieldRef<"MealDish", 'String'>
   readonly id: Prisma.FieldRef<"MealDish", 'String'>
   readonly mealId: Prisma.FieldRef<"MealDish", 'String'>
   readonly recipeId: Prisma.FieldRef<"MealDish", 'String'>
@@ -1661,6 +1840,25 @@ export type MealDishDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many MealDishes to delete.
    */
   limit?: number
+}
+
+/**
+ * MealDish.cook
+ */
+export type MealDish$cookArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MealCook
+   */
+  select?: Prisma.MealCookSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MealCook
+   */
+  omit?: Prisma.MealCookOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MealCookInclude<ExtArgs> | null
+  where?: Prisma.MealCookWhereInput
 }
 
 /**

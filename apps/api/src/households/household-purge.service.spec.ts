@@ -31,6 +31,9 @@ describe('HouseholdPurgeService', () => {
       $queryRaw: vi.fn().mockResolvedValue([]),
       shoppingEntry: { deleteMany: vi.fn() },
       mealDish: { deleteMany: vi.fn() },
+      mealCook: { deleteMany: vi.fn() },
+      inventoryAction: { deleteMany: vi.fn() },
+      inventoryStateAction: { deleteMany: vi.fn() },
       meal: { deleteMany: vi.fn() },
       recipeIngredient: {
         deleteMany: vi.fn(() => {
@@ -73,6 +76,20 @@ describe('HouseholdPurgeService', () => {
     );
     expect(tx.meal.deleteMany.mock.invocationCallOrder[0]).toBeLessThan(
       tx.recipe.deleteMany.mock.invocationCallOrder[0],
+    );
+    expect(tx.mealCook.deleteMany).toHaveBeenCalledExactlyOnceWith({
+      where: { meal: { householdId: 'household-id' } },
+    });
+    for (const model of [
+      'inventoryAction',
+      'inventoryStateAction',
+      'mealDish',
+    ] as const)
+      expect(tx[model].deleteMany.mock.invocationCallOrder[0]).toBeLessThan(
+        tx.mealCook.deleteMany.mock.invocationCallOrder[0],
+      );
+    expect(tx.mealCook.deleteMany.mock.invocationCallOrder[0]).toBeLessThan(
+      tx.meal.deleteMany.mock.invocationCallOrder[0],
     );
     expect(tx.inventoryItem.deleteMany).toHaveBeenCalledOnce();
     expect(tx.household.delete).toHaveBeenCalledExactlyOnceWith({

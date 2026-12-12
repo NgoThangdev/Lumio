@@ -1,0 +1,2 @@
+# Preserve Prisma generator output, including trailing spaces in generated comments.
+src/generated/prisma/** whitespace=-blank-at-eol

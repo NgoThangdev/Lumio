@@ -79,7 +79,8 @@ export const ModelName = {
   InventoryAction: 'InventoryAction',
   InventoryUndo: 'InventoryUndo',
   OpenTransfer: 'OpenTransfer',
-  ActionBatchAllocation: 'ActionBatchAllocation'
+  ActionBatchAllocation: 'ActionBatchAllocation',
+  MealCook: 'MealCook'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -333,6 +334,7 @@ export type MealScalarFieldEnum = (typeof MealScalarFieldEnum)[keyof typeof Meal
 
 
 export const MealDishScalarFieldEnum = {
+  cookId: 'cookId',
   id: 'id',
   mealId: 'mealId',
   recipeId: 'recipeId',
@@ -367,6 +369,7 @@ export type InventoryItemTagScalarFieldEnum = (typeof InventoryItemTagScalarFiel
 
 
 export const InventoryStateActionScalarFieldEnum = {
+  mealCookId: 'mealCookId',
   id: 'id',
   householdId: 'householdId',
   itemId: 'itemId',
@@ -472,6 +475,7 @@ export type StockBatchScalarFieldEnum = (typeof StockBatchScalarFieldEnum)[keyof
 
 
 export const InventoryActionScalarFieldEnum = {
+  mealCookId: 'mealCookId',
   id: 'id',
   householdId: 'householdId',
   itemId: 'itemId',
@@ -517,6 +521,17 @@ export const ActionBatchAllocationScalarFieldEnum = {
 } as const
 
 export type ActionBatchAllocationScalarFieldEnum = (typeof ActionBatchAllocationScalarFieldEnum)[keyof typeof ActionBatchAllocationScalarFieldEnum]
+
+
+export const MealCookScalarFieldEnum = {
+  id: 'id',
+  mealId: 'mealId',
+  userId: 'userId',
+  createdAt: 'createdAt',
+  undoneAt: 'undoneAt'
+} as const
+
+export type MealCookScalarFieldEnum = (typeof MealCookScalarFieldEnum)[keyof typeof MealCookScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -218,6 +218,7 @@ export class HouseholdPurgeService {
     });
     await tx.stockBatch.deleteMany({ where: { item: { householdId } } });
     await tx.mealDish.deleteMany({ where: { meal: { householdId } } });
+    await tx.mealCook.deleteMany({ where: { meal: { householdId } } });
     await tx.meal.deleteMany({ where: { householdId } });
     await tx.recipeIngredient.deleteMany({
       where: { recipe: { householdId } },

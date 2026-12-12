@@ -2,6 +2,59 @@ import { Prisma } from '../generated/prisma/browser.js';
 import { InventoryUndoService } from './inventory-undo.service.js';
 
 describe('Inventory Undo before migration', () => {
+  it.each(['INVENTORY', 'STATE'] as const)(
+    'blocks per-item %s cook undo before actor and replay checks',
+    async (kind) => {
+      const action = {
+        mealCookId: 'cook',
+        userId: 'actor',
+        undo: { id: 'undo' },
+      };
+      const tx = {
+        inventoryAction: { findFirst: vi.fn().mockResolvedValue(action) },
+        inventoryStateAction: { findFirst: vi.fn().mockResolvedValue(action) },
+      };
+      const item = {
+        id: 'item',
+        stockRevision: 1,
+        trackingMode: 'QUANTITY',
+        openedTrackingEnabled: false,
+        archivedAt: null,
+      };
+      const service = new InventoryUndoService({} as never);
+      await expect(
+        service.checkUndoEligibility(
+          tx as never,
+          'other',
+          'home',
+          item,
+          kind,
+          'action',
+        ),
+      ).rejects.toThrow('UNDO_PART_OF_MEAL_COOK');
+      await expect(
+        service.checkUndoEligibility(
+          tx as never,
+          'actor',
+          'home',
+          item,
+          kind,
+          'action',
+        ),
+      ).rejects.toThrow('UNDO_PART_OF_MEAL_COOK');
+      await expect(
+        service.checkUndoEligibility(
+          tx as never,
+          'actor',
+          'home',
+          item,
+          kind,
+          'action',
+          { mealCookId: 'cook' },
+        ),
+      ).resolves.toMatchObject({ kind: 'UNDONE' });
+    },
+  );
   const decimal = (value: string) => new Prisma.Decimal(value);
 
   it('credits the original two Use batches and records one reversal', async () => {
