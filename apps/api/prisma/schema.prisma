@@ -58,6 +58,13 @@ enum ShoppingEntryStatus {
 enum ShoppingEntrySource {
   SUGGESTED
   MANUAL
+  RECIPE
+}
+
+enum MealStatus {
+  PLANNED
+  COOKED
+  CANCELLED
 }
 
 enum ShoppingEntryPriority {
@@ -116,6 +123,8 @@ model User {
   notificationPreference NotificationPreference?
   notificationIntents NotificationIntent[]
   createdRecipes Recipe[] @relation("RecipeCreator")
+  createdMeals Meal[] @relation("MealCreator")
+  cookedMealDishes MealDish[] @relation("MealDishCook")
 }
 
 model UserSession {
@@ -221,6 +230,7 @@ model Household {
   locationStockChecks LocationStockCheck[]
   tags Tag[]
   recipes Recipe[]
+  meals Meal[]
 
   @@index([deletionDueAt])
 }
@@ -358,6 +368,7 @@ model Recipe {
   household Household @relation(fields: [householdId], references: [id])
   createdBy User @relation("RecipeCreator", fields: [createdByUserId], references: [id])
   ingredients RecipeIngredient[]
+  mealDishes MealDish[]
 
   @@index([householdId, archivedAt])
 }
@@ -371,6 +382,37 @@ model RecipeIngredient {
   item InventoryItem @relation(fields: [itemId], references: [id])
 
   @@unique([recipeId, itemId])
+}
+
+model Meal {
+  id String @id @default(uuid())
+  householdId String
+  plannedDate DateTime @db.Date
+  status MealStatus @default(PLANNED)
+  createdByUserId String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  household Household @relation(fields: [householdId], references: [id])
+  createdBy User @relation("MealCreator", fields: [createdByUserId], references: [id])
+  dishes MealDish[]
+  shoppingEntries ShoppingEntry[]
+
+  @@index([householdId, status, plannedDate])
+}
+
+model MealDish {
+  id String @id @default(uuid())
+  mealId String
+  recipeId String
+  servings Int
+  cookedAt DateTime?
+  cookedByUserId String?
+  meal Meal @relation(fields: [mealId], references: [id], onDelete: Cascade)
+  recipe Recipe @relation(fields: [recipeId], references: [id])
+  cookedBy User? @relation("MealDishCook", fields: [cookedByUserId], references: [id])
+
+  @@unique([mealId, recipeId])
+  @@index([recipeId])
 }
 
 model InventoryItemChange {
@@ -462,6 +504,8 @@ model ShoppingEntry {
   freezeDate        DateTime?             @db.Date
   locationId        String?
   moveToTripId      String?
+  mealId            String?
+  meal              Meal?                 @relation(fields: [mealId], references: [id], onDelete: Restrict)
   trip              ShoppingTrip          @relation(fields: [tripId], references: [id])
   moveToTrip        ShoppingTrip?         @relation("MoveDestination", fields: [moveToTripId], references: [id], onDelete: Restrict)
   item              InventoryItem         @relation(fields: [itemId], references: [id])
@@ -470,6 +514,7 @@ model ShoppingEntry {
   @@unique([tripId, itemId])
   @@index([itemId])
   @@index([moveToTripId])
+  @@index([mealId])
 }
 
 model TripStockCheck {

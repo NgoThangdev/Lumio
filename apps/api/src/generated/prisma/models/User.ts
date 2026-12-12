@@ -182,6 +182,8 @@ export type UserWhereInput = {
   notificationPreference?: Prisma.XOR<Prisma.NotificationPreferenceNullableScalarRelationFilter, Prisma.NotificationPreferenceWhereInput> | null
   notificationIntents?: Prisma.NotificationIntentListRelationFilter
   createdRecipes?: Prisma.RecipeListRelationFilter
+  createdMeals?: Prisma.MealListRelationFilter
+  cookedMealDishes?: Prisma.MealDishListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -204,6 +206,8 @@ export type UserOrderByWithRelationInput = {
   notificationPreference?: Prisma.NotificationPreferenceOrderByWithRelationInput
   notificationIntents?: Prisma.NotificationIntentOrderByRelationAggregateInput
   createdRecipes?: Prisma.RecipeOrderByRelationAggregateInput
+  createdMeals?: Prisma.MealOrderByRelationAggregateInput
+  cookedMealDishes?: Prisma.MealDishOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -229,6 +233,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   notificationPreference?: Prisma.XOR<Prisma.NotificationPreferenceNullableScalarRelationFilter, Prisma.NotificationPreferenceWhereInput> | null
   notificationIntents?: Prisma.NotificationIntentListRelationFilter
   createdRecipes?: Prisma.RecipeListRelationFilter
+  createdMeals?: Prisma.MealListRelationFilter
+  cookedMealDishes?: Prisma.MealDishListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -269,6 +275,8 @@ export type UserCreateInput = {
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishCreateNestedManyWithoutCookedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -291,6 +299,8 @@ export type UserUncheckedCreateInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentUncheckedCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealUncheckedCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishUncheckedCreateNestedManyWithoutCookedByInput
 }
 
 export type UserUpdateInput = {
@@ -313,6 +323,8 @@ export type UserUpdateInput = {
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -335,6 +347,8 @@ export type UserUncheckedUpdateInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUncheckedUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUncheckedUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUncheckedUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -485,6 +499,36 @@ export type UserUpdateOneRequiredWithoutCreatedRecipesNestedInput = {
   upsert?: Prisma.UserUpsertWithoutCreatedRecipesInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedRecipesInput, Prisma.UserUpdateWithoutCreatedRecipesInput>, Prisma.UserUncheckedUpdateWithoutCreatedRecipesInput>
+}
+
+export type UserCreateNestedOneWithoutCreatedMealsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedMealsInput, Prisma.UserUncheckedCreateWithoutCreatedMealsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedMealsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreatedMealsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedMealsInput, Prisma.UserUncheckedCreateWithoutCreatedMealsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedMealsInput
+  upsert?: Prisma.UserUpsertWithoutCreatedMealsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedMealsInput, Prisma.UserUpdateWithoutCreatedMealsInput>, Prisma.UserUncheckedUpdateWithoutCreatedMealsInput>
+}
+
+export type UserCreateNestedOneWithoutCookedMealDishesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCookedMealDishesInput, Prisma.UserUncheckedCreateWithoutCookedMealDishesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCookedMealDishesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCookedMealDishesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCookedMealDishesInput, Prisma.UserUncheckedCreateWithoutCookedMealDishesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCookedMealDishesInput
+  upsert?: Prisma.UserUpsertWithoutCookedMealDishesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCookedMealDishesInput, Prisma.UserUpdateWithoutCookedMealDishesInput>, Prisma.UserUncheckedUpdateWithoutCookedMealDishesInput>
 }
 
 export type UserCreateNestedOneWithoutItemChangesInput = {
@@ -640,6 +684,8 @@ export type UserCreateWithoutSessionsInput = {
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishCreateNestedManyWithoutCookedByInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -661,6 +707,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentUncheckedCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealUncheckedCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishUncheckedCreateNestedManyWithoutCookedByInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -698,6 +746,8 @@ export type UserUpdateWithoutSessionsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -719,6 +769,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUncheckedUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUncheckedUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUncheckedUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserCreateWithoutNotificationPreferenceInput = {
@@ -740,6 +792,8 @@ export type UserCreateWithoutNotificationPreferenceInput = {
   locationStockChecks?: Prisma.LocationStockCheckCreateNestedManyWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishCreateNestedManyWithoutCookedByInput
 }
 
 export type UserUncheckedCreateWithoutNotificationPreferenceInput = {
@@ -761,6 +815,8 @@ export type UserUncheckedCreateWithoutNotificationPreferenceInput = {
   locationStockChecks?: Prisma.LocationStockCheckUncheckedCreateNestedManyWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentUncheckedCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealUncheckedCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishUncheckedCreateNestedManyWithoutCookedByInput
 }
 
 export type UserCreateOrConnectWithoutNotificationPreferenceInput = {
@@ -798,6 +854,8 @@ export type UserUpdateWithoutNotificationPreferenceInput = {
   locationStockChecks?: Prisma.LocationStockCheckUpdateManyWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationPreferenceInput = {
@@ -819,6 +877,8 @@ export type UserUncheckedUpdateWithoutNotificationPreferenceInput = {
   locationStockChecks?: Prisma.LocationStockCheckUncheckedUpdateManyWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUncheckedUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUncheckedUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUncheckedUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserCreateWithoutNotificationIntentsInput = {
@@ -840,6 +900,8 @@ export type UserCreateWithoutNotificationIntentsInput = {
   locationStockChecks?: Prisma.LocationStockCheckCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   createdRecipes?: Prisma.RecipeCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishCreateNestedManyWithoutCookedByInput
 }
 
 export type UserUncheckedCreateWithoutNotificationIntentsInput = {
@@ -861,6 +923,8 @@ export type UserUncheckedCreateWithoutNotificationIntentsInput = {
   locationStockChecks?: Prisma.LocationStockCheckUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   createdRecipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealUncheckedCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishUncheckedCreateNestedManyWithoutCookedByInput
 }
 
 export type UserCreateOrConnectWithoutNotificationIntentsInput = {
@@ -898,6 +962,8 @@ export type UserUpdateWithoutNotificationIntentsInput = {
   locationStockChecks?: Prisma.LocationStockCheckUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationIntentsInput = {
@@ -919,6 +985,8 @@ export type UserUncheckedUpdateWithoutNotificationIntentsInput = {
   locationStockChecks?: Prisma.LocationStockCheckUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUncheckedUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUncheckedUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserCreateWithoutMembershipsInput = {
@@ -940,6 +1008,8 @@ export type UserCreateWithoutMembershipsInput = {
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishCreateNestedManyWithoutCookedByInput
 }
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -961,6 +1031,8 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentUncheckedCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealUncheckedCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishUncheckedCreateNestedManyWithoutCookedByInput
 }
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -998,6 +1070,8 @@ export type UserUpdateWithoutMembershipsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -1019,6 +1093,8 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUncheckedUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUncheckedUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUncheckedUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserCreateWithoutCreatedInvitationsInput = {
@@ -1040,6 +1116,8 @@ export type UserCreateWithoutCreatedInvitationsInput = {
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishCreateNestedManyWithoutCookedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedInvitationsInput = {
@@ -1061,6 +1139,8 @@ export type UserUncheckedCreateWithoutCreatedInvitationsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentUncheckedCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealUncheckedCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishUncheckedCreateNestedManyWithoutCookedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedInvitationsInput = {
@@ -1087,6 +1167,8 @@ export type UserCreateWithoutAcceptedInvitationsInput = {
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishCreateNestedManyWithoutCookedByInput
 }
 
 export type UserUncheckedCreateWithoutAcceptedInvitationsInput = {
@@ -1108,6 +1190,8 @@ export type UserUncheckedCreateWithoutAcceptedInvitationsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentUncheckedCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealUncheckedCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishUncheckedCreateNestedManyWithoutCookedByInput
 }
 
 export type UserCreateOrConnectWithoutAcceptedInvitationsInput = {
@@ -1145,6 +1229,8 @@ export type UserUpdateWithoutCreatedInvitationsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedInvitationsInput = {
@@ -1166,6 +1252,8 @@ export type UserUncheckedUpdateWithoutCreatedInvitationsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUncheckedUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUncheckedUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUncheckedUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserUpsertWithoutAcceptedInvitationsInput = {
@@ -1198,6 +1286,8 @@ export type UserUpdateWithoutAcceptedInvitationsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAcceptedInvitationsInput = {
@@ -1219,6 +1309,8 @@ export type UserUncheckedUpdateWithoutAcceptedInvitationsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUncheckedUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUncheckedUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUncheckedUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserCreateWithoutCreatedRecipesInput = {
@@ -1240,6 +1332,8 @@ export type UserCreateWithoutCreatedRecipesInput = {
   locationStockChecks?: Prisma.LocationStockCheckCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentCreateNestedManyWithoutUserInput
+  createdMeals?: Prisma.MealCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishCreateNestedManyWithoutCookedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedRecipesInput = {
@@ -1261,6 +1355,8 @@ export type UserUncheckedCreateWithoutCreatedRecipesInput = {
   locationStockChecks?: Prisma.LocationStockCheckUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentUncheckedCreateNestedManyWithoutUserInput
+  createdMeals?: Prisma.MealUncheckedCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishUncheckedCreateNestedManyWithoutCookedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedRecipesInput = {
@@ -1298,6 +1394,8 @@ export type UserUpdateWithoutCreatedRecipesInput = {
   locationStockChecks?: Prisma.LocationStockCheckUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUpdateManyWithoutUserNestedInput
+  createdMeals?: Prisma.MealUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedRecipesInput = {
@@ -1319,6 +1417,224 @@ export type UserUncheckedUpdateWithoutCreatedRecipesInput = {
   locationStockChecks?: Prisma.LocationStockCheckUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUncheckedUpdateManyWithoutUserNestedInput
+  createdMeals?: Prisma.MealUncheckedUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUncheckedUpdateManyWithoutCookedByNestedInput
+}
+
+export type UserCreateWithoutCreatedMealsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  createdInvitations?: Prisma.HouseholdInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedInvitations?: Prisma.HouseholdInvitationCreateNestedManyWithoutAcceptedByInput
+  inventoryActions?: Prisma.InventoryActionCreateNestedManyWithoutUserInput
+  inventoryStateActions?: Prisma.InventoryStateActionCreateNestedManyWithoutUserInput
+  inventoryUndos?: Prisma.InventoryUndoCreateNestedManyWithoutUserInput
+  itemChanges?: Prisma.InventoryItemChangeCreateNestedManyWithoutActorInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  createdShoppingTrips?: Prisma.ShoppingTripCreateNestedManyWithoutCreatedByInput
+  completedShoppingTrips?: Prisma.ShoppingTripCreateNestedManyWithoutCompletedByInput
+  archivedShoppingTrips?: Prisma.ShoppingTripCreateNestedManyWithoutArchivedByInput
+  stockChecks?: Prisma.TripStockCheckCreateNestedManyWithoutUserInput
+  locationStockChecks?: Prisma.LocationStockCheckCreateNestedManyWithoutUserInput
+  notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  notificationIntents?: Prisma.NotificationIntentCreateNestedManyWithoutUserInput
+  createdRecipes?: Prisma.RecipeCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishCreateNestedManyWithoutCookedByInput
+}
+
+export type UserUncheckedCreateWithoutCreatedMealsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  createdInvitations?: Prisma.HouseholdInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedInvitations?: Prisma.HouseholdInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  inventoryActions?: Prisma.InventoryActionUncheckedCreateNestedManyWithoutUserInput
+  inventoryStateActions?: Prisma.InventoryStateActionUncheckedCreateNestedManyWithoutUserInput
+  inventoryUndos?: Prisma.InventoryUndoUncheckedCreateNestedManyWithoutUserInput
+  itemChanges?: Prisma.InventoryItemChangeUncheckedCreateNestedManyWithoutActorInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  createdShoppingTrips?: Prisma.ShoppingTripUncheckedCreateNestedManyWithoutCreatedByInput
+  completedShoppingTrips?: Prisma.ShoppingTripUncheckedCreateNestedManyWithoutCompletedByInput
+  archivedShoppingTrips?: Prisma.ShoppingTripUncheckedCreateNestedManyWithoutArchivedByInput
+  stockChecks?: Prisma.TripStockCheckUncheckedCreateNestedManyWithoutUserInput
+  locationStockChecks?: Prisma.LocationStockCheckUncheckedCreateNestedManyWithoutUserInput
+  notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  notificationIntents?: Prisma.NotificationIntentUncheckedCreateNestedManyWithoutUserInput
+  createdRecipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishUncheckedCreateNestedManyWithoutCookedByInput
+}
+
+export type UserCreateOrConnectWithoutCreatedMealsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedMealsInput, Prisma.UserUncheckedCreateWithoutCreatedMealsInput>
+}
+
+export type UserUpsertWithoutCreatedMealsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedMealsInput, Prisma.UserUncheckedUpdateWithoutCreatedMealsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedMealsInput, Prisma.UserUncheckedCreateWithoutCreatedMealsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedMealsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedMealsInput, Prisma.UserUncheckedUpdateWithoutCreatedMealsInput>
+}
+
+export type UserUpdateWithoutCreatedMealsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  createdInvitations?: Prisma.HouseholdInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedInvitations?: Prisma.HouseholdInvitationUpdateManyWithoutAcceptedByNestedInput
+  inventoryActions?: Prisma.InventoryActionUpdateManyWithoutUserNestedInput
+  inventoryStateActions?: Prisma.InventoryStateActionUpdateManyWithoutUserNestedInput
+  inventoryUndos?: Prisma.InventoryUndoUpdateManyWithoutUserNestedInput
+  itemChanges?: Prisma.InventoryItemChangeUpdateManyWithoutActorNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  createdShoppingTrips?: Prisma.ShoppingTripUpdateManyWithoutCreatedByNestedInput
+  completedShoppingTrips?: Prisma.ShoppingTripUpdateManyWithoutCompletedByNestedInput
+  archivedShoppingTrips?: Prisma.ShoppingTripUpdateManyWithoutArchivedByNestedInput
+  stockChecks?: Prisma.TripStockCheckUpdateManyWithoutUserNestedInput
+  locationStockChecks?: Prisma.LocationStockCheckUpdateManyWithoutUserNestedInput
+  notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  notificationIntents?: Prisma.NotificationIntentUpdateManyWithoutUserNestedInput
+  createdRecipes?: Prisma.RecipeUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUpdateManyWithoutCookedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedMealsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  createdInvitations?: Prisma.HouseholdInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedInvitations?: Prisma.HouseholdInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  inventoryActions?: Prisma.InventoryActionUncheckedUpdateManyWithoutUserNestedInput
+  inventoryStateActions?: Prisma.InventoryStateActionUncheckedUpdateManyWithoutUserNestedInput
+  inventoryUndos?: Prisma.InventoryUndoUncheckedUpdateManyWithoutUserNestedInput
+  itemChanges?: Prisma.InventoryItemChangeUncheckedUpdateManyWithoutActorNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdShoppingTrips?: Prisma.ShoppingTripUncheckedUpdateManyWithoutCreatedByNestedInput
+  completedShoppingTrips?: Prisma.ShoppingTripUncheckedUpdateManyWithoutCompletedByNestedInput
+  archivedShoppingTrips?: Prisma.ShoppingTripUncheckedUpdateManyWithoutArchivedByNestedInput
+  stockChecks?: Prisma.TripStockCheckUncheckedUpdateManyWithoutUserNestedInput
+  locationStockChecks?: Prisma.LocationStockCheckUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  notificationIntents?: Prisma.NotificationIntentUncheckedUpdateManyWithoutUserNestedInput
+  createdRecipes?: Prisma.RecipeUncheckedUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUncheckedUpdateManyWithoutCookedByNestedInput
+}
+
+export type UserCreateWithoutCookedMealDishesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  memberships?: Prisma.MembershipCreateNestedManyWithoutUserInput
+  createdInvitations?: Prisma.HouseholdInvitationCreateNestedManyWithoutCreatedByInput
+  acceptedInvitations?: Prisma.HouseholdInvitationCreateNestedManyWithoutAcceptedByInput
+  inventoryActions?: Prisma.InventoryActionCreateNestedManyWithoutUserInput
+  inventoryStateActions?: Prisma.InventoryStateActionCreateNestedManyWithoutUserInput
+  inventoryUndos?: Prisma.InventoryUndoCreateNestedManyWithoutUserInput
+  itemChanges?: Prisma.InventoryItemChangeCreateNestedManyWithoutActorInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  createdShoppingTrips?: Prisma.ShoppingTripCreateNestedManyWithoutCreatedByInput
+  completedShoppingTrips?: Prisma.ShoppingTripCreateNestedManyWithoutCompletedByInput
+  archivedShoppingTrips?: Prisma.ShoppingTripCreateNestedManyWithoutArchivedByInput
+  stockChecks?: Prisma.TripStockCheckCreateNestedManyWithoutUserInput
+  locationStockChecks?: Prisma.LocationStockCheckCreateNestedManyWithoutUserInput
+  notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  notificationIntents?: Prisma.NotificationIntentCreateNestedManyWithoutUserInput
+  createdRecipes?: Prisma.RecipeCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutCookedMealDishesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  memberships?: Prisma.MembershipUncheckedCreateNestedManyWithoutUserInput
+  createdInvitations?: Prisma.HouseholdInvitationUncheckedCreateNestedManyWithoutCreatedByInput
+  acceptedInvitations?: Prisma.HouseholdInvitationUncheckedCreateNestedManyWithoutAcceptedByInput
+  inventoryActions?: Prisma.InventoryActionUncheckedCreateNestedManyWithoutUserInput
+  inventoryStateActions?: Prisma.InventoryStateActionUncheckedCreateNestedManyWithoutUserInput
+  inventoryUndos?: Prisma.InventoryUndoUncheckedCreateNestedManyWithoutUserInput
+  itemChanges?: Prisma.InventoryItemChangeUncheckedCreateNestedManyWithoutActorInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  createdShoppingTrips?: Prisma.ShoppingTripUncheckedCreateNestedManyWithoutCreatedByInput
+  completedShoppingTrips?: Prisma.ShoppingTripUncheckedCreateNestedManyWithoutCompletedByInput
+  archivedShoppingTrips?: Prisma.ShoppingTripUncheckedCreateNestedManyWithoutArchivedByInput
+  stockChecks?: Prisma.TripStockCheckUncheckedCreateNestedManyWithoutUserInput
+  locationStockChecks?: Prisma.LocationStockCheckUncheckedCreateNestedManyWithoutUserInput
+  notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  notificationIntents?: Prisma.NotificationIntentUncheckedCreateNestedManyWithoutUserInput
+  createdRecipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutCookedMealDishesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCookedMealDishesInput, Prisma.UserUncheckedCreateWithoutCookedMealDishesInput>
+}
+
+export type UserUpsertWithoutCookedMealDishesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCookedMealDishesInput, Prisma.UserUncheckedUpdateWithoutCookedMealDishesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCookedMealDishesInput, Prisma.UserUncheckedCreateWithoutCookedMealDishesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCookedMealDishesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCookedMealDishesInput, Prisma.UserUncheckedUpdateWithoutCookedMealDishesInput>
+}
+
+export type UserUpdateWithoutCookedMealDishesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  memberships?: Prisma.MembershipUpdateManyWithoutUserNestedInput
+  createdInvitations?: Prisma.HouseholdInvitationUpdateManyWithoutCreatedByNestedInput
+  acceptedInvitations?: Prisma.HouseholdInvitationUpdateManyWithoutAcceptedByNestedInput
+  inventoryActions?: Prisma.InventoryActionUpdateManyWithoutUserNestedInput
+  inventoryStateActions?: Prisma.InventoryStateActionUpdateManyWithoutUserNestedInput
+  inventoryUndos?: Prisma.InventoryUndoUpdateManyWithoutUserNestedInput
+  itemChanges?: Prisma.InventoryItemChangeUpdateManyWithoutActorNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  createdShoppingTrips?: Prisma.ShoppingTripUpdateManyWithoutCreatedByNestedInput
+  completedShoppingTrips?: Prisma.ShoppingTripUpdateManyWithoutCompletedByNestedInput
+  archivedShoppingTrips?: Prisma.ShoppingTripUpdateManyWithoutArchivedByNestedInput
+  stockChecks?: Prisma.TripStockCheckUpdateManyWithoutUserNestedInput
+  locationStockChecks?: Prisma.LocationStockCheckUpdateManyWithoutUserNestedInput
+  notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  notificationIntents?: Prisma.NotificationIntentUpdateManyWithoutUserNestedInput
+  createdRecipes?: Prisma.RecipeUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCookedMealDishesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  memberships?: Prisma.MembershipUncheckedUpdateManyWithoutUserNestedInput
+  createdInvitations?: Prisma.HouseholdInvitationUncheckedUpdateManyWithoutCreatedByNestedInput
+  acceptedInvitations?: Prisma.HouseholdInvitationUncheckedUpdateManyWithoutAcceptedByNestedInput
+  inventoryActions?: Prisma.InventoryActionUncheckedUpdateManyWithoutUserNestedInput
+  inventoryStateActions?: Prisma.InventoryStateActionUncheckedUpdateManyWithoutUserNestedInput
+  inventoryUndos?: Prisma.InventoryUndoUncheckedUpdateManyWithoutUserNestedInput
+  itemChanges?: Prisma.InventoryItemChangeUncheckedUpdateManyWithoutActorNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  createdShoppingTrips?: Prisma.ShoppingTripUncheckedUpdateManyWithoutCreatedByNestedInput
+  completedShoppingTrips?: Prisma.ShoppingTripUncheckedUpdateManyWithoutCompletedByNestedInput
+  archivedShoppingTrips?: Prisma.ShoppingTripUncheckedUpdateManyWithoutArchivedByNestedInput
+  stockChecks?: Prisma.TripStockCheckUncheckedUpdateManyWithoutUserNestedInput
+  locationStockChecks?: Prisma.LocationStockCheckUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  notificationIntents?: Prisma.NotificationIntentUncheckedUpdateManyWithoutUserNestedInput
+  createdRecipes?: Prisma.RecipeUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutItemChangesInput = {
@@ -1340,6 +1656,8 @@ export type UserCreateWithoutItemChangesInput = {
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishCreateNestedManyWithoutCookedByInput
 }
 
 export type UserUncheckedCreateWithoutItemChangesInput = {
@@ -1361,6 +1679,8 @@ export type UserUncheckedCreateWithoutItemChangesInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentUncheckedCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealUncheckedCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishUncheckedCreateNestedManyWithoutCookedByInput
 }
 
 export type UserCreateOrConnectWithoutItemChangesInput = {
@@ -1398,6 +1718,8 @@ export type UserUpdateWithoutItemChangesInput = {
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutItemChangesInput = {
@@ -1419,6 +1741,8 @@ export type UserUncheckedUpdateWithoutItemChangesInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUncheckedUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUncheckedUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUncheckedUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserCreateWithoutInventoryStateActionsInput = {
@@ -1440,6 +1764,8 @@ export type UserCreateWithoutInventoryStateActionsInput = {
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishCreateNestedManyWithoutCookedByInput
 }
 
 export type UserUncheckedCreateWithoutInventoryStateActionsInput = {
@@ -1461,6 +1787,8 @@ export type UserUncheckedCreateWithoutInventoryStateActionsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentUncheckedCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealUncheckedCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishUncheckedCreateNestedManyWithoutCookedByInput
 }
 
 export type UserCreateOrConnectWithoutInventoryStateActionsInput = {
@@ -1498,6 +1826,8 @@ export type UserUpdateWithoutInventoryStateActionsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInventoryStateActionsInput = {
@@ -1519,6 +1849,8 @@ export type UserUncheckedUpdateWithoutInventoryStateActionsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUncheckedUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUncheckedUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUncheckedUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserCreateWithoutCreatedShoppingTripsInput = {
@@ -1540,6 +1872,8 @@ export type UserCreateWithoutCreatedShoppingTripsInput = {
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishCreateNestedManyWithoutCookedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedShoppingTripsInput = {
@@ -1561,6 +1895,8 @@ export type UserUncheckedCreateWithoutCreatedShoppingTripsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentUncheckedCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealUncheckedCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishUncheckedCreateNestedManyWithoutCookedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedShoppingTripsInput = {
@@ -1587,6 +1923,8 @@ export type UserCreateWithoutCompletedShoppingTripsInput = {
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishCreateNestedManyWithoutCookedByInput
 }
 
 export type UserUncheckedCreateWithoutCompletedShoppingTripsInput = {
@@ -1608,6 +1946,8 @@ export type UserUncheckedCreateWithoutCompletedShoppingTripsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentUncheckedCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealUncheckedCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishUncheckedCreateNestedManyWithoutCookedByInput
 }
 
 export type UserCreateOrConnectWithoutCompletedShoppingTripsInput = {
@@ -1634,6 +1974,8 @@ export type UserCreateWithoutArchivedShoppingTripsInput = {
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishCreateNestedManyWithoutCookedByInput
 }
 
 export type UserUncheckedCreateWithoutArchivedShoppingTripsInput = {
@@ -1655,6 +1997,8 @@ export type UserUncheckedCreateWithoutArchivedShoppingTripsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentUncheckedCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealUncheckedCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishUncheckedCreateNestedManyWithoutCookedByInput
 }
 
 export type UserCreateOrConnectWithoutArchivedShoppingTripsInput = {
@@ -1692,6 +2036,8 @@ export type UserUpdateWithoutCreatedShoppingTripsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedShoppingTripsInput = {
@@ -1713,6 +2059,8 @@ export type UserUncheckedUpdateWithoutCreatedShoppingTripsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUncheckedUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUncheckedUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUncheckedUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserUpsertWithoutCompletedShoppingTripsInput = {
@@ -1745,6 +2093,8 @@ export type UserUpdateWithoutCompletedShoppingTripsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCompletedShoppingTripsInput = {
@@ -1766,6 +2116,8 @@ export type UserUncheckedUpdateWithoutCompletedShoppingTripsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUncheckedUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUncheckedUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUncheckedUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserUpsertWithoutArchivedShoppingTripsInput = {
@@ -1798,6 +2150,8 @@ export type UserUpdateWithoutArchivedShoppingTripsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutArchivedShoppingTripsInput = {
@@ -1819,6 +2173,8 @@ export type UserUncheckedUpdateWithoutArchivedShoppingTripsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUncheckedUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUncheckedUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUncheckedUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserCreateWithoutStockChecksInput = {
@@ -1840,6 +2196,8 @@ export type UserCreateWithoutStockChecksInput = {
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishCreateNestedManyWithoutCookedByInput
 }
 
 export type UserUncheckedCreateWithoutStockChecksInput = {
@@ -1861,6 +2219,8 @@ export type UserUncheckedCreateWithoutStockChecksInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentUncheckedCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealUncheckedCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishUncheckedCreateNestedManyWithoutCookedByInput
 }
 
 export type UserCreateOrConnectWithoutStockChecksInput = {
@@ -1898,6 +2258,8 @@ export type UserUpdateWithoutStockChecksInput = {
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStockChecksInput = {
@@ -1919,6 +2281,8 @@ export type UserUncheckedUpdateWithoutStockChecksInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUncheckedUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUncheckedUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUncheckedUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserCreateWithoutLocationStockChecksInput = {
@@ -1940,6 +2304,8 @@ export type UserCreateWithoutLocationStockChecksInput = {
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishCreateNestedManyWithoutCookedByInput
 }
 
 export type UserUncheckedCreateWithoutLocationStockChecksInput = {
@@ -1961,6 +2327,8 @@ export type UserUncheckedCreateWithoutLocationStockChecksInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentUncheckedCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealUncheckedCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishUncheckedCreateNestedManyWithoutCookedByInput
 }
 
 export type UserCreateOrConnectWithoutLocationStockChecksInput = {
@@ -1998,6 +2366,8 @@ export type UserUpdateWithoutLocationStockChecksInput = {
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLocationStockChecksInput = {
@@ -2019,6 +2389,8 @@ export type UserUncheckedUpdateWithoutLocationStockChecksInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUncheckedUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUncheckedUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUncheckedUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserCreateWithoutInventoryActionsInput = {
@@ -2040,6 +2412,8 @@ export type UserCreateWithoutInventoryActionsInput = {
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishCreateNestedManyWithoutCookedByInput
 }
 
 export type UserUncheckedCreateWithoutInventoryActionsInput = {
@@ -2061,6 +2435,8 @@ export type UserUncheckedCreateWithoutInventoryActionsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentUncheckedCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealUncheckedCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishUncheckedCreateNestedManyWithoutCookedByInput
 }
 
 export type UserCreateOrConnectWithoutInventoryActionsInput = {
@@ -2098,6 +2474,8 @@ export type UserUpdateWithoutInventoryActionsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInventoryActionsInput = {
@@ -2119,6 +2497,8 @@ export type UserUncheckedUpdateWithoutInventoryActionsInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUncheckedUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUncheckedUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUncheckedUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserCreateWithoutInventoryUndosInput = {
@@ -2140,6 +2520,8 @@ export type UserCreateWithoutInventoryUndosInput = {
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishCreateNestedManyWithoutCookedByInput
 }
 
 export type UserUncheckedCreateWithoutInventoryUndosInput = {
@@ -2161,6 +2543,8 @@ export type UserUncheckedCreateWithoutInventoryUndosInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationIntents?: Prisma.NotificationIntentUncheckedCreateNestedManyWithoutUserInput
   createdRecipes?: Prisma.RecipeUncheckedCreateNestedManyWithoutCreatedByInput
+  createdMeals?: Prisma.MealUncheckedCreateNestedManyWithoutCreatedByInput
+  cookedMealDishes?: Prisma.MealDishUncheckedCreateNestedManyWithoutCookedByInput
 }
 
 export type UserCreateOrConnectWithoutInventoryUndosInput = {
@@ -2198,6 +2582,8 @@ export type UserUpdateWithoutInventoryUndosInput = {
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUpdateManyWithoutCookedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInventoryUndosInput = {
@@ -2219,6 +2605,8 @@ export type UserUncheckedUpdateWithoutInventoryUndosInput = {
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationIntents?: Prisma.NotificationIntentUncheckedUpdateManyWithoutUserNestedInput
   createdRecipes?: Prisma.RecipeUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdMeals?: Prisma.MealUncheckedUpdateManyWithoutCreatedByNestedInput
+  cookedMealDishes?: Prisma.MealDishUncheckedUpdateManyWithoutCookedByNestedInput
 }
 
 
@@ -2242,6 +2630,8 @@ export type UserCountOutputType = {
   locationStockChecks: number
   notificationIntents: number
   createdRecipes: number
+  createdMeals: number
+  cookedMealDishes: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2260,6 +2650,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   locationStockChecks?: boolean | UserCountOutputTypeCountLocationStockChecksArgs
   notificationIntents?: boolean | UserCountOutputTypeCountNotificationIntentsArgs
   createdRecipes?: boolean | UserCountOutputTypeCountCreatedRecipesArgs
+  createdMeals?: boolean | UserCountOutputTypeCountCreatedMealsArgs
+  cookedMealDishes?: boolean | UserCountOutputTypeCountCookedMealDishesArgs
 }
 
 /**
@@ -2377,6 +2769,20 @@ export type UserCountOutputTypeCountCreatedRecipesArgs<ExtArgs extends runtime.T
   where?: Prisma.RecipeWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedMealsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MealWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCookedMealDishesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MealDishWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2398,6 +2804,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   notificationPreference?: boolean | Prisma.User$notificationPreferenceArgs<ExtArgs>
   notificationIntents?: boolean | Prisma.User$notificationIntentsArgs<ExtArgs>
   createdRecipes?: boolean | Prisma.User$createdRecipesArgs<ExtArgs>
+  createdMeals?: boolean | Prisma.User$createdMealsArgs<ExtArgs>
+  cookedMealDishes?: boolean | Prisma.User$cookedMealDishesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2437,6 +2845,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   notificationPreference?: boolean | Prisma.User$notificationPreferenceArgs<ExtArgs>
   notificationIntents?: boolean | Prisma.User$notificationIntentsArgs<ExtArgs>
   createdRecipes?: boolean | Prisma.User$createdRecipesArgs<ExtArgs>
+  createdMeals?: boolean | Prisma.User$createdMealsArgs<ExtArgs>
+  cookedMealDishes?: boolean | Prisma.User$cookedMealDishesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2461,6 +2871,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     notificationPreference: Prisma.$NotificationPreferencePayload<ExtArgs> | null
     notificationIntents: Prisma.$NotificationIntentPayload<ExtArgs>[]
     createdRecipes: Prisma.$RecipePayload<ExtArgs>[]
+    createdMeals: Prisma.$MealPayload<ExtArgs>[]
+    cookedMealDishes: Prisma.$MealDishPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2876,6 +3288,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   notificationPreference<T extends Prisma.User$notificationPreferenceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationPreferenceArgs<ExtArgs>>): Prisma.Prisma__NotificationPreferenceClient<runtime.Types.Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   notificationIntents<T extends Prisma.User$notificationIntentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationIntentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationIntentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdRecipes<T extends Prisma.User$createdRecipesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdRecipesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecipePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdMeals<T extends Prisma.User$createdMealsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdMealsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MealPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  cookedMealDishes<T extends Prisma.User$cookedMealDishesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$cookedMealDishesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MealDishPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3677,6 +4091,54 @@ export type User$createdRecipesArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.RecipeScalarFieldEnum | Prisma.RecipeScalarFieldEnum[]
+}
+
+/**
+ * User.createdMeals
+ */
+export type User$createdMealsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Meal
+   */
+  select?: Prisma.MealSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Meal
+   */
+  omit?: Prisma.MealOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MealInclude<ExtArgs> | null
+  where?: Prisma.MealWhereInput
+  orderBy?: Prisma.MealOrderByWithRelationInput | Prisma.MealOrderByWithRelationInput[]
+  cursor?: Prisma.MealWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MealScalarFieldEnum | Prisma.MealScalarFieldEnum[]
+}
+
+/**
+ * User.cookedMealDishes
+ */
+export type User$cookedMealDishesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MealDish
+   */
+  select?: Prisma.MealDishSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MealDish
+   */
+  omit?: Prisma.MealDishOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MealDishInclude<ExtArgs> | null
+  where?: Prisma.MealDishWhereInput
+  orderBy?: Prisma.MealDishOrderByWithRelationInput | Prisma.MealDishOrderByWithRelationInput[]
+  cursor?: Prisma.MealDishWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MealDishScalarFieldEnum | Prisma.MealDishScalarFieldEnum[]
 }
 
 /**

@@ -4,9 +4,12 @@ import { PrismaModule } from '../prisma/prisma.module.js';
 import { RecipesController } from './recipes.controller.js';
 import { RecipesService } from './recipes.service.js';
 
+import { MealPlansController } from './meal-plans.controller.js';
+import { MealPlansService } from './meal-plans.service.js';
+
 @Module({
   imports: [AuthModule, PrismaModule],
-  controllers: [RecipesController],
-  providers: [RecipesService],
+  controllers: [RecipesController, MealPlansController],
+  providers: [RecipesService, MealPlansService],
 })
 export class RecipesModule {}

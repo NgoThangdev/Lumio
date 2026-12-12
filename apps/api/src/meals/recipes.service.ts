@@ -199,6 +199,11 @@ export class RecipesService {
   archive(actorId: string, householdId: string, recipeId: string) {
     return this.active(actorId, householdId, async (tx) => {
       await this.lockRecipe(tx, householdId, recipeId);
+      const planned = await tx.mealDish.findFirst({
+        where: { recipeId, meal: { status: 'PLANNED' } },
+        select: { id: true },
+      });
+      if (planned) throw new ConflictException('RECIPE_IN_PLANNED_MEAL');
       await tx.recipe.update({
         where: { id: recipeId },
         data: { archivedAt: new Date() },

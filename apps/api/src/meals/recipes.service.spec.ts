@@ -55,6 +55,7 @@ function setup() {
       create: vi.fn().mockResolvedValue({ id: 'recipe' }),
       update: vi.fn().mockResolvedValue({ id: 'recipe' }),
     },
+    mealDish: { findFirst: vi.fn().mockResolvedValue(null) },
     recipeIngredient: { deleteMany: vi.fn(), createMany: vi.fn() },
   };
   const prisma = {
@@ -195,6 +196,17 @@ describe('RecipesService', () => {
         where: { householdId: 'home', archivedAt: null },
         orderBy: [{ nameKey: 'asc' }, { id: 'asc' }],
       }),
+    );
+  });
+  it('blocks archive after locking a recipe used by a planned meal', async () => {
+    const { service, tx } = setup();
+    tx.mealDish.findFirst.mockResolvedValue({ id: 'dish' });
+    await expect(service.archive('actor', 'home', 'recipe')).rejects.toThrow(
+      'RECIPE_IN_PLANNED_MEAL',
+    );
+    expect(tx.recipe.update).not.toHaveBeenCalled();
+    expect(tx.$queryRaw.mock.invocationCallOrder[0]).toBeLessThan(
+      tx.mealDish.findFirst.mock.invocationCallOrder[0],
     );
   });
   it('archives without removing ingredients', async () => {

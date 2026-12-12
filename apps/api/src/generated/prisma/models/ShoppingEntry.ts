@@ -51,6 +51,7 @@ export type ShoppingEntryMinAggregateOutputType = {
   freezeDate: Date | null
   locationId: string | null
   moveToTripId: string | null
+  mealId: string | null
 }
 
 export type ShoppingEntryMaxAggregateOutputType = {
@@ -68,6 +69,7 @@ export type ShoppingEntryMaxAggregateOutputType = {
   freezeDate: Date | null
   locationId: string | null
   moveToTripId: string | null
+  mealId: string | null
 }
 
 export type ShoppingEntryCountAggregateOutputType = {
@@ -85,6 +87,7 @@ export type ShoppingEntryCountAggregateOutputType = {
   freezeDate: number
   locationId: number
   moveToTripId: number
+  mealId: number
   _all: number
 }
 
@@ -114,6 +117,7 @@ export type ShoppingEntryMinAggregateInputType = {
   freezeDate?: true
   locationId?: true
   moveToTripId?: true
+  mealId?: true
 }
 
 export type ShoppingEntryMaxAggregateInputType = {
@@ -131,6 +135,7 @@ export type ShoppingEntryMaxAggregateInputType = {
   freezeDate?: true
   locationId?: true
   moveToTripId?: true
+  mealId?: true
 }
 
 export type ShoppingEntryCountAggregateInputType = {
@@ -148,6 +153,7 @@ export type ShoppingEntryCountAggregateInputType = {
   freezeDate?: true
   locationId?: true
   moveToTripId?: true
+  mealId?: true
   _all?: true
 }
 
@@ -252,6 +258,7 @@ export type ShoppingEntryGroupByOutputType = {
   freezeDate: Date | null
   locationId: string | null
   moveToTripId: string | null
+  mealId: string | null
   _count: ShoppingEntryCountAggregateOutputType | null
   _avg: ShoppingEntryAvgAggregateOutputType | null
   _sum: ShoppingEntrySumAggregateOutputType | null
@@ -292,6 +299,8 @@ export type ShoppingEntryWhereInput = {
   freezeDate?: Prisma.DateTimeNullableFilter<"ShoppingEntry"> | Date | string | null
   locationId?: Prisma.StringNullableFilter<"ShoppingEntry"> | string | null
   moveToTripId?: Prisma.StringNullableFilter<"ShoppingEntry"> | string | null
+  mealId?: Prisma.StringNullableFilter<"ShoppingEntry"> | string | null
+  meal?: Prisma.XOR<Prisma.MealNullableScalarRelationFilter, Prisma.MealWhereInput> | null
   trip?: Prisma.XOR<Prisma.ShoppingTripScalarRelationFilter, Prisma.ShoppingTripWhereInput>
   moveToTrip?: Prisma.XOR<Prisma.ShoppingTripNullableScalarRelationFilter, Prisma.ShoppingTripWhereInput> | null
   item?: Prisma.XOR<Prisma.InventoryItemScalarRelationFilter, Prisma.InventoryItemWhereInput>
@@ -313,6 +322,8 @@ export type ShoppingEntryOrderByWithRelationInput = {
   freezeDate?: Prisma.SortOrderInput | Prisma.SortOrder
   locationId?: Prisma.SortOrderInput | Prisma.SortOrder
   moveToTripId?: Prisma.SortOrderInput | Prisma.SortOrder
+  mealId?: Prisma.SortOrderInput | Prisma.SortOrder
+  meal?: Prisma.MealOrderByWithRelationInput
   trip?: Prisma.ShoppingTripOrderByWithRelationInput
   moveToTrip?: Prisma.ShoppingTripOrderByWithRelationInput
   item?: Prisma.InventoryItemOrderByWithRelationInput
@@ -338,6 +349,8 @@ export type ShoppingEntryWhereUniqueInput = Prisma.AtLeast<{
   freezeDate?: Prisma.DateTimeNullableFilter<"ShoppingEntry"> | Date | string | null
   locationId?: Prisma.StringNullableFilter<"ShoppingEntry"> | string | null
   moveToTripId?: Prisma.StringNullableFilter<"ShoppingEntry"> | string | null
+  mealId?: Prisma.StringNullableFilter<"ShoppingEntry"> | string | null
+  meal?: Prisma.XOR<Prisma.MealNullableScalarRelationFilter, Prisma.MealWhereInput> | null
   trip?: Prisma.XOR<Prisma.ShoppingTripScalarRelationFilter, Prisma.ShoppingTripWhereInput>
   moveToTrip?: Prisma.XOR<Prisma.ShoppingTripNullableScalarRelationFilter, Prisma.ShoppingTripWhereInput> | null
   item?: Prisma.XOR<Prisma.InventoryItemScalarRelationFilter, Prisma.InventoryItemWhereInput>
@@ -359,6 +372,7 @@ export type ShoppingEntryOrderByWithAggregationInput = {
   freezeDate?: Prisma.SortOrderInput | Prisma.SortOrder
   locationId?: Prisma.SortOrderInput | Prisma.SortOrder
   moveToTripId?: Prisma.SortOrderInput | Prisma.SortOrder
+  mealId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ShoppingEntryCountOrderByAggregateInput
   _avg?: Prisma.ShoppingEntryAvgOrderByAggregateInput
   _max?: Prisma.ShoppingEntryMaxOrderByAggregateInput
@@ -384,6 +398,7 @@ export type ShoppingEntryScalarWhereWithAggregatesInput = {
   freezeDate?: Prisma.DateTimeNullableWithAggregatesFilter<"ShoppingEntry"> | Date | string | null
   locationId?: Prisma.StringNullableWithAggregatesFilter<"ShoppingEntry"> | string | null
   moveToTripId?: Prisma.StringNullableWithAggregatesFilter<"ShoppingEntry"> | string | null
+  mealId?: Prisma.StringNullableWithAggregatesFilter<"ShoppingEntry"> | string | null
 }
 
 export type ShoppingEntryCreateInput = {
@@ -397,6 +412,7 @@ export type ShoppingEntryCreateInput = {
   expiryDate?: Date | string | null
   purchaseDate?: Date | string | null
   freezeDate?: Date | string | null
+  meal?: Prisma.MealCreateNestedOneWithoutShoppingEntriesInput
   trip: Prisma.ShoppingTripCreateNestedOneWithoutEntriesInput
   moveToTrip?: Prisma.ShoppingTripCreateNestedOneWithoutIncomingMovesInput
   item: Prisma.InventoryItemCreateNestedOneWithoutShoppingEntriesInput
@@ -418,6 +434,7 @@ export type ShoppingEntryUncheckedCreateInput = {
   freezeDate?: Date | string | null
   locationId?: string | null
   moveToTripId?: string | null
+  mealId?: string | null
 }
 
 export type ShoppingEntryUpdateInput = {
@@ -431,6 +448,7 @@ export type ShoppingEntryUpdateInput = {
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   freezeDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  meal?: Prisma.MealUpdateOneWithoutShoppingEntriesNestedInput
   trip?: Prisma.ShoppingTripUpdateOneRequiredWithoutEntriesNestedInput
   moveToTrip?: Prisma.ShoppingTripUpdateOneWithoutIncomingMovesNestedInput
   item?: Prisma.InventoryItemUpdateOneRequiredWithoutShoppingEntriesNestedInput
@@ -452,6 +470,7 @@ export type ShoppingEntryUncheckedUpdateInput = {
   freezeDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   moveToTripId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mealId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ShoppingEntryCreateManyInput = {
@@ -469,6 +488,7 @@ export type ShoppingEntryCreateManyInput = {
   freezeDate?: Date | string | null
   locationId?: string | null
   moveToTripId?: string | null
+  mealId?: string | null
 }
 
 export type ShoppingEntryUpdateManyMutationInput = {
@@ -499,6 +519,7 @@ export type ShoppingEntryUncheckedUpdateManyInput = {
   freezeDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   moveToTripId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mealId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ShoppingEntryListRelationFilter = {
@@ -531,6 +552,7 @@ export type ShoppingEntryCountOrderByAggregateInput = {
   freezeDate?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
   moveToTripId?: Prisma.SortOrder
+  mealId?: Prisma.SortOrder
 }
 
 export type ShoppingEntryAvgOrderByAggregateInput = {
@@ -553,6 +575,7 @@ export type ShoppingEntryMaxOrderByAggregateInput = {
   freezeDate?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
   moveToTripId?: Prisma.SortOrder
+  mealId?: Prisma.SortOrder
 }
 
 export type ShoppingEntryMinOrderByAggregateInput = {
@@ -570,6 +593,7 @@ export type ShoppingEntryMinOrderByAggregateInput = {
   freezeDate?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
   moveToTripId?: Prisma.SortOrder
+  mealId?: Prisma.SortOrder
 }
 
 export type ShoppingEntrySumOrderByAggregateInput = {
@@ -658,6 +682,48 @@ export type ShoppingEntryUncheckedUpdateManyWithoutItemNestedInput = {
   connect?: Prisma.ShoppingEntryWhereUniqueInput | Prisma.ShoppingEntryWhereUniqueInput[]
   update?: Prisma.ShoppingEntryUpdateWithWhereUniqueWithoutItemInput | Prisma.ShoppingEntryUpdateWithWhereUniqueWithoutItemInput[]
   updateMany?: Prisma.ShoppingEntryUpdateManyWithWhereWithoutItemInput | Prisma.ShoppingEntryUpdateManyWithWhereWithoutItemInput[]
+  deleteMany?: Prisma.ShoppingEntryScalarWhereInput | Prisma.ShoppingEntryScalarWhereInput[]
+}
+
+export type ShoppingEntryCreateNestedManyWithoutMealInput = {
+  create?: Prisma.XOR<Prisma.ShoppingEntryCreateWithoutMealInput, Prisma.ShoppingEntryUncheckedCreateWithoutMealInput> | Prisma.ShoppingEntryCreateWithoutMealInput[] | Prisma.ShoppingEntryUncheckedCreateWithoutMealInput[]
+  connectOrCreate?: Prisma.ShoppingEntryCreateOrConnectWithoutMealInput | Prisma.ShoppingEntryCreateOrConnectWithoutMealInput[]
+  createMany?: Prisma.ShoppingEntryCreateManyMealInputEnvelope
+  connect?: Prisma.ShoppingEntryWhereUniqueInput | Prisma.ShoppingEntryWhereUniqueInput[]
+}
+
+export type ShoppingEntryUncheckedCreateNestedManyWithoutMealInput = {
+  create?: Prisma.XOR<Prisma.ShoppingEntryCreateWithoutMealInput, Prisma.ShoppingEntryUncheckedCreateWithoutMealInput> | Prisma.ShoppingEntryCreateWithoutMealInput[] | Prisma.ShoppingEntryUncheckedCreateWithoutMealInput[]
+  connectOrCreate?: Prisma.ShoppingEntryCreateOrConnectWithoutMealInput | Prisma.ShoppingEntryCreateOrConnectWithoutMealInput[]
+  createMany?: Prisma.ShoppingEntryCreateManyMealInputEnvelope
+  connect?: Prisma.ShoppingEntryWhereUniqueInput | Prisma.ShoppingEntryWhereUniqueInput[]
+}
+
+export type ShoppingEntryUpdateManyWithoutMealNestedInput = {
+  create?: Prisma.XOR<Prisma.ShoppingEntryCreateWithoutMealInput, Prisma.ShoppingEntryUncheckedCreateWithoutMealInput> | Prisma.ShoppingEntryCreateWithoutMealInput[] | Prisma.ShoppingEntryUncheckedCreateWithoutMealInput[]
+  connectOrCreate?: Prisma.ShoppingEntryCreateOrConnectWithoutMealInput | Prisma.ShoppingEntryCreateOrConnectWithoutMealInput[]
+  upsert?: Prisma.ShoppingEntryUpsertWithWhereUniqueWithoutMealInput | Prisma.ShoppingEntryUpsertWithWhereUniqueWithoutMealInput[]
+  createMany?: Prisma.ShoppingEntryCreateManyMealInputEnvelope
+  set?: Prisma.ShoppingEntryWhereUniqueInput | Prisma.ShoppingEntryWhereUniqueInput[]
+  disconnect?: Prisma.ShoppingEntryWhereUniqueInput | Prisma.ShoppingEntryWhereUniqueInput[]
+  delete?: Prisma.ShoppingEntryWhereUniqueInput | Prisma.ShoppingEntryWhereUniqueInput[]
+  connect?: Prisma.ShoppingEntryWhereUniqueInput | Prisma.ShoppingEntryWhereUniqueInput[]
+  update?: Prisma.ShoppingEntryUpdateWithWhereUniqueWithoutMealInput | Prisma.ShoppingEntryUpdateWithWhereUniqueWithoutMealInput[]
+  updateMany?: Prisma.ShoppingEntryUpdateManyWithWhereWithoutMealInput | Prisma.ShoppingEntryUpdateManyWithWhereWithoutMealInput[]
+  deleteMany?: Prisma.ShoppingEntryScalarWhereInput | Prisma.ShoppingEntryScalarWhereInput[]
+}
+
+export type ShoppingEntryUncheckedUpdateManyWithoutMealNestedInput = {
+  create?: Prisma.XOR<Prisma.ShoppingEntryCreateWithoutMealInput, Prisma.ShoppingEntryUncheckedCreateWithoutMealInput> | Prisma.ShoppingEntryCreateWithoutMealInput[] | Prisma.ShoppingEntryUncheckedCreateWithoutMealInput[]
+  connectOrCreate?: Prisma.ShoppingEntryCreateOrConnectWithoutMealInput | Prisma.ShoppingEntryCreateOrConnectWithoutMealInput[]
+  upsert?: Prisma.ShoppingEntryUpsertWithWhereUniqueWithoutMealInput | Prisma.ShoppingEntryUpsertWithWhereUniqueWithoutMealInput[]
+  createMany?: Prisma.ShoppingEntryCreateManyMealInputEnvelope
+  set?: Prisma.ShoppingEntryWhereUniqueInput | Prisma.ShoppingEntryWhereUniqueInput[]
+  disconnect?: Prisma.ShoppingEntryWhereUniqueInput | Prisma.ShoppingEntryWhereUniqueInput[]
+  delete?: Prisma.ShoppingEntryWhereUniqueInput | Prisma.ShoppingEntryWhereUniqueInput[]
+  connect?: Prisma.ShoppingEntryWhereUniqueInput | Prisma.ShoppingEntryWhereUniqueInput[]
+  update?: Prisma.ShoppingEntryUpdateWithWhereUniqueWithoutMealInput | Prisma.ShoppingEntryUpdateWithWhereUniqueWithoutMealInput[]
+  updateMany?: Prisma.ShoppingEntryUpdateManyWithWhereWithoutMealInput | Prisma.ShoppingEntryUpdateManyWithWhereWithoutMealInput[]
   deleteMany?: Prisma.ShoppingEntryScalarWhereInput | Prisma.ShoppingEntryScalarWhereInput[]
 }
 
@@ -768,6 +834,7 @@ export type ShoppingEntryCreateWithoutLocationInput = {
   expiryDate?: Date | string | null
   purchaseDate?: Date | string | null
   freezeDate?: Date | string | null
+  meal?: Prisma.MealCreateNestedOneWithoutShoppingEntriesInput
   trip: Prisma.ShoppingTripCreateNestedOneWithoutEntriesInput
   moveToTrip?: Prisma.ShoppingTripCreateNestedOneWithoutIncomingMovesInput
   item: Prisma.InventoryItemCreateNestedOneWithoutShoppingEntriesInput
@@ -787,6 +854,7 @@ export type ShoppingEntryUncheckedCreateWithoutLocationInput = {
   purchaseDate?: Date | string | null
   freezeDate?: Date | string | null
   moveToTripId?: string | null
+  mealId?: string | null
 }
 
 export type ShoppingEntryCreateOrConnectWithoutLocationInput = {
@@ -833,6 +901,7 @@ export type ShoppingEntryScalarWhereInput = {
   freezeDate?: Prisma.DateTimeNullableFilter<"ShoppingEntry"> | Date | string | null
   locationId?: Prisma.StringNullableFilter<"ShoppingEntry"> | string | null
   moveToTripId?: Prisma.StringNullableFilter<"ShoppingEntry"> | string | null
+  mealId?: Prisma.StringNullableFilter<"ShoppingEntry"> | string | null
 }
 
 export type ShoppingEntryCreateWithoutItemInput = {
@@ -846,6 +915,7 @@ export type ShoppingEntryCreateWithoutItemInput = {
   expiryDate?: Date | string | null
   purchaseDate?: Date | string | null
   freezeDate?: Date | string | null
+  meal?: Prisma.MealCreateNestedOneWithoutShoppingEntriesInput
   trip: Prisma.ShoppingTripCreateNestedOneWithoutEntriesInput
   moveToTrip?: Prisma.ShoppingTripCreateNestedOneWithoutIncomingMovesInput
   location?: Prisma.LocationCreateNestedOneWithoutShoppingEntriesInput
@@ -865,6 +935,7 @@ export type ShoppingEntryUncheckedCreateWithoutItemInput = {
   freezeDate?: Date | string | null
   locationId?: string | null
   moveToTripId?: string | null
+  mealId?: string | null
 }
 
 export type ShoppingEntryCreateOrConnectWithoutItemInput = {
@@ -893,6 +964,66 @@ export type ShoppingEntryUpdateManyWithWhereWithoutItemInput = {
   data: Prisma.XOR<Prisma.ShoppingEntryUpdateManyMutationInput, Prisma.ShoppingEntryUncheckedUpdateManyWithoutItemInput>
 }
 
+export type ShoppingEntryCreateWithoutMealInput = {
+  id?: string
+  status?: $Enums.ShoppingEntryStatus
+  source: $Enums.ShoppingEntrySource
+  priority: $Enums.ShoppingEntryPriority
+  suggestedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  suggestedReason?: string | null
+  actualQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expiryDate?: Date | string | null
+  purchaseDate?: Date | string | null
+  freezeDate?: Date | string | null
+  trip: Prisma.ShoppingTripCreateNestedOneWithoutEntriesInput
+  moveToTrip?: Prisma.ShoppingTripCreateNestedOneWithoutIncomingMovesInput
+  item: Prisma.InventoryItemCreateNestedOneWithoutShoppingEntriesInput
+  location?: Prisma.LocationCreateNestedOneWithoutShoppingEntriesInput
+}
+
+export type ShoppingEntryUncheckedCreateWithoutMealInput = {
+  id?: string
+  tripId: string
+  itemId: string
+  status?: $Enums.ShoppingEntryStatus
+  source: $Enums.ShoppingEntrySource
+  priority: $Enums.ShoppingEntryPriority
+  suggestedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  suggestedReason?: string | null
+  actualQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expiryDate?: Date | string | null
+  purchaseDate?: Date | string | null
+  freezeDate?: Date | string | null
+  locationId?: string | null
+  moveToTripId?: string | null
+}
+
+export type ShoppingEntryCreateOrConnectWithoutMealInput = {
+  where: Prisma.ShoppingEntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.ShoppingEntryCreateWithoutMealInput, Prisma.ShoppingEntryUncheckedCreateWithoutMealInput>
+}
+
+export type ShoppingEntryCreateManyMealInputEnvelope = {
+  data: Prisma.ShoppingEntryCreateManyMealInput | Prisma.ShoppingEntryCreateManyMealInput[]
+  skipDuplicates?: boolean
+}
+
+export type ShoppingEntryUpsertWithWhereUniqueWithoutMealInput = {
+  where: Prisma.ShoppingEntryWhereUniqueInput
+  update: Prisma.XOR<Prisma.ShoppingEntryUpdateWithoutMealInput, Prisma.ShoppingEntryUncheckedUpdateWithoutMealInput>
+  create: Prisma.XOR<Prisma.ShoppingEntryCreateWithoutMealInput, Prisma.ShoppingEntryUncheckedCreateWithoutMealInput>
+}
+
+export type ShoppingEntryUpdateWithWhereUniqueWithoutMealInput = {
+  where: Prisma.ShoppingEntryWhereUniqueInput
+  data: Prisma.XOR<Prisma.ShoppingEntryUpdateWithoutMealInput, Prisma.ShoppingEntryUncheckedUpdateWithoutMealInput>
+}
+
+export type ShoppingEntryUpdateManyWithWhereWithoutMealInput = {
+  where: Prisma.ShoppingEntryScalarWhereInput
+  data: Prisma.XOR<Prisma.ShoppingEntryUpdateManyMutationInput, Prisma.ShoppingEntryUncheckedUpdateManyWithoutMealInput>
+}
+
 export type ShoppingEntryCreateWithoutTripInput = {
   id?: string
   status?: $Enums.ShoppingEntryStatus
@@ -904,6 +1035,7 @@ export type ShoppingEntryCreateWithoutTripInput = {
   expiryDate?: Date | string | null
   purchaseDate?: Date | string | null
   freezeDate?: Date | string | null
+  meal?: Prisma.MealCreateNestedOneWithoutShoppingEntriesInput
   moveToTrip?: Prisma.ShoppingTripCreateNestedOneWithoutIncomingMovesInput
   item: Prisma.InventoryItemCreateNestedOneWithoutShoppingEntriesInput
   location?: Prisma.LocationCreateNestedOneWithoutShoppingEntriesInput
@@ -923,6 +1055,7 @@ export type ShoppingEntryUncheckedCreateWithoutTripInput = {
   freezeDate?: Date | string | null
   locationId?: string | null
   moveToTripId?: string | null
+  mealId?: string | null
 }
 
 export type ShoppingEntryCreateOrConnectWithoutTripInput = {
@@ -946,6 +1079,7 @@ export type ShoppingEntryCreateWithoutMoveToTripInput = {
   expiryDate?: Date | string | null
   purchaseDate?: Date | string | null
   freezeDate?: Date | string | null
+  meal?: Prisma.MealCreateNestedOneWithoutShoppingEntriesInput
   trip: Prisma.ShoppingTripCreateNestedOneWithoutEntriesInput
   item: Prisma.InventoryItemCreateNestedOneWithoutShoppingEntriesInput
   location?: Prisma.LocationCreateNestedOneWithoutShoppingEntriesInput
@@ -965,6 +1099,7 @@ export type ShoppingEntryUncheckedCreateWithoutMoveToTripInput = {
   purchaseDate?: Date | string | null
   freezeDate?: Date | string | null
   locationId?: string | null
+  mealId?: string | null
 }
 
 export type ShoppingEntryCreateOrConnectWithoutMoveToTripInput = {
@@ -1023,6 +1158,7 @@ export type ShoppingEntryCreateManyLocationInput = {
   purchaseDate?: Date | string | null
   freezeDate?: Date | string | null
   moveToTripId?: string | null
+  mealId?: string | null
 }
 
 export type ShoppingEntryUpdateWithoutLocationInput = {
@@ -1036,6 +1172,7 @@ export type ShoppingEntryUpdateWithoutLocationInput = {
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   freezeDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  meal?: Prisma.MealUpdateOneWithoutShoppingEntriesNestedInput
   trip?: Prisma.ShoppingTripUpdateOneRequiredWithoutEntriesNestedInput
   moveToTrip?: Prisma.ShoppingTripUpdateOneWithoutIncomingMovesNestedInput
   item?: Prisma.InventoryItemUpdateOneRequiredWithoutShoppingEntriesNestedInput
@@ -1055,6 +1192,7 @@ export type ShoppingEntryUncheckedUpdateWithoutLocationInput = {
   purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   freezeDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   moveToTripId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mealId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ShoppingEntryUncheckedUpdateManyWithoutLocationInput = {
@@ -1071,6 +1209,7 @@ export type ShoppingEntryUncheckedUpdateManyWithoutLocationInput = {
   purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   freezeDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   moveToTripId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mealId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ShoppingEntryCreateManyItemInput = {
@@ -1087,6 +1226,7 @@ export type ShoppingEntryCreateManyItemInput = {
   freezeDate?: Date | string | null
   locationId?: string | null
   moveToTripId?: string | null
+  mealId?: string | null
 }
 
 export type ShoppingEntryUpdateWithoutItemInput = {
@@ -1100,6 +1240,7 @@ export type ShoppingEntryUpdateWithoutItemInput = {
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   freezeDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  meal?: Prisma.MealUpdateOneWithoutShoppingEntriesNestedInput
   trip?: Prisma.ShoppingTripUpdateOneRequiredWithoutEntriesNestedInput
   moveToTrip?: Prisma.ShoppingTripUpdateOneWithoutIncomingMovesNestedInput
   location?: Prisma.LocationUpdateOneWithoutShoppingEntriesNestedInput
@@ -1119,11 +1260,81 @@ export type ShoppingEntryUncheckedUpdateWithoutItemInput = {
   freezeDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   moveToTripId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mealId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ShoppingEntryUncheckedUpdateManyWithoutItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tripId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumShoppingEntryStatusFieldUpdateOperationsInput | $Enums.ShoppingEntryStatus
+  source?: Prisma.EnumShoppingEntrySourceFieldUpdateOperationsInput | $Enums.ShoppingEntrySource
+  priority?: Prisma.EnumShoppingEntryPriorityFieldUpdateOperationsInput | $Enums.ShoppingEntryPriority
+  suggestedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  suggestedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  freezeDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  moveToTripId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mealId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type ShoppingEntryCreateManyMealInput = {
+  id?: string
+  tripId: string
+  itemId: string
+  status?: $Enums.ShoppingEntryStatus
+  source: $Enums.ShoppingEntrySource
+  priority: $Enums.ShoppingEntryPriority
+  suggestedQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  suggestedReason?: string | null
+  actualQuantity?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expiryDate?: Date | string | null
+  purchaseDate?: Date | string | null
+  freezeDate?: Date | string | null
+  locationId?: string | null
+  moveToTripId?: string | null
+}
+
+export type ShoppingEntryUpdateWithoutMealInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumShoppingEntryStatusFieldUpdateOperationsInput | $Enums.ShoppingEntryStatus
+  source?: Prisma.EnumShoppingEntrySourceFieldUpdateOperationsInput | $Enums.ShoppingEntrySource
+  priority?: Prisma.EnumShoppingEntryPriorityFieldUpdateOperationsInput | $Enums.ShoppingEntryPriority
+  suggestedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  suggestedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  freezeDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trip?: Prisma.ShoppingTripUpdateOneRequiredWithoutEntriesNestedInput
+  moveToTrip?: Prisma.ShoppingTripUpdateOneWithoutIncomingMovesNestedInput
+  item?: Prisma.InventoryItemUpdateOneRequiredWithoutShoppingEntriesNestedInput
+  location?: Prisma.LocationUpdateOneWithoutShoppingEntriesNestedInput
+}
+
+export type ShoppingEntryUncheckedUpdateWithoutMealInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tripId?: Prisma.StringFieldUpdateOperationsInput | string
+  itemId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumShoppingEntryStatusFieldUpdateOperationsInput | $Enums.ShoppingEntryStatus
+  source?: Prisma.EnumShoppingEntrySourceFieldUpdateOperationsInput | $Enums.ShoppingEntrySource
+  priority?: Prisma.EnumShoppingEntryPriorityFieldUpdateOperationsInput | $Enums.ShoppingEntryPriority
+  suggestedQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  suggestedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualQuantity?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  freezeDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  moveToTripId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type ShoppingEntryUncheckedUpdateManyWithoutMealInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tripId?: Prisma.StringFieldUpdateOperationsInput | string
+  itemId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumShoppingEntryStatusFieldUpdateOperationsInput | $Enums.ShoppingEntryStatus
   source?: Prisma.EnumShoppingEntrySourceFieldUpdateOperationsInput | $Enums.ShoppingEntrySource
   priority?: Prisma.EnumShoppingEntryPriorityFieldUpdateOperationsInput | $Enums.ShoppingEntryPriority
@@ -1151,6 +1362,7 @@ export type ShoppingEntryCreateManyTripInput = {
   freezeDate?: Date | string | null
   locationId?: string | null
   moveToTripId?: string | null
+  mealId?: string | null
 }
 
 export type ShoppingEntryCreateManyMoveToTripInput = {
@@ -1167,6 +1379,7 @@ export type ShoppingEntryCreateManyMoveToTripInput = {
   purchaseDate?: Date | string | null
   freezeDate?: Date | string | null
   locationId?: string | null
+  mealId?: string | null
 }
 
 export type ShoppingEntryUpdateWithoutTripInput = {
@@ -1180,6 +1393,7 @@ export type ShoppingEntryUpdateWithoutTripInput = {
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   freezeDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  meal?: Prisma.MealUpdateOneWithoutShoppingEntriesNestedInput
   moveToTrip?: Prisma.ShoppingTripUpdateOneWithoutIncomingMovesNestedInput
   item?: Prisma.InventoryItemUpdateOneRequiredWithoutShoppingEntriesNestedInput
   location?: Prisma.LocationUpdateOneWithoutShoppingEntriesNestedInput
@@ -1199,6 +1413,7 @@ export type ShoppingEntryUncheckedUpdateWithoutTripInput = {
   freezeDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   moveToTripId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mealId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ShoppingEntryUncheckedUpdateManyWithoutTripInput = {
@@ -1215,6 +1430,7 @@ export type ShoppingEntryUncheckedUpdateManyWithoutTripInput = {
   freezeDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   moveToTripId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mealId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ShoppingEntryUpdateWithoutMoveToTripInput = {
@@ -1228,6 +1444,7 @@ export type ShoppingEntryUpdateWithoutMoveToTripInput = {
   expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   freezeDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  meal?: Prisma.MealUpdateOneWithoutShoppingEntriesNestedInput
   trip?: Prisma.ShoppingTripUpdateOneRequiredWithoutEntriesNestedInput
   item?: Prisma.InventoryItemUpdateOneRequiredWithoutShoppingEntriesNestedInput
   location?: Prisma.LocationUpdateOneWithoutShoppingEntriesNestedInput
@@ -1247,6 +1464,7 @@ export type ShoppingEntryUncheckedUpdateWithoutMoveToTripInput = {
   purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   freezeDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mealId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ShoppingEntryUncheckedUpdateManyWithoutMoveToTripInput = {
@@ -1263,6 +1481,7 @@ export type ShoppingEntryUncheckedUpdateManyWithoutMoveToTripInput = {
   purchaseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   freezeDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mealId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -1282,6 +1501,8 @@ export type ShoppingEntrySelect<ExtArgs extends runtime.Types.Extensions.Interna
   freezeDate?: boolean
   locationId?: boolean
   moveToTripId?: boolean
+  mealId?: boolean
+  meal?: boolean | Prisma.ShoppingEntry$mealArgs<ExtArgs>
   trip?: boolean | Prisma.ShoppingTripDefaultArgs<ExtArgs>
   moveToTrip?: boolean | Prisma.ShoppingEntry$moveToTripArgs<ExtArgs>
   item?: boolean | Prisma.InventoryItemDefaultArgs<ExtArgs>
@@ -1303,6 +1524,8 @@ export type ShoppingEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types
   freezeDate?: boolean
   locationId?: boolean
   moveToTripId?: boolean
+  mealId?: boolean
+  meal?: boolean | Prisma.ShoppingEntry$mealArgs<ExtArgs>
   trip?: boolean | Prisma.ShoppingTripDefaultArgs<ExtArgs>
   moveToTrip?: boolean | Prisma.ShoppingEntry$moveToTripArgs<ExtArgs>
   item?: boolean | Prisma.InventoryItemDefaultArgs<ExtArgs>
@@ -1324,6 +1547,8 @@ export type ShoppingEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   freezeDate?: boolean
   locationId?: boolean
   moveToTripId?: boolean
+  mealId?: boolean
+  meal?: boolean | Prisma.ShoppingEntry$mealArgs<ExtArgs>
   trip?: boolean | Prisma.ShoppingTripDefaultArgs<ExtArgs>
   moveToTrip?: boolean | Prisma.ShoppingEntry$moveToTripArgs<ExtArgs>
   item?: boolean | Prisma.InventoryItemDefaultArgs<ExtArgs>
@@ -1345,22 +1570,26 @@ export type ShoppingEntrySelectScalar = {
   freezeDate?: boolean
   locationId?: boolean
   moveToTripId?: boolean
+  mealId?: boolean
 }
 
-export type ShoppingEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tripId" | "itemId" | "status" | "source" | "priority" | "suggestedQuantity" | "suggestedReason" | "actualQuantity" | "expiryDate" | "purchaseDate" | "freezeDate" | "locationId" | "moveToTripId", ExtArgs["result"]["shoppingEntry"]>
+export type ShoppingEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tripId" | "itemId" | "status" | "source" | "priority" | "suggestedQuantity" | "suggestedReason" | "actualQuantity" | "expiryDate" | "purchaseDate" | "freezeDate" | "locationId" | "moveToTripId" | "mealId", ExtArgs["result"]["shoppingEntry"]>
 export type ShoppingEntryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  meal?: boolean | Prisma.ShoppingEntry$mealArgs<ExtArgs>
   trip?: boolean | Prisma.ShoppingTripDefaultArgs<ExtArgs>
   moveToTrip?: boolean | Prisma.ShoppingEntry$moveToTripArgs<ExtArgs>
   item?: boolean | Prisma.InventoryItemDefaultArgs<ExtArgs>
   location?: boolean | Prisma.ShoppingEntry$locationArgs<ExtArgs>
 }
 export type ShoppingEntryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  meal?: boolean | Prisma.ShoppingEntry$mealArgs<ExtArgs>
   trip?: boolean | Prisma.ShoppingTripDefaultArgs<ExtArgs>
   moveToTrip?: boolean | Prisma.ShoppingEntry$moveToTripArgs<ExtArgs>
   item?: boolean | Prisma.InventoryItemDefaultArgs<ExtArgs>
   location?: boolean | Prisma.ShoppingEntry$locationArgs<ExtArgs>
 }
 export type ShoppingEntryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  meal?: boolean | Prisma.ShoppingEntry$mealArgs<ExtArgs>
   trip?: boolean | Prisma.ShoppingTripDefaultArgs<ExtArgs>
   moveToTrip?: boolean | Prisma.ShoppingEntry$moveToTripArgs<ExtArgs>
   item?: boolean | Prisma.InventoryItemDefaultArgs<ExtArgs>
@@ -1370,6 +1599,7 @@ export type ShoppingEntryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Type
 export type $ShoppingEntryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ShoppingEntry"
   objects: {
+    meal: Prisma.$MealPayload<ExtArgs> | null
     trip: Prisma.$ShoppingTripPayload<ExtArgs>
     moveToTrip: Prisma.$ShoppingTripPayload<ExtArgs> | null
     item: Prisma.$InventoryItemPayload<ExtArgs>
@@ -1390,6 +1620,7 @@ export type $ShoppingEntryPayload<ExtArgs extends runtime.Types.Extensions.Inter
     freezeDate: Date | null
     locationId: string | null
     moveToTripId: string | null
+    mealId: string | null
   }, ExtArgs["result"]["shoppingEntry"]>
   composites: {}
 }
@@ -1784,6 +2015,7 @@ readonly fields: ShoppingEntryFieldRefs;
  */
 export interface Prisma__ShoppingEntryClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  meal<T extends Prisma.ShoppingEntry$mealArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShoppingEntry$mealArgs<ExtArgs>>): Prisma.Prisma__MealClient<runtime.Types.Result.GetResult<Prisma.$MealPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   trip<T extends Prisma.ShoppingTripDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShoppingTripDefaultArgs<ExtArgs>>): Prisma.Prisma__ShoppingTripClient<runtime.Types.Result.GetResult<Prisma.$ShoppingTripPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   moveToTrip<T extends Prisma.ShoppingEntry$moveToTripArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShoppingEntry$moveToTripArgs<ExtArgs>>): Prisma.Prisma__ShoppingTripClient<runtime.Types.Result.GetResult<Prisma.$ShoppingTripPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   item<T extends Prisma.InventoryItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryItemDefaultArgs<ExtArgs>>): Prisma.Prisma__InventoryItemClient<runtime.Types.Result.GetResult<Prisma.$InventoryItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
@@ -1831,6 +2063,7 @@ export interface ShoppingEntryFieldRefs {
   readonly freezeDate: Prisma.FieldRef<"ShoppingEntry", 'DateTime'>
   readonly locationId: Prisma.FieldRef<"ShoppingEntry", 'String'>
   readonly moveToTripId: Prisma.FieldRef<"ShoppingEntry", 'String'>
+  readonly mealId: Prisma.FieldRef<"ShoppingEntry", 'String'>
 }
     
 
@@ -2229,6 +2462,25 @@ export type ShoppingEntryDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many ShoppingEntries to delete.
    */
   limit?: number
+}
+
+/**
+ * ShoppingEntry.meal
+ */
+export type ShoppingEntry$mealArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Meal
+   */
+  select?: Prisma.MealSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Meal
+   */
+  omit?: Prisma.MealOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MealInclude<ExtArgs> | null
+  where?: Prisma.MealWhereInput
 }
 
 /**

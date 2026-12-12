@@ -29,6 +29,9 @@ describe('HouseholdPurgeService', () => {
         ].map((model) => [model, { deleteMany: vi.fn() }]),
       ),
       $queryRaw: vi.fn().mockResolvedValue([]),
+      shoppingEntry: { deleteMany: vi.fn() },
+      mealDish: { deleteMany: vi.fn() },
+      meal: { deleteMany: vi.fn() },
       recipeIngredient: {
         deleteMany: vi.fn(() => {
           ingredientsRemain = false;
@@ -62,6 +65,15 @@ describe('HouseholdPurgeService', () => {
     expect(tx.recipe.deleteMany).toHaveBeenCalledExactlyOnceWith({
       where: { householdId: 'household-id' },
     });
+    expect(
+      tx.shoppingEntry.deleteMany.mock.invocationCallOrder[0],
+    ).toBeLessThan(tx.mealDish.deleteMany.mock.invocationCallOrder[0]);
+    expect(tx.mealDish.deleteMany.mock.invocationCallOrder[0]).toBeLessThan(
+      tx.meal.deleteMany.mock.invocationCallOrder[0],
+    );
+    expect(tx.meal.deleteMany.mock.invocationCallOrder[0]).toBeLessThan(
+      tx.recipe.deleteMany.mock.invocationCallOrder[0],
+    );
     expect(tx.inventoryItem.deleteMany).toHaveBeenCalledOnce();
     expect(tx.household.delete).toHaveBeenCalledExactlyOnceWith({
       where: { id: 'household-id' },

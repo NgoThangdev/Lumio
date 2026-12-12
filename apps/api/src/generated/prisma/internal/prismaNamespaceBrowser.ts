@@ -66,6 +66,8 @@ export const ModelName = {
   InventoryItem: 'InventoryItem',
   Recipe: 'Recipe',
   RecipeIngredient: 'RecipeIngredient',
+  Meal: 'Meal',
+  MealDish: 'MealDish',
   InventoryItemChange: 'InventoryItemChange',
   InventoryItemTag: 'InventoryItemTag',
   InventoryStateAction: 'InventoryStateAction',
@@ -317,6 +319,31 @@ export const RecipeIngredientScalarFieldEnum = {
 export type RecipeIngredientScalarFieldEnum = (typeof RecipeIngredientScalarFieldEnum)[keyof typeof RecipeIngredientScalarFieldEnum]
 
 
+export const MealScalarFieldEnum = {
+  id: 'id',
+  householdId: 'householdId',
+  plannedDate: 'plannedDate',
+  status: 'status',
+  createdByUserId: 'createdByUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MealScalarFieldEnum = (typeof MealScalarFieldEnum)[keyof typeof MealScalarFieldEnum]
+
+
+export const MealDishScalarFieldEnum = {
+  id: 'id',
+  mealId: 'mealId',
+  recipeId: 'recipeId',
+  servings: 'servings',
+  cookedAt: 'cookedAt',
+  cookedByUserId: 'cookedByUserId'
+} as const
+
+export type MealDishScalarFieldEnum = (typeof MealDishScalarFieldEnum)[keyof typeof MealDishScalarFieldEnum]
+
+
 export const InventoryItemChangeScalarFieldEnum = {
   id: 'id',
   householdId: 'householdId',
@@ -390,7 +417,8 @@ export const ShoppingEntryScalarFieldEnum = {
   purchaseDate: 'purchaseDate',
   freezeDate: 'freezeDate',
   locationId: 'locationId',
-  moveToTripId: 'moveToTripId'
+  moveToTripId: 'moveToTripId',
+  mealId: 'mealId'
 } as const
 
 export type ShoppingEntryScalarFieldEnum = (typeof ShoppingEntryScalarFieldEnum)[keyof typeof ShoppingEntryScalarFieldEnum]
