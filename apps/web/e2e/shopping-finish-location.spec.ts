@@ -83,7 +83,9 @@ test('Shopping Finish names the item needing a location and recovers', async ({
     .click();
   await expect(finishPanel).toBeHidden();
   await expect(
-    page.getByRole('status').filter({ hasText: 'Finished.' }),
+    page
+      .getByRole('status')
+      .filter({ hasText: 'Shopping finished. Purchased items were recorded.' }),
   ).toBeVisible();
   const saved = await apiJson<{ status: string }>(
     await household.admin.request.get(tripPath),

@@ -160,5 +160,7 @@
   "quickAddOne": "Add one item",
   "quickLoading": "Loading templates and household options…",
   "quickNoTemplates": "No templates are available.",
-  "quickInvalidStock": "Enter a valid starting quantity or a whole backup count of zero or more."
+  "quickInvalidStock": "Enter a valid starting quantity or a whole backup count of zero or more.",
+  "itemAdded": "Added {{name}}",
+  "addItemOutcomeUnknown": "The item request outcome is unknown. It may already have been saved. Check Inventory or Item Detail activity before choosing to retry."
 }

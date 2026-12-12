@@ -45,50 +45,52 @@ Quy ước:
 
 ## 3. Món mẫu (30 món)
 
+`illustrationKey` is `string | null` and is shared by both locales. GET item-templates returns it, and bulk creation stores the template key. `null` means the FE guesses the icon from the item name. The FE owns the icon set and falls back when a key has no asset. The API validates only the format `^[a-z0-9-]{1,64}$`, not a closed list.
+
 ### Quantity
 
-| # | VI | EN | Cat | Loc | Đơn vị VI / EN | start | low | buy | target | NRO |
-|---|---|---|---|---|---|---|---|---|---|---|
-| T1 | Trứng gà | Eggs | C1 | L1 | quả / egg | 10 | 6 | 4 | 20 | |
-| T2 | Sữa tươi | Milk | C4 | L1 | hộp / box | 6 | 4 | 2 | 12 | |
-| T3 | Sữa chua | Yogurt | C1 | L1 | hộp / cup | 8 | 4 | 2 | 16 | |
-| T4 | Thịt heo | Pork | C5 | L2 | kg / kg | 1 | 0.5 | 0.5 | 2 | |
-| T5 | Gạo | Rice | C2 | L3 | kg / kg | 5 | 3 | 2 | 10 | ✓ |
-| T6 | Mì gói | Instant noodles | C2 | L4 | gói / pack | 10 | 5 | 3 | 20 | |
-| T7 | Nước suối | Bottled water | C4 | L9 | chai / bottle | 12 | 6 | 4 | 24 | |
-| T8 | Giấy vệ sinh | Toilet paper | C9 | L9 | cuộn / roll | 10 | 6 | 4 | 20 | ✓ |
-| T9 | Khăn giấy | Tissues | C9 | L9 | gói / pack | 4 | 2 | 1 | 6 | |
-| T10 | Túi rác | Trash bags | C9 | L4 | cuộn / roll | 2 | 1 | 1 | 4 | |
+| # | VI | EN | Cat | Loc | Đơn vị VI / EN | start | low | buy | target | illustrationKey | NRO |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| T1 | Trứng gà | Eggs | C1 | L1 | quả / egg | 10 | 6 | 4 | 20 | `egg-carton` | |
+| T2 | Sữa tươi | Milk | C4 | L1 | hộp / box | 6 | 4 | 2 | 12 | `milk` | |
+| T3 | Sữa chua | Yogurt | C1 | L1 | hộp / cup | 8 | 4 | 2 | 16 | `yogurt` | |
+| T4 | Thịt heo | Pork | C5 | L2 | kg / kg | 1 | 0.5 | 0.5 | 2 | `pork` | |
+| T5 | Gạo | Rice | C2 | L3 | kg / kg | 5 | 3 | 2 | 10 | `rice` | ✓ |
+| T6 | Mì gói | Instant noodles | C2 | L4 | gói / pack | 10 | 5 | 3 | 20 | `instant-noodles` | |
+| T7 | Nước suối | Bottled water | C4 | L9 | chai / bottle | 12 | 6 | 4 | 24 | `water` | |
+| T8 | Giấy vệ sinh | Toilet paper | C9 | L9 | cuộn / roll | 10 | 6 | 4 | 20 | `toilet-paper` | ✓ |
+| T9 | Khăn giấy | Tissues | C9 | L9 | gói / pack | 4 | 2 | 1 | 6 | `tissues` | |
+| T10 | Túi rác | Trash bags | C9 | L4 | cuộn / roll | 2 | 1 | 1 | 4 | `garbage-bag` | |
 
 ### Five-level
 
-| # | VI | EN | Cat | Loc | Đơn vị VI / EN | lowAt | buyAt | NRO |
-|---|---|---|---|---|---|---|---|---|
-| T11 | Nước mắm | Fish sauce | C3 | L4 | chai / bottle | HALF | QUARTER | ✓ |
-| T12 | Dầu ăn | Cooking oil | C3 | L4 | chai / bottle | HALF | QUARTER | ✓ |
-| T13 | Nước tương | Soy sauce | C3 | L4 | chai / bottle | HALF | QUARTER | |
-| T14 | Đường | Sugar | C3 | L4 | gói / bag | QUARTER | QUARTER | |
-| T15 | Hạt nêm | Seasoning powder | C3 | L4 | gói / bag | QUARTER | QUARTER | |
-| T16 | Cà phê | Coffee | C4 | L4 | gói / bag | HALF | QUARTER | |
-| T17 | Dầu gội | Shampoo | C7 | L5 | chai / bottle | HALF | QUARTER | |
-| T18 | Sữa tắm | Body wash | C6 | L5 | chai / bottle | HALF | QUARTER | |
-| T19 | Nước rửa tay | Hand soap | C6 | L5 | chai / bottle | HALF | QUARTER | |
-| T20 | Nước giặt | Laundry detergent | C8 | L6 | can / bottle | HALF | QUARTER | ✓ |
-| T21 | Nước xả vải | Fabric softener | C8 | L6 | can / bottle | HALF | QUARTER | |
-| T22 | Nước rửa chén | Dish soap | C8 | L4 | chai / bottle | HALF | QUARTER | ✓ |
-| T23 | Nước lau sàn | Floor cleaner | C8 | L9 | can / bottle | QUARTER | QUARTER | |
+| # | VI | EN | Cat | Loc | Đơn vị VI / EN | lowAt | buyAt | illustrationKey | NRO |
+|---|---|---|---|---|---|---|---|---|---|
+| T11 | Nước mắm | Fish sauce | C3 | L4 | chai / bottle | HALF | QUARTER | `null` | ✓ |
+| T12 | Dầu ăn | Cooking oil | C3 | L4 | chai / bottle | HALF | QUARTER | `cooking-oil` | ✓ |
+| T13 | Nước tương | Soy sauce | C3 | L4 | chai / bottle | HALF | QUARTER | `null` | |
+| T14 | Đường | Sugar | C3 | L4 | gói / bag | QUARTER | QUARTER | `sugar` | |
+| T15 | Hạt nêm | Seasoning powder | C3 | L4 | gói / bag | QUARTER | QUARTER | `null` | |
+| T16 | Cà phê | Coffee | C4 | L4 | gói / bag | HALF | QUARTER | `null` | |
+| T17 | Dầu gội | Shampoo | C7 | L5 | chai / bottle | HALF | QUARTER | `shampoo` | |
+| T18 | Sữa tắm | Body wash | C6 | L5 | chai / bottle | HALF | QUARTER | `body-wash` | |
+| T19 | Nước rửa tay | Hand soap | C6 | L5 | chai / bottle | HALF | QUARTER | `soap` | |
+| T20 | Nước giặt | Laundry detergent | C8 | L6 | can / bottle | HALF | QUARTER | `detergent` | ✓ |
+| T21 | Nước xả vải | Fabric softener | C8 | L6 | can / bottle | HALF | QUARTER | `null` | |
+| T22 | Nước rửa chén | Dish soap | C8 | L4 | chai / bottle | HALF | QUARTER | `washing-dishes` | ✓ |
+| T23 | Nước lau sàn | Floor cleaner | C8 | L9 | can / bottle | QUARTER | QUARTER | `null` | |
 
 ### Presence / backup
 
-| # | VI | EN | Cat | Loc | Đơn vị VI / EN | Dự phòng mặc định | NRO |
-|---|---|---|---|---|---|---|---|
-| T24 | Muối | Salt | C3 | L4 | gói / bag | 0 | |
-| T25 | Tiêu | Pepper | C3 | L4 | lọ / jar | 0 | |
-| T26 | Kem đánh răng | Toothpaste | C6 | L5 | tuýp / tube | 1 | ✓ |
-| T27 | Bàn chải đánh răng | Toothbrush | C6 | L5 | cái / piece | 1 | |
-| T28 | Băng cá nhân | Bandages | C10 | L8 | hộp / box | 0 | |
-| T29 | Thuốc hạ sốt | Fever reducer | C10 | L8 | hộp / box | 0 | ✓ |
-| T30 | Bột giặt dự phòng | Laundry powder | C8 | L6 | túi / bag | 0 | |
+| # | VI | EN | Cat | Loc | Đơn vị VI / EN | Dự phòng mặc định | illustrationKey | NRO |
+|---|---|---|---|---|---|---|---|---|
+| T24 | Muối | Salt | C3 | L4 | gói / bag | 0 | `salt` | |
+| T25 | Tiêu | Pepper | C3 | L4 | lọ / jar | 0 | `pepper` | |
+| T26 | Kem đánh răng | Toothpaste | C6 | L5 | tuýp / tube | 1 | `toothpaste` | ✓ |
+| T27 | Bàn chải đánh răng | Toothbrush | C6 | L5 | cái / piece | 1 | `toothbrush` | |
+| T28 | Băng cá nhân | Bandages | C10 | L8 | hộp / box | 0 | `null` | |
+| T29 | Thuốc hạ sốt | Fever reducer | C10 | L8 | hộp / box | 0 | `null` | ✓ |
+| T30 | Bột giặt dự phòng | Laundry powder | C8 | L6 | túi / bag | 0 | `detergent` | |
 
 ## 4. Điểm cần chủ dự án xem
 

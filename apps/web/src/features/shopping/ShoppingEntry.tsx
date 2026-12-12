@@ -6,12 +6,14 @@ import {
   type SetStateAction,
 } from 'react';
 import type { CatalogOption, TrackingMode } from '@/shared/api/types';
+import { Link } from 'react-router';
 import { formatDateOnly, formatNumber, localizedEnum, tr } from '@/shared/i18n';
 import { Button, ItemVisual, Notice } from '@/shared/ui/primitives';
 import { SwipeReveal } from '@/shared/ui/SwipeReveal';
 import { priorityLabel, validPurchaseAmount } from './shoppingPresentation';
 import { ShoppingEntryActions } from './ShoppingEntryActions';
 import type { Entry, PurchaseDraft, Trip, TripSummary } from './shoppingTypes';
+import './shoppingMealLabel.css';
 
 export function ShoppingEntry({
   entry,
@@ -108,6 +110,19 @@ export function ShoppingEntry({
       className={`card checklist-entry${purchased ? ' checklist-entry-purchased' : ''}`}
       aria-labelledby={`shopping-entry-${entry.id}-name`}
     >
+      {entry.meal && (
+        <Link
+          className="shopping-meal-link"
+          to={`${routeBase.replace(/\/shopping$/, '')}/meals/${entry.meal.id}`}
+          onClick={(event) => event.stopPropagation()}
+          onPointerDown={(event) => event.stopPropagation()}
+          onKeyDown={(event) => event.stopPropagation()}
+        >
+          {tr('shopping:forMeal', {
+            date: formatDateOnly(entry.meal.plannedDate),
+          })}
+        </Link>
+      )}
       <div className="entry-title">
         <h4 id={`shopping-entry-${entry.id}-name`}>
           <button

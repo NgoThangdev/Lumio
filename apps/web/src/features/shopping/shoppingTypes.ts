@@ -14,7 +14,8 @@ export type TripSummary = {
 export type Entry = {
   id: string;
   status: 'PENDING' | 'PURCHASED' | 'SKIPPED' | 'MOVED';
-  source: 'SUGGESTED' | 'MANUAL';
+  source: 'SUGGESTED' | 'MANUAL' | 'RECIPE';
+  meal?: { id: string; plannedDate: string } | null;
   priority: 'MUST_BUY' | 'SHOULD_BUY' | 'OPTIONAL';
   shoppingSection: ShoppingSection;
   suggestedQuantity: string | null;

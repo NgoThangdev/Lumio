@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ApiError,
   api,
-  MutationOutcomeUnknownError,
+  isMutationOutcomeUnknown,
   OfflineBeforeSendError,
 } from '@/shared/api/client';
 import { keys } from '@/shared/api/keys';
@@ -13,6 +13,7 @@ import type {
 } from '@/shared/api/types';
 import { localizedError, tr } from '@/shared/i18n';
 import { Button, Card, Notice } from '@/shared/ui/primitives';
+import { useSnackbar } from '@/shared/ui/Snackbar';
 
 function ShoppingSettingsEditor({
   household,
@@ -23,49 +24,66 @@ function ShoppingSettingsEditor({
   initial: ShoppingSettings;
   onSaved: (result: ShoppingSettings) => Promise<boolean>;
 }) {
+  const { notify } = useSnackbar();
   const [cycle, setCycle] = useState(String(initial.defaultShoppingCycleDays));
   const [store, setStore] = useState(initial.defaultStore ?? '');
   const [busy, setBusy] = useState(false);
-  const [saved, setSaved] = useState(false);
   const [error, setError] = useState('');
-  const [refreshWarning, setRefreshWarning] = useState('');
 
-  async function save() {
+  async function save(
+    body = {
+      defaultShoppingCycleDays: Number(cycle),
+      defaultStore: store.trim() || null,
+    },
+  ) {
     if (busy) return;
     setBusy(true);
-    setSaved(false);
     setError('');
-    setRefreshWarning('');
     try {
       const result = await api<ShoppingSettings>(
         `/households/${household.id}/shopping-settings`,
         'PATCH',
-        {
-          defaultShoppingCycleDays: Number(cycle),
-          defaultStore: store.trim() || null,
-        },
+        body,
       );
       setCycle(String(result.defaultShoppingCycleDays));
       setStore(result.defaultStore ?? '');
-      setSaved(true);
+      notify({
+        kind: 'success',
+        message: tr('settings:shoppingDefaultsSaved'),
+      });
       try {
         if (await onSaved(result)) return;
       } catch {
         // The PATCH succeeded; a failed readback does not undo the saved values.
       }
-      setRefreshWarning(tr('settings:shoppingDefaultsRefreshWarning'));
+      notify({
+        kind: 'error',
+        message: tr('settings:shoppingDefaultsRefreshWarning'),
+      });
     } catch (cause) {
-      setError(
-        cause instanceof OfflineBeforeSendError
-          ? localizedError(cause)
-          : cause instanceof MutationOutcomeUnknownError
-            ? tr('settings:shoppingDefaultsSaveUncertain')
-            : cause instanceof ApiError
-              ? `Defaults were not saved: ${localizedError(cause)}`
-              : cause instanceof Error
-                ? localizedError(cause)
-                : tr('settings:shoppingDefaultsSaveFailed'),
-      );
+      if (isMutationOutcomeUnknown(cause)) {
+        setError(tr('settings:shoppingDefaultsSaveUncertain'));
+      } else if (cause instanceof ApiError && cause.status === 400) {
+        setError(
+          tr(
+            cause.code === 'INVALID_DEFAULT_STORE'
+              ? 'settings:invalidDefaultStore'
+              : 'settings:invalidShoppingCycle',
+          ),
+        );
+      } else {
+        notify({
+          kind: 'error',
+          message:
+            cause instanceof OfflineBeforeSendError
+              ? localizedError(cause)
+              : tr('settings:saveFailed'),
+          action: {
+            label: tr('common:retry'),
+            onClick: () => void save(body),
+          },
+        });
+      }
     } finally {
       setBusy(false);
     }
@@ -73,11 +91,7 @@ function ShoppingSettingsEditor({
 
   return (
     <div className="field-stack">
-      {saved && (
-        <Notice kind="success">{tr('settings:shoppingDefaultsSaved')}</Notice>
-      )}
       {error && <Notice kind="error">{error}</Notice>}
-      {refreshWarning && <Notice kind="error">{refreshWarning}</Notice>}
       <label>
         {tr('settings:daysUntilNext')}
         <input
@@ -88,7 +102,6 @@ function ShoppingSettingsEditor({
           value={cycle}
           disabled={busy}
           onChange={(event) => {
-            setSaved(false);
             setCycle(event.target.value);
           }}
         />
@@ -101,7 +114,6 @@ function ShoppingSettingsEditor({
           placeholder={tr('settings:noDefaultStore')}
           disabled={busy}
           onChange={(event) => {
-            setSaved(false);
             setStore(event.target.value);
           }}
         />

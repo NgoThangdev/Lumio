@@ -17,12 +17,14 @@ test('Admin creates, renames and deletes a location', async ({
     .getByRole('textbox', { name: 'Name', exact: true })
     .fill('E2E Loc');
   await panel.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByRole('status')).toContainText('Added E2E Loc');
   const row = panel.getByRole('listitem', { name: 'E2E Loc', exact: true });
   await row.getByRole('button', { name: 'Rename', exact: true }).click();
   await row
     .getByRole('textbox', { name: 'Name', exact: true })
     .fill('E2E Loc 2');
   await row.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByRole('status')).toContainText('Renamed E2E Loc 2');
   const renamed = panel.getByRole('listitem', {
     name: 'E2E Loc 2',
     exact: true,
@@ -33,6 +35,7 @@ test('Admin creates, renames and deletes a location', async ({
     .getByRole('button', { name: 'Delete', exact: true })
     .click();
   await expect(renamed).toHaveCount(0);
+  await expect(page.getByRole('status')).toContainText('Deleted E2E Loc 2');
 });
 
 test('Duplicate creates and renames preserve the input', async ({
@@ -97,9 +100,22 @@ test('In-use category remains and Tags never offer deletion', async ({
     .getByRole('group')
     .getByRole('button', { name: 'Delete', exact: true })
     .click();
-  await expect(row.getByRole('alert')).toContainText(
+  const snackbar = page.getByRole('alert');
+  await expect(snackbar).toContainText(
     'In use by items or shopping trips, change the category of those items first',
   );
+  await expect(row.getByRole('alert')).toHaveCount(0);
+  await expect(snackbar).not.toContainText('CATEGORY_IN_USE');
+  await expect(
+    snackbar.getByRole('button', { name: 'Retry', exact: true }),
+  ).toHaveCount(0);
+  // Advance beyond both success durations: errors must remain until dismissed.
+  await page.clock.install();
+  await page.mouse.move(0, 0);
+  await page.clock.fastForward(15_000);
+  await expect(snackbar).toBeVisible();
+  await snackbar.getByRole('button', { name: 'Dismiss notification' }).click();
+  await expect(snackbar).toHaveCount(0);
   await expect(row).toBeVisible();
   await page.getByRole('tab', { name: 'Tags', exact: true }).click();
   await expect(page).toHaveURL(/\?tab=tags$/);

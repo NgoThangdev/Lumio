@@ -38,9 +38,13 @@ describe('InventoryService item read assessment', () => {
         }),
       },
       inventoryItem: {
-        findFirst: vi
-          .fn()
-          .mockResolvedValue({ id: 'item', archivedAt, batches: [] }),
+        findFirst: vi.fn().mockResolvedValue({
+          id: 'item',
+          archivedAt,
+          batches: [],
+          actions: [],
+          stateActions: [],
+        }),
       },
     };
     const assessInTransaction = vi.fn().mockResolvedValue({

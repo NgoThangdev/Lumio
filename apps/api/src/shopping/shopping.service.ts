@@ -216,6 +216,7 @@ export class ShoppingService {
           entries: {
             include: {
               location: true,
+              meal: { select: { id: true, plannedDate: true } },
               moveToTrip: {
                 select: {
                   id: true,
@@ -228,6 +229,7 @@ export class ShoppingService {
                 select: {
                   id: true,
                   name: true,
+                  illustrationKey: true,
                   primaryUnit: true,
                   trackingMode: true,
                   openedTrackingEnabled: true,
@@ -255,6 +257,15 @@ export class ShoppingService {
           const { category, ...item } = entry.item;
           return {
             ...entry,
+            meal:
+              entry.source === 'RECIPE' && entry.meal
+                ? {
+                    id: entry.meal.id,
+                    plannedDate: entry.meal.plannedDate
+                      .toISOString()
+                      .slice(0, 10),
+                  }
+                : null,
             item,
             shoppingSection:
               category?.householdId === householdId

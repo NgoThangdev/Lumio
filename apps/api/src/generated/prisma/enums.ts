@@ -80,10 +80,20 @@ export type ShoppingEntryStatus = (typeof ShoppingEntryStatus)[keyof typeof Shop
 
 export const ShoppingEntrySource = {
   SUGGESTED: 'SUGGESTED',
-  MANUAL: 'MANUAL'
+  MANUAL: 'MANUAL',
+  RECIPE: 'RECIPE'
 } as const
 
 export type ShoppingEntrySource = (typeof ShoppingEntrySource)[keyof typeof ShoppingEntrySource]
+
+
+export const MealStatus = {
+  PLANNED: 'PLANNED',
+  COOKED: 'COOKED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type MealStatus = (typeof MealStatus)[keyof typeof MealStatus]
 
 
 export const ShoppingEntryPriority = {

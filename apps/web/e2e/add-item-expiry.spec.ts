@@ -11,6 +11,7 @@ const expiryDate = '2035-06-15';
 
 async function addWithExpiry(page: Page, household: HouseholdFixture) {
   const name = `E2E Expiry ${household.runId}`;
+  await page.addInitScript(() => localStorage.setItem('lumio-language', 'en'));
   await household.authenticate(page);
   await page.goto(`/households/${household.household.id}/inventory`);
   await page.getByRole('link', { name: 'Add item', exact: true }).click();
@@ -40,6 +41,9 @@ async function addWithExpiry(page: Page, household: HouseholdFixture) {
     true,
   );
   const created = (await response.json()) as QuantityItem;
+  await expect(
+    page.getByRole('status').filter({ hasText: `Added ${name}` }),
+  ).toBeVisible();
   await expect(page).toHaveURL(
     `/households/${household.household.id}/inventory/${created.id}`,
   );

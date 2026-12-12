@@ -1,4 +1,5 @@
 {
+  "snackbarClose": "Đóng thông báo",
   "householdTab": "Nhà",
   "calmerWayCare": "Chăm chút đồ dùng trong nhà nhẹ nhàng hơn.",
   "littlePlanningHappier": "Lên kế hoạch một chút, nhà cửa nhẹ nhàng hơn.",
@@ -299,5 +300,6 @@
   "skipToContent": "Bỏ qua đến nội dung",
   "householdSwitcherLabel": "Đổi nhà",
   "householdSwitcherChoose": "Chọn nhà",
-  "householdSwitcherCreateManage": "Tạo / quản lý nhà"
+  "householdSwitcherCreateManage": "Tạo / quản lý nhà",
+  "bottomSheetClose": "Đóng"
 }

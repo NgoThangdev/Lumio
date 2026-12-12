@@ -1,4 +1,4 @@
-﻿import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   api,
@@ -10,6 +10,7 @@ import { keys } from '@/shared/api/keys';
 import type { CatalogOption, Household } from '@/shared/api/types';
 import { localizedError, tr } from '@/shared/i18n';
 import { Button, Notice } from '@/shared/ui/primitives';
+import { useSnackbar } from '@/shared/ui/Snackbar';
 import {
   CategorySettingsPanel,
   type CatalogCategory,
@@ -25,7 +26,6 @@ export const catalogLabels = {
 type Failure = {
   id: string;
   message: string;
-  references?: Record<string, number> | null;
 };
 
 export function CatalogKindPanel({
@@ -36,6 +36,7 @@ export function CatalogKindPanel({
   kind: Kind;
 }) {
   const queryClient = useQueryClient();
+  const { notify } = useSnackbar();
   const catalogKey = keys.catalog(household.id, kind);
   const catalog = useQuery({
     queryKey: catalogKey,
@@ -46,12 +47,16 @@ export function CatalogKindPanel({
   });
   const [busyId, setBusyId] = useState('');
   const [adding, setAdding] = useState(false);
-  const [notice, setNotice] = useState('');
   const [failure, setFailure] = useState<Failure | null>(null);
   const canEdit = household.role === 'ADMIN';
 
-  function mutationError(cause: unknown, id: string) {
-    let message = localizedError(cause);
+  function mutationError(cause: unknown, id: string, retry?: () => void) {
+    let message =
+      cause instanceof OfflineBeforeSendError
+        ? localizedError(cause)
+        : cause instanceof ApiError && cause.status === 400
+          ? tr('settings:catalogInvalidName')
+          : tr('settings:catalogChangeFailed');
     if (
       cause instanceof ApiError &&
       cause.status === 409 &&
@@ -71,11 +76,21 @@ export function CatalogKindPanel({
       message = tr('settings:catalogChangeResult');
       void queryClient.invalidateQueries({ queryKey: catalogKey });
     }
-    setFailure({
-      id,
-      message,
-      references: cause instanceof ApiError ? cause.references : null,
-    });
+    if (
+      isMutationOutcomeUnknown(cause) ||
+      (cause instanceof ApiError &&
+        (cause.status === 400 || message === tr('settings:catalogNameExists')))
+    ) {
+      setFailure({ id, message });
+    } else {
+      notify({
+        kind: 'error',
+        message,
+        ...(retry
+          ? { action: { label: tr('common:retry'), onClick: retry } }
+          : {}),
+      });
+    }
     if (cause instanceof ApiError) {
       void queryClient.invalidateQueries({
         queryKey: keys.household(household.id),
@@ -88,13 +103,13 @@ export function CatalogKindPanel({
     action: 'create' | 'rename' | 'delete',
     entry?: CatalogOption,
     name?: string,
+    onSuccess?: () => void,
   ) {
     if (busyId || !canEdit || (action === 'delete' && kind === 'tags'))
       return false;
     const id = entry?.id ?? 'create';
     setBusyId(id);
     setFailure(null);
-    setNotice('');
     try {
       const saved = await api<CatalogOption | CatalogCategory>(
         `/households/${household.id}/${kind}${entry ? `/${entry.id}` : ''}`,
@@ -112,21 +127,40 @@ export function CatalogKindPanel({
                   value.id === id ? { ...value, ...saved } : value,
                 ),
       );
-      setNotice(tr('settings:catalogSaved'));
+      notify({
+        kind: 'success',
+        message: tr(
+          action === 'create'
+            ? 'settings:catalogCreated'
+            : action === 'rename'
+              ? 'settings:catalogRenamed'
+              : 'settings:catalogDeleted',
+          { name: action === 'delete' ? entry?.name : saved.name },
+        ),
+      });
+      onSuccess?.();
       try {
         await queryClient.invalidateQueries(
           { queryKey: keys.household(household.id), refetchType: 'all' },
           { throwOnError: true },
         );
       } catch {
-        setFailure({
-          id: 'refresh',
+        notify({
+          kind: 'error',
           message: tr('settings:catalogSavedRefreshWarning'),
         });
       }
       return true;
     } catch (cause) {
-      mutationError(cause, id);
+      mutationError(
+        cause,
+        id,
+        action === 'rename'
+          ? () => {
+              void mutate(action, entry, name, onSuccess);
+            }
+          : undefined,
+      );
       return false;
     } finally {
       setBusyId('');
@@ -152,10 +186,6 @@ export function CatalogKindPanel({
         <p className="muted">
           {tr('settings:yet', { catalog: tr(catalogLabels[kind]) })}
         </p>
-      )}
-      {notice && <Notice kind="success">{notice}</Notice>}
-      {failure?.id === 'refresh' && (
-        <Notice kind="error">{failure.message}</Notice>
       )}
       {canEdit &&
         (adding ? (
@@ -192,7 +222,9 @@ export function CatalogKindPanel({
             setBusy={setBusyId}
             failure={failure?.id === entry.id ? failure : null}
             clearError={() => setFailure(null)}
-            onRename={(name) => mutate('rename', entry, name)}
+            onRename={(name, onSuccess) =>
+              mutate('rename', entry, name, onSuccess)
+            }
             onRemove={() => mutate('delete', entry)}
           />
         ))}
@@ -216,6 +248,13 @@ function NameForm({
 }) {
   const [name, setName] = useState(initial);
   const id = useId();
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (error && !busy) {
+      input.current?.focus();
+      input.current?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [error, busy]);
   return (
     <form
       className="field-stack"
@@ -228,6 +267,7 @@ function NameForm({
       <label>
         {tr('settings:catalogName')}
         <input
+          ref={input}
           autoFocus
           value={name}
           maxLength={80}
@@ -281,7 +321,7 @@ function CatalogRow({
   setBusy: (id: string) => void;
   failure: Failure | null;
   clearError: () => void;
-  onRename: (name: string) => Promise<boolean>;
+  onRename: (name: string, onSuccess: () => void) => Promise<boolean>;
   onRemove: () => Promise<boolean>;
 }) {
   const [editing, setEditing] = useState(false);
@@ -303,7 +343,7 @@ function CatalogRow({
                 clearError();
               }}
               onSave={async (name) => {
-                if (await onRename(name)) setEditing(false);
+                await onRename(name, () => setEditing(false));
               }}
             />
           ) : (
@@ -373,22 +413,6 @@ function CatalogRow({
           {!editing && failure && (
             <Notice kind="error">
               <p>{failure.message}</p>
-              {failure.references && (
-                <>
-                  <ul>
-                    {Object.entries(failure.references)
-                      .filter(([, count]) => count > 0)
-                      .map(([key, count]) => (
-                        <li key={key}>
-                          {key}: {count}
-                        </li>
-                      ))}
-                  </ul>
-                  {kind === 'locations' && (
-                    <p>{tr('settings:evenZeroQuantity')}</p>
-                  )}
-                </>
-              )}
             </Notice>
           )}
           {expanded &&

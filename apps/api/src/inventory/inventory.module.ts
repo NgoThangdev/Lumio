@@ -46,6 +46,11 @@ import { InventoryItemLifecycleService } from './inventory-item-lifecycle.servic
     NeedsAttentionService,
     RecentActivityService,
   ],
-  exports: [InventoryService, InventoryStateService, StockIntelligenceService],
+  exports: [
+    InventoryService,
+    InventoryStateService,
+    InventoryUndoService,
+    StockIntelligenceService,
+  ],
 })
 export class InventoryModule {}

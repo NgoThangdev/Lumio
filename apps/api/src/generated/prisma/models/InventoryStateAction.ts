@@ -39,6 +39,7 @@ export type InventoryStateActionSumAggregateOutputType = {
 }
 
 export type InventoryStateActionMinAggregateOutputType = {
+  mealCookId: string | null
   id: string | null
   householdId: string | null
   itemId: string | null
@@ -55,6 +56,7 @@ export type InventoryStateActionMinAggregateOutputType = {
 }
 
 export type InventoryStateActionMaxAggregateOutputType = {
+  mealCookId: string | null
   id: string | null
   householdId: string | null
   itemId: string | null
@@ -71,6 +73,7 @@ export type InventoryStateActionMaxAggregateOutputType = {
 }
 
 export type InventoryStateActionCountAggregateOutputType = {
+  mealCookId: number
   id: number
   householdId: number
   itemId: number
@@ -101,6 +104,7 @@ export type InventoryStateActionSumAggregateInputType = {
 }
 
 export type InventoryStateActionMinAggregateInputType = {
+  mealCookId?: true
   id?: true
   householdId?: true
   itemId?: true
@@ -117,6 +121,7 @@ export type InventoryStateActionMinAggregateInputType = {
 }
 
 export type InventoryStateActionMaxAggregateInputType = {
+  mealCookId?: true
   id?: true
   householdId?: true
   itemId?: true
@@ -133,6 +138,7 @@ export type InventoryStateActionMaxAggregateInputType = {
 }
 
 export type InventoryStateActionCountAggregateInputType = {
+  mealCookId?: true
   id?: true
   householdId?: true
   itemId?: true
@@ -236,6 +242,7 @@ export type InventoryStateActionGroupByArgs<ExtArgs extends runtime.Types.Extens
 }
 
 export type InventoryStateActionGroupByOutputType = {
+  mealCookId: string | null
   id: string
   householdId: string
   itemId: string
@@ -275,6 +282,7 @@ export type InventoryStateActionWhereInput = {
   AND?: Prisma.InventoryStateActionWhereInput | Prisma.InventoryStateActionWhereInput[]
   OR?: Prisma.InventoryStateActionWhereInput[]
   NOT?: Prisma.InventoryStateActionWhereInput | Prisma.InventoryStateActionWhereInput[]
+  mealCookId?: Prisma.StringNullableFilter<"InventoryStateAction"> | string | null
   id?: Prisma.StringFilter<"InventoryStateAction"> | string
   householdId?: Prisma.StringFilter<"InventoryStateAction"> | string
   itemId?: Prisma.StringFilter<"InventoryStateAction"> | string
@@ -288,6 +296,7 @@ export type InventoryStateActionWhereInput = {
   afterBackupCount?: Prisma.IntFilter<"InventoryStateAction"> | number
   postStockRevision?: Prisma.IntNullableFilter<"InventoryStateAction"> | number | null
   createdAt?: Prisma.DateTimeFilter<"InventoryStateAction"> | Date | string
+  mealCook?: Prisma.XOR<Prisma.MealCookNullableScalarRelationFilter, Prisma.MealCookWhereInput> | null
   household?: Prisma.XOR<Prisma.HouseholdScalarRelationFilter, Prisma.HouseholdWhereInput>
   item?: Prisma.XOR<Prisma.InventoryItemScalarRelationFilter, Prisma.InventoryItemWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -295,6 +304,7 @@ export type InventoryStateActionWhereInput = {
 }
 
 export type InventoryStateActionOrderByWithRelationInput = {
+  mealCookId?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   householdId?: Prisma.SortOrder
   itemId?: Prisma.SortOrder
@@ -308,6 +318,7 @@ export type InventoryStateActionOrderByWithRelationInput = {
   afterBackupCount?: Prisma.SortOrder
   postStockRevision?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  mealCook?: Prisma.MealCookOrderByWithRelationInput
   household?: Prisma.HouseholdOrderByWithRelationInput
   item?: Prisma.InventoryItemOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
@@ -319,6 +330,7 @@ export type InventoryStateActionWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.InventoryStateActionWhereInput | Prisma.InventoryStateActionWhereInput[]
   OR?: Prisma.InventoryStateActionWhereInput[]
   NOT?: Prisma.InventoryStateActionWhereInput | Prisma.InventoryStateActionWhereInput[]
+  mealCookId?: Prisma.StringNullableFilter<"InventoryStateAction"> | string | null
   householdId?: Prisma.StringFilter<"InventoryStateAction"> | string
   itemId?: Prisma.StringFilter<"InventoryStateAction"> | string
   userId?: Prisma.StringFilter<"InventoryStateAction"> | string
@@ -331,6 +343,7 @@ export type InventoryStateActionWhereUniqueInput = Prisma.AtLeast<{
   afterBackupCount?: Prisma.IntFilter<"InventoryStateAction"> | number
   postStockRevision?: Prisma.IntNullableFilter<"InventoryStateAction"> | number | null
   createdAt?: Prisma.DateTimeFilter<"InventoryStateAction"> | Date | string
+  mealCook?: Prisma.XOR<Prisma.MealCookNullableScalarRelationFilter, Prisma.MealCookWhereInput> | null
   household?: Prisma.XOR<Prisma.HouseholdScalarRelationFilter, Prisma.HouseholdWhereInput>
   item?: Prisma.XOR<Prisma.InventoryItemScalarRelationFilter, Prisma.InventoryItemWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -338,6 +351,7 @@ export type InventoryStateActionWhereUniqueInput = Prisma.AtLeast<{
 }, "id">
 
 export type InventoryStateActionOrderByWithAggregationInput = {
+  mealCookId?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   householdId?: Prisma.SortOrder
   itemId?: Prisma.SortOrder
@@ -362,6 +376,7 @@ export type InventoryStateActionScalarWhereWithAggregatesInput = {
   AND?: Prisma.InventoryStateActionScalarWhereWithAggregatesInput | Prisma.InventoryStateActionScalarWhereWithAggregatesInput[]
   OR?: Prisma.InventoryStateActionScalarWhereWithAggregatesInput[]
   NOT?: Prisma.InventoryStateActionScalarWhereWithAggregatesInput | Prisma.InventoryStateActionScalarWhereWithAggregatesInput[]
+  mealCookId?: Prisma.StringNullableWithAggregatesFilter<"InventoryStateAction"> | string | null
   id?: Prisma.StringWithAggregatesFilter<"InventoryStateAction"> | string
   householdId?: Prisma.StringWithAggregatesFilter<"InventoryStateAction"> | string
   itemId?: Prisma.StringWithAggregatesFilter<"InventoryStateAction"> | string
@@ -388,6 +403,7 @@ export type InventoryStateActionCreateInput = {
   afterBackupCount: number
   postStockRevision?: number | null
   createdAt?: Date | string
+  mealCook?: Prisma.MealCookCreateNestedOneWithoutStateActionsInput
   household: Prisma.HouseholdCreateNestedOneWithoutInventoryStateActionsInput
   item: Prisma.InventoryItemCreateNestedOneWithoutStateActionsInput
   user: Prisma.UserCreateNestedOneWithoutInventoryStateActionsInput
@@ -395,6 +411,7 @@ export type InventoryStateActionCreateInput = {
 }
 
 export type InventoryStateActionUncheckedCreateInput = {
+  mealCookId?: string | null
   id?: string
   householdId: string
   itemId: string
@@ -422,6 +439,7 @@ export type InventoryStateActionUpdateInput = {
   afterBackupCount?: Prisma.IntFieldUpdateOperationsInput | number
   postStockRevision?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mealCook?: Prisma.MealCookUpdateOneWithoutStateActionsNestedInput
   household?: Prisma.HouseholdUpdateOneRequiredWithoutInventoryStateActionsNestedInput
   item?: Prisma.InventoryItemUpdateOneRequiredWithoutStateActionsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutInventoryStateActionsNestedInput
@@ -429,6 +447,7 @@ export type InventoryStateActionUpdateInput = {
 }
 
 export type InventoryStateActionUncheckedUpdateInput = {
+  mealCookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -446,6 +465,7 @@ export type InventoryStateActionUncheckedUpdateInput = {
 }
 
 export type InventoryStateActionCreateManyInput = {
+  mealCookId?: string | null
   id?: string
   householdId: string
   itemId: string
@@ -475,6 +495,7 @@ export type InventoryStateActionUpdateManyMutationInput = {
 }
 
 export type InventoryStateActionUncheckedUpdateManyInput = {
+  mealCookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -501,6 +522,7 @@ export type InventoryStateActionOrderByRelationAggregateInput = {
 }
 
 export type InventoryStateActionCountOrderByAggregateInput = {
+  mealCookId?: Prisma.SortOrder
   id?: Prisma.SortOrder
   householdId?: Prisma.SortOrder
   itemId?: Prisma.SortOrder
@@ -523,6 +545,7 @@ export type InventoryStateActionAvgOrderByAggregateInput = {
 }
 
 export type InventoryStateActionMaxOrderByAggregateInput = {
+  mealCookId?: Prisma.SortOrder
   id?: Prisma.SortOrder
   householdId?: Prisma.SortOrder
   itemId?: Prisma.SortOrder
@@ -539,6 +562,7 @@ export type InventoryStateActionMaxOrderByAggregateInput = {
 }
 
 export type InventoryStateActionMinOrderByAggregateInput = {
+  mealCookId?: Prisma.SortOrder
   id?: Prisma.SortOrder
   householdId?: Prisma.SortOrder
   itemId?: Prisma.SortOrder
@@ -711,6 +735,48 @@ export type InventoryStateActionUpdateOneWithoutUndoNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.InventoryStateActionUpdateToOneWithWhereWithoutUndoInput, Prisma.InventoryStateActionUpdateWithoutUndoInput>, Prisma.InventoryStateActionUncheckedUpdateWithoutUndoInput>
 }
 
+export type InventoryStateActionCreateNestedManyWithoutMealCookInput = {
+  create?: Prisma.XOR<Prisma.InventoryStateActionCreateWithoutMealCookInput, Prisma.InventoryStateActionUncheckedCreateWithoutMealCookInput> | Prisma.InventoryStateActionCreateWithoutMealCookInput[] | Prisma.InventoryStateActionUncheckedCreateWithoutMealCookInput[]
+  connectOrCreate?: Prisma.InventoryStateActionCreateOrConnectWithoutMealCookInput | Prisma.InventoryStateActionCreateOrConnectWithoutMealCookInput[]
+  createMany?: Prisma.InventoryStateActionCreateManyMealCookInputEnvelope
+  connect?: Prisma.InventoryStateActionWhereUniqueInput | Prisma.InventoryStateActionWhereUniqueInput[]
+}
+
+export type InventoryStateActionUncheckedCreateNestedManyWithoutMealCookInput = {
+  create?: Prisma.XOR<Prisma.InventoryStateActionCreateWithoutMealCookInput, Prisma.InventoryStateActionUncheckedCreateWithoutMealCookInput> | Prisma.InventoryStateActionCreateWithoutMealCookInput[] | Prisma.InventoryStateActionUncheckedCreateWithoutMealCookInput[]
+  connectOrCreate?: Prisma.InventoryStateActionCreateOrConnectWithoutMealCookInput | Prisma.InventoryStateActionCreateOrConnectWithoutMealCookInput[]
+  createMany?: Prisma.InventoryStateActionCreateManyMealCookInputEnvelope
+  connect?: Prisma.InventoryStateActionWhereUniqueInput | Prisma.InventoryStateActionWhereUniqueInput[]
+}
+
+export type InventoryStateActionUpdateManyWithoutMealCookNestedInput = {
+  create?: Prisma.XOR<Prisma.InventoryStateActionCreateWithoutMealCookInput, Prisma.InventoryStateActionUncheckedCreateWithoutMealCookInput> | Prisma.InventoryStateActionCreateWithoutMealCookInput[] | Prisma.InventoryStateActionUncheckedCreateWithoutMealCookInput[]
+  connectOrCreate?: Prisma.InventoryStateActionCreateOrConnectWithoutMealCookInput | Prisma.InventoryStateActionCreateOrConnectWithoutMealCookInput[]
+  upsert?: Prisma.InventoryStateActionUpsertWithWhereUniqueWithoutMealCookInput | Prisma.InventoryStateActionUpsertWithWhereUniqueWithoutMealCookInput[]
+  createMany?: Prisma.InventoryStateActionCreateManyMealCookInputEnvelope
+  set?: Prisma.InventoryStateActionWhereUniqueInput | Prisma.InventoryStateActionWhereUniqueInput[]
+  disconnect?: Prisma.InventoryStateActionWhereUniqueInput | Prisma.InventoryStateActionWhereUniqueInput[]
+  delete?: Prisma.InventoryStateActionWhereUniqueInput | Prisma.InventoryStateActionWhereUniqueInput[]
+  connect?: Prisma.InventoryStateActionWhereUniqueInput | Prisma.InventoryStateActionWhereUniqueInput[]
+  update?: Prisma.InventoryStateActionUpdateWithWhereUniqueWithoutMealCookInput | Prisma.InventoryStateActionUpdateWithWhereUniqueWithoutMealCookInput[]
+  updateMany?: Prisma.InventoryStateActionUpdateManyWithWhereWithoutMealCookInput | Prisma.InventoryStateActionUpdateManyWithWhereWithoutMealCookInput[]
+  deleteMany?: Prisma.InventoryStateActionScalarWhereInput | Prisma.InventoryStateActionScalarWhereInput[]
+}
+
+export type InventoryStateActionUncheckedUpdateManyWithoutMealCookNestedInput = {
+  create?: Prisma.XOR<Prisma.InventoryStateActionCreateWithoutMealCookInput, Prisma.InventoryStateActionUncheckedCreateWithoutMealCookInput> | Prisma.InventoryStateActionCreateWithoutMealCookInput[] | Prisma.InventoryStateActionUncheckedCreateWithoutMealCookInput[]
+  connectOrCreate?: Prisma.InventoryStateActionCreateOrConnectWithoutMealCookInput | Prisma.InventoryStateActionCreateOrConnectWithoutMealCookInput[]
+  upsert?: Prisma.InventoryStateActionUpsertWithWhereUniqueWithoutMealCookInput | Prisma.InventoryStateActionUpsertWithWhereUniqueWithoutMealCookInput[]
+  createMany?: Prisma.InventoryStateActionCreateManyMealCookInputEnvelope
+  set?: Prisma.InventoryStateActionWhereUniqueInput | Prisma.InventoryStateActionWhereUniqueInput[]
+  disconnect?: Prisma.InventoryStateActionWhereUniqueInput | Prisma.InventoryStateActionWhereUniqueInput[]
+  delete?: Prisma.InventoryStateActionWhereUniqueInput | Prisma.InventoryStateActionWhereUniqueInput[]
+  connect?: Prisma.InventoryStateActionWhereUniqueInput | Prisma.InventoryStateActionWhereUniqueInput[]
+  update?: Prisma.InventoryStateActionUpdateWithWhereUniqueWithoutMealCookInput | Prisma.InventoryStateActionUpdateWithWhereUniqueWithoutMealCookInput[]
+  updateMany?: Prisma.InventoryStateActionUpdateManyWithWhereWithoutMealCookInput | Prisma.InventoryStateActionUpdateManyWithWhereWithoutMealCookInput[]
+  deleteMany?: Prisma.InventoryStateActionScalarWhereInput | Prisma.InventoryStateActionScalarWhereInput[]
+}
+
 export type InventoryStateActionCreateWithoutUserInput = {
   id?: string
   type: $Enums.InventoryStateActionType
@@ -722,12 +788,14 @@ export type InventoryStateActionCreateWithoutUserInput = {
   afterBackupCount: number
   postStockRevision?: number | null
   createdAt?: Date | string
+  mealCook?: Prisma.MealCookCreateNestedOneWithoutStateActionsInput
   household: Prisma.HouseholdCreateNestedOneWithoutInventoryStateActionsInput
   item: Prisma.InventoryItemCreateNestedOneWithoutStateActionsInput
   undo?: Prisma.InventoryUndoCreateNestedOneWithoutStateActionInput
 }
 
 export type InventoryStateActionUncheckedCreateWithoutUserInput = {
+  mealCookId?: string | null
   id?: string
   householdId: string
   itemId: string
@@ -773,6 +841,7 @@ export type InventoryStateActionScalarWhereInput = {
   AND?: Prisma.InventoryStateActionScalarWhereInput | Prisma.InventoryStateActionScalarWhereInput[]
   OR?: Prisma.InventoryStateActionScalarWhereInput[]
   NOT?: Prisma.InventoryStateActionScalarWhereInput | Prisma.InventoryStateActionScalarWhereInput[]
+  mealCookId?: Prisma.StringNullableFilter<"InventoryStateAction"> | string | null
   id?: Prisma.StringFilter<"InventoryStateAction"> | string
   householdId?: Prisma.StringFilter<"InventoryStateAction"> | string
   itemId?: Prisma.StringFilter<"InventoryStateAction"> | string
@@ -799,12 +868,14 @@ export type InventoryStateActionCreateWithoutHouseholdInput = {
   afterBackupCount: number
   postStockRevision?: number | null
   createdAt?: Date | string
+  mealCook?: Prisma.MealCookCreateNestedOneWithoutStateActionsInput
   item: Prisma.InventoryItemCreateNestedOneWithoutStateActionsInput
   user: Prisma.UserCreateNestedOneWithoutInventoryStateActionsInput
   undo?: Prisma.InventoryUndoCreateNestedOneWithoutStateActionInput
 }
 
 export type InventoryStateActionUncheckedCreateWithoutHouseholdInput = {
+  mealCookId?: string | null
   id?: string
   itemId: string
   userId: string
@@ -857,12 +928,14 @@ export type InventoryStateActionCreateWithoutItemInput = {
   afterBackupCount: number
   postStockRevision?: number | null
   createdAt?: Date | string
+  mealCook?: Prisma.MealCookCreateNestedOneWithoutStateActionsInput
   household: Prisma.HouseholdCreateNestedOneWithoutInventoryStateActionsInput
   user: Prisma.UserCreateNestedOneWithoutInventoryStateActionsInput
   undo?: Prisma.InventoryUndoCreateNestedOneWithoutStateActionInput
 }
 
 export type InventoryStateActionUncheckedCreateWithoutItemInput = {
+  mealCookId?: string | null
   id?: string
   householdId: string
   userId: string
@@ -915,12 +988,14 @@ export type InventoryStateActionCreateWithoutUndoInput = {
   afterBackupCount: number
   postStockRevision?: number | null
   createdAt?: Date | string
+  mealCook?: Prisma.MealCookCreateNestedOneWithoutStateActionsInput
   household: Prisma.HouseholdCreateNestedOneWithoutInventoryStateActionsInput
   item: Prisma.InventoryItemCreateNestedOneWithoutStateActionsInput
   user: Prisma.UserCreateNestedOneWithoutInventoryStateActionsInput
 }
 
 export type InventoryStateActionUncheckedCreateWithoutUndoInput = {
+  mealCookId?: string | null
   id?: string
   householdId: string
   itemId: string
@@ -963,12 +1038,14 @@ export type InventoryStateActionUpdateWithoutUndoInput = {
   afterBackupCount?: Prisma.IntFieldUpdateOperationsInput | number
   postStockRevision?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mealCook?: Prisma.MealCookUpdateOneWithoutStateActionsNestedInput
   household?: Prisma.HouseholdUpdateOneRequiredWithoutInventoryStateActionsNestedInput
   item?: Prisma.InventoryItemUpdateOneRequiredWithoutStateActionsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutInventoryStateActionsNestedInput
 }
 
 export type InventoryStateActionUncheckedUpdateWithoutUndoInput = {
+  mealCookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -984,7 +1061,68 @@ export type InventoryStateActionUncheckedUpdateWithoutUndoInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type InventoryStateActionCreateWithoutMealCookInput = {
+  id?: string
+  type: $Enums.InventoryStateActionType
+  beforeLevel?: $Enums.StockLevel | null
+  afterLevel?: $Enums.StockLevel | null
+  beforePresent?: boolean | null
+  afterPresent?: boolean | null
+  beforeBackupCount: number
+  afterBackupCount: number
+  postStockRevision?: number | null
+  createdAt?: Date | string
+  household: Prisma.HouseholdCreateNestedOneWithoutInventoryStateActionsInput
+  item: Prisma.InventoryItemCreateNestedOneWithoutStateActionsInput
+  user: Prisma.UserCreateNestedOneWithoutInventoryStateActionsInput
+  undo?: Prisma.InventoryUndoCreateNestedOneWithoutStateActionInput
+}
+
+export type InventoryStateActionUncheckedCreateWithoutMealCookInput = {
+  id?: string
+  householdId: string
+  itemId: string
+  userId: string
+  type: $Enums.InventoryStateActionType
+  beforeLevel?: $Enums.StockLevel | null
+  afterLevel?: $Enums.StockLevel | null
+  beforePresent?: boolean | null
+  afterPresent?: boolean | null
+  beforeBackupCount: number
+  afterBackupCount: number
+  postStockRevision?: number | null
+  createdAt?: Date | string
+  undo?: Prisma.InventoryUndoUncheckedCreateNestedOneWithoutStateActionInput
+}
+
+export type InventoryStateActionCreateOrConnectWithoutMealCookInput = {
+  where: Prisma.InventoryStateActionWhereUniqueInput
+  create: Prisma.XOR<Prisma.InventoryStateActionCreateWithoutMealCookInput, Prisma.InventoryStateActionUncheckedCreateWithoutMealCookInput>
+}
+
+export type InventoryStateActionCreateManyMealCookInputEnvelope = {
+  data: Prisma.InventoryStateActionCreateManyMealCookInput | Prisma.InventoryStateActionCreateManyMealCookInput[]
+  skipDuplicates?: boolean
+}
+
+export type InventoryStateActionUpsertWithWhereUniqueWithoutMealCookInput = {
+  where: Prisma.InventoryStateActionWhereUniqueInput
+  update: Prisma.XOR<Prisma.InventoryStateActionUpdateWithoutMealCookInput, Prisma.InventoryStateActionUncheckedUpdateWithoutMealCookInput>
+  create: Prisma.XOR<Prisma.InventoryStateActionCreateWithoutMealCookInput, Prisma.InventoryStateActionUncheckedCreateWithoutMealCookInput>
+}
+
+export type InventoryStateActionUpdateWithWhereUniqueWithoutMealCookInput = {
+  where: Prisma.InventoryStateActionWhereUniqueInput
+  data: Prisma.XOR<Prisma.InventoryStateActionUpdateWithoutMealCookInput, Prisma.InventoryStateActionUncheckedUpdateWithoutMealCookInput>
+}
+
+export type InventoryStateActionUpdateManyWithWhereWithoutMealCookInput = {
+  where: Prisma.InventoryStateActionScalarWhereInput
+  data: Prisma.XOR<Prisma.InventoryStateActionUpdateManyMutationInput, Prisma.InventoryStateActionUncheckedUpdateManyWithoutMealCookInput>
+}
+
 export type InventoryStateActionCreateManyUserInput = {
+  mealCookId?: string | null
   id?: string
   householdId: string
   itemId: string
@@ -1010,12 +1148,14 @@ export type InventoryStateActionUpdateWithoutUserInput = {
   afterBackupCount?: Prisma.IntFieldUpdateOperationsInput | number
   postStockRevision?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mealCook?: Prisma.MealCookUpdateOneWithoutStateActionsNestedInput
   household?: Prisma.HouseholdUpdateOneRequiredWithoutInventoryStateActionsNestedInput
   item?: Prisma.InventoryItemUpdateOneRequiredWithoutStateActionsNestedInput
   undo?: Prisma.InventoryUndoUpdateOneWithoutStateActionNestedInput
 }
 
 export type InventoryStateActionUncheckedUpdateWithoutUserInput = {
+  mealCookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1032,6 +1172,7 @@ export type InventoryStateActionUncheckedUpdateWithoutUserInput = {
 }
 
 export type InventoryStateActionUncheckedUpdateManyWithoutUserInput = {
+  mealCookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1047,6 +1188,7 @@ export type InventoryStateActionUncheckedUpdateManyWithoutUserInput = {
 }
 
 export type InventoryStateActionCreateManyHouseholdInput = {
+  mealCookId?: string | null
   id?: string
   itemId: string
   userId: string
@@ -1072,12 +1214,14 @@ export type InventoryStateActionUpdateWithoutHouseholdInput = {
   afterBackupCount?: Prisma.IntFieldUpdateOperationsInput | number
   postStockRevision?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mealCook?: Prisma.MealCookUpdateOneWithoutStateActionsNestedInput
   item?: Prisma.InventoryItemUpdateOneRequiredWithoutStateActionsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutInventoryStateActionsNestedInput
   undo?: Prisma.InventoryUndoUpdateOneWithoutStateActionNestedInput
 }
 
 export type InventoryStateActionUncheckedUpdateWithoutHouseholdInput = {
+  mealCookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1094,6 +1238,7 @@ export type InventoryStateActionUncheckedUpdateWithoutHouseholdInput = {
 }
 
 export type InventoryStateActionUncheckedUpdateManyWithoutHouseholdInput = {
+  mealCookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1109,6 +1254,7 @@ export type InventoryStateActionUncheckedUpdateManyWithoutHouseholdInput = {
 }
 
 export type InventoryStateActionCreateManyItemInput = {
+  mealCookId?: string | null
   id?: string
   householdId: string
   userId: string
@@ -1134,12 +1280,14 @@ export type InventoryStateActionUpdateWithoutItemInput = {
   afterBackupCount?: Prisma.IntFieldUpdateOperationsInput | number
   postStockRevision?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mealCook?: Prisma.MealCookUpdateOneWithoutStateActionsNestedInput
   household?: Prisma.HouseholdUpdateOneRequiredWithoutInventoryStateActionsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutInventoryStateActionsNestedInput
   undo?: Prisma.InventoryUndoUpdateOneWithoutStateActionNestedInput
 }
 
 export type InventoryStateActionUncheckedUpdateWithoutItemInput = {
+  mealCookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1156,8 +1304,75 @@ export type InventoryStateActionUncheckedUpdateWithoutItemInput = {
 }
 
 export type InventoryStateActionUncheckedUpdateManyWithoutItemInput = {
+  mealCookId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   householdId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumInventoryStateActionTypeFieldUpdateOperationsInput | $Enums.InventoryStateActionType
+  beforeLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
+  afterLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
+  beforePresent?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  afterPresent?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  beforeBackupCount?: Prisma.IntFieldUpdateOperationsInput | number
+  afterBackupCount?: Prisma.IntFieldUpdateOperationsInput | number
+  postStockRevision?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InventoryStateActionCreateManyMealCookInput = {
+  id?: string
+  householdId: string
+  itemId: string
+  userId: string
+  type: $Enums.InventoryStateActionType
+  beforeLevel?: $Enums.StockLevel | null
+  afterLevel?: $Enums.StockLevel | null
+  beforePresent?: boolean | null
+  afterPresent?: boolean | null
+  beforeBackupCount: number
+  afterBackupCount: number
+  postStockRevision?: number | null
+  createdAt?: Date | string
+}
+
+export type InventoryStateActionUpdateWithoutMealCookInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumInventoryStateActionTypeFieldUpdateOperationsInput | $Enums.InventoryStateActionType
+  beforeLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
+  afterLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
+  beforePresent?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  afterPresent?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  beforeBackupCount?: Prisma.IntFieldUpdateOperationsInput | number
+  afterBackupCount?: Prisma.IntFieldUpdateOperationsInput | number
+  postStockRevision?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  household?: Prisma.HouseholdUpdateOneRequiredWithoutInventoryStateActionsNestedInput
+  item?: Prisma.InventoryItemUpdateOneRequiredWithoutStateActionsNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutInventoryStateActionsNestedInput
+  undo?: Prisma.InventoryUndoUpdateOneWithoutStateActionNestedInput
+}
+
+export type InventoryStateActionUncheckedUpdateWithoutMealCookInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  householdId?: Prisma.StringFieldUpdateOperationsInput | string
+  itemId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumInventoryStateActionTypeFieldUpdateOperationsInput | $Enums.InventoryStateActionType
+  beforeLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
+  afterLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
+  beforePresent?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  afterPresent?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  beforeBackupCount?: Prisma.IntFieldUpdateOperationsInput | number
+  afterBackupCount?: Prisma.IntFieldUpdateOperationsInput | number
+  postStockRevision?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  undo?: Prisma.InventoryUndoUncheckedUpdateOneWithoutStateActionNestedInput
+}
+
+export type InventoryStateActionUncheckedUpdateManyWithoutMealCookInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  householdId?: Prisma.StringFieldUpdateOperationsInput | string
+  itemId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumInventoryStateActionTypeFieldUpdateOperationsInput | $Enums.InventoryStateActionType
   beforeLevel?: Prisma.NullableEnumStockLevelFieldUpdateOperationsInput | $Enums.StockLevel | null
@@ -1173,6 +1388,7 @@ export type InventoryStateActionUncheckedUpdateManyWithoutItemInput = {
 
 
 export type InventoryStateActionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  mealCookId?: boolean
   id?: boolean
   householdId?: boolean
   itemId?: boolean
@@ -1186,6 +1402,7 @@ export type InventoryStateActionSelect<ExtArgs extends runtime.Types.Extensions.
   afterBackupCount?: boolean
   postStockRevision?: boolean
   createdAt?: boolean
+  mealCook?: boolean | Prisma.InventoryStateAction$mealCookArgs<ExtArgs>
   household?: boolean | Prisma.HouseholdDefaultArgs<ExtArgs>
   item?: boolean | Prisma.InventoryItemDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1193,6 +1410,7 @@ export type InventoryStateActionSelect<ExtArgs extends runtime.Types.Extensions.
 }, ExtArgs["result"]["inventoryStateAction"]>
 
 export type InventoryStateActionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  mealCookId?: boolean
   id?: boolean
   householdId?: boolean
   itemId?: boolean
@@ -1206,12 +1424,14 @@ export type InventoryStateActionSelectCreateManyAndReturn<ExtArgs extends runtim
   afterBackupCount?: boolean
   postStockRevision?: boolean
   createdAt?: boolean
+  mealCook?: boolean | Prisma.InventoryStateAction$mealCookArgs<ExtArgs>
   household?: boolean | Prisma.HouseholdDefaultArgs<ExtArgs>
   item?: boolean | Prisma.InventoryItemDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["inventoryStateAction"]>
 
 export type InventoryStateActionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  mealCookId?: boolean
   id?: boolean
   householdId?: boolean
   itemId?: boolean
@@ -1225,12 +1445,14 @@ export type InventoryStateActionSelectUpdateManyAndReturn<ExtArgs extends runtim
   afterBackupCount?: boolean
   postStockRevision?: boolean
   createdAt?: boolean
+  mealCook?: boolean | Prisma.InventoryStateAction$mealCookArgs<ExtArgs>
   household?: boolean | Prisma.HouseholdDefaultArgs<ExtArgs>
   item?: boolean | Prisma.InventoryItemDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["inventoryStateAction"]>
 
 export type InventoryStateActionSelectScalar = {
+  mealCookId?: boolean
   id?: boolean
   householdId?: boolean
   itemId?: boolean
@@ -1246,19 +1468,22 @@ export type InventoryStateActionSelectScalar = {
   createdAt?: boolean
 }
 
-export type InventoryStateActionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "householdId" | "itemId" | "userId" | "type" | "beforeLevel" | "afterLevel" | "beforePresent" | "afterPresent" | "beforeBackupCount" | "afterBackupCount" | "postStockRevision" | "createdAt", ExtArgs["result"]["inventoryStateAction"]>
+export type InventoryStateActionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"mealCookId" | "id" | "householdId" | "itemId" | "userId" | "type" | "beforeLevel" | "afterLevel" | "beforePresent" | "afterPresent" | "beforeBackupCount" | "afterBackupCount" | "postStockRevision" | "createdAt", ExtArgs["result"]["inventoryStateAction"]>
 export type InventoryStateActionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  mealCook?: boolean | Prisma.InventoryStateAction$mealCookArgs<ExtArgs>
   household?: boolean | Prisma.HouseholdDefaultArgs<ExtArgs>
   item?: boolean | Prisma.InventoryItemDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   undo?: boolean | Prisma.InventoryStateAction$undoArgs<ExtArgs>
 }
 export type InventoryStateActionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  mealCook?: boolean | Prisma.InventoryStateAction$mealCookArgs<ExtArgs>
   household?: boolean | Prisma.HouseholdDefaultArgs<ExtArgs>
   item?: boolean | Prisma.InventoryItemDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type InventoryStateActionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  mealCook?: boolean | Prisma.InventoryStateAction$mealCookArgs<ExtArgs>
   household?: boolean | Prisma.HouseholdDefaultArgs<ExtArgs>
   item?: boolean | Prisma.InventoryItemDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1267,12 +1492,14 @@ export type InventoryStateActionIncludeUpdateManyAndReturn<ExtArgs extends runti
 export type $InventoryStateActionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "InventoryStateAction"
   objects: {
+    mealCook: Prisma.$MealCookPayload<ExtArgs> | null
     household: Prisma.$HouseholdPayload<ExtArgs>
     item: Prisma.$InventoryItemPayload<ExtArgs>
     user: Prisma.$UserPayload<ExtArgs>
     undo: Prisma.$InventoryUndoPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    mealCookId: string | null
     id: string
     householdId: string
     itemId: string
@@ -1369,8 +1596,8 @@ export interface InventoryStateActionDelegate<ExtArgs extends runtime.Types.Exte
    * // Get first 10 InventoryStateActions
    * const inventoryStateActions = await prisma.inventoryStateAction.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const inventoryStateActionWithIdOnly = await prisma.inventoryStateAction.findMany({ select: { id: true } })
+   * // Only select the `mealCookId`
+   * const inventoryStateActionWithMealCookIdOnly = await prisma.inventoryStateAction.findMany({ select: { mealCookId: true } })
    * 
    */
   findMany<T extends InventoryStateActionFindManyArgs>(args?: Prisma.SelectSubset<T, InventoryStateActionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryStateActionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1414,9 +1641,9 @@ export interface InventoryStateActionDelegate<ExtArgs extends runtime.Types.Exte
    *   ]
    * })
    * 
-   * // Create many InventoryStateActions and only return the `id`
-   * const inventoryStateActionWithIdOnly = await prisma.inventoryStateAction.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many InventoryStateActions and only return the `mealCookId`
+   * const inventoryStateActionWithMealCookIdOnly = await prisma.inventoryStateAction.createManyAndReturn({
+   *   select: { mealCookId: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1505,9 +1732,9 @@ export interface InventoryStateActionDelegate<ExtArgs extends runtime.Types.Exte
    *   ]
    * })
    * 
-   * // Update zero or more InventoryStateActions and only return the `id`
-   * const inventoryStateActionWithIdOnly = await prisma.inventoryStateAction.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more InventoryStateActions and only return the `mealCookId`
+   * const inventoryStateActionWithMealCookIdOnly = await prisma.inventoryStateAction.updateManyAndReturn({
+   *   select: { mealCookId: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1680,6 +1907,7 @@ readonly fields: InventoryStateActionFieldRefs;
  */
 export interface Prisma__InventoryStateActionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  mealCook<T extends Prisma.InventoryStateAction$mealCookArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryStateAction$mealCookArgs<ExtArgs>>): Prisma.Prisma__MealCookClient<runtime.Types.Result.GetResult<Prisma.$MealCookPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   household<T extends Prisma.HouseholdDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HouseholdDefaultArgs<ExtArgs>>): Prisma.Prisma__HouseholdClient<runtime.Types.Result.GetResult<Prisma.$HouseholdPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   item<T extends Prisma.InventoryItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryItemDefaultArgs<ExtArgs>>): Prisma.Prisma__InventoryItemClient<runtime.Types.Result.GetResult<Prisma.$InventoryItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
@@ -1713,6 +1941,7 @@ export interface Prisma__InventoryStateActionClient<T, Null = never, ExtArgs ext
  * Fields of the InventoryStateAction model
  */
 export interface InventoryStateActionFieldRefs {
+  readonly mealCookId: Prisma.FieldRef<"InventoryStateAction", 'String'>
   readonly id: Prisma.FieldRef<"InventoryStateAction", 'String'>
   readonly householdId: Prisma.FieldRef<"InventoryStateAction", 'String'>
   readonly itemId: Prisma.FieldRef<"InventoryStateAction", 'String'>
@@ -2124,6 +2353,25 @@ export type InventoryStateActionDeleteManyArgs<ExtArgs extends runtime.Types.Ext
    * Limit how many InventoryStateActions to delete.
    */
   limit?: number
+}
+
+/**
+ * InventoryStateAction.mealCook
+ */
+export type InventoryStateAction$mealCookArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MealCook
+   */
+  select?: Prisma.MealCookSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MealCook
+   */
+  omit?: Prisma.MealCookOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MealCookInclude<ExtArgs> | null
+  where?: Prisma.MealCookWhereInput
 }
 
 /**

@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { useHousehold } from '@/shared/household/HouseholdContext';
 import { isMutationOutcomeUnknown } from '@/shared/api/client';
 import { localizedError, tr } from '@/shared/i18n';
+import { useSnackbar } from '@/shared/ui/Snackbar';
 import { Button, Card, Notice } from '@/shared/ui/primitives';
 import {
   useItemTemplates,
@@ -23,6 +24,7 @@ export function QuickStartScreen() {
 }
 function QuickStartForm({ householdId }: { householdId: string }) {
   const { i18n } = useTranslation();
+  const { notify } = useSnackbar();
   const locale = (i18n.resolvedLanguage ?? i18n.language).startsWith('vi')
     ? 'vi'
     : 'en';
@@ -31,6 +33,8 @@ function QuickStartForm({ householdId }: { householdId: string }) {
   const create = useBulkCreateItems(householdId);
   const sending = useRef(false);
   const [selections, setSelections] = useState(new Map<string, Selection>());
+  // Values the user entered, kept after unselect so reselecting restores them.
+  const [drafts, setDrafts] = useState(new Map<string, Selection>());
   const [result, setResult] = useState<BulkResult | null>(null);
   const base = `/households/${householdId}/inventory`;
   const rows = templates.data ?? [];
@@ -47,7 +51,9 @@ function QuickStartForm({ householdId }: { householdId: string }) {
   ).length;
   const invalidStock = rows.some((template) => {
     const selection = activeSelections.get(template.key);
-    return selection && !validStock(selection.initialStock, template.trackingMode);
+    return (
+      selection && !validStock(selection.initialStock, template.trackingMode)
+    );
   });
   const loading =
     templates.isPending || categories.isPending || locations.isPending;
@@ -135,8 +141,23 @@ function QuickStartForm({ householdId }: { householdId: string }) {
             },
             {
               onSuccess: (value) => {
+                notify({
+                  kind: 'success',
+                  message: tr('inventory:quickAdded', {
+                    count: value.created.length,
+                  }),
+                });
                 setResult(value);
                 setSelections(new Map());
+                setDrafts(new Map());
+              },
+              onError: (error) => {
+                if (!isMutationOutcomeUnknown(error)) {
+                  notify({
+                    kind: 'error',
+                    message: localizedError(error),
+                  });
+                }
               },
               onSettled: () => {
                 sending.current = false;
@@ -171,43 +192,43 @@ function QuickStartForm({ householdId }: { householdId: string }) {
                         );
                         if (next.has(template.key)) next.delete(template.key);
                         else if (next.size < 30)
-                          next.set(template.key, {
-                            categoryId: categoryOptions.some(
-                              (option) => option.id === template.categoryId,
-                            )
-                              ? template.categoryId!
-                              : '',
-                            locationId: locationOptions.some(
-                              (option) => option.id === template.locationId,
-                            )
-                              ? template.locationId!
-                              : '',
-                            initialStock: { ...template.defaultStart },
-                          });
+                          next.set(
+                            template.key,
+                            drafts.get(template.key) ?? {
+                              categoryId: categoryOptions.some(
+                                (option) => option.id === template.categoryId,
+                              )
+                                ? template.categoryId!
+                                : '',
+                              locationId: locationOptions.some(
+                                (option) => option.id === template.locationId,
+                              )
+                                ? template.locationId!
+                                : '',
+                              initialStock: { ...template.defaultStart },
+                            },
+                          );
                         return next;
                       })
                     }
-                    onChange={(value) =>
+                    onChange={(value) => {
                       setSelections((current) =>
                         new Map(current).set(template.key, value),
-                      )
-                    }
+                      );
+                      setDrafts((current) =>
+                        new Map(current).set(template.key, value),
+                      );
+                    }}
                   />
                 ))}
               </Card>
             ))}
         </fieldset>
         <div className="quick-start-footer">
-          {create.isError && (
+          {create.isError && isMutationOutcomeUnknown(create.error) && (
             <Notice kind="error">
-              {isMutationOutcomeUnknown(create.error) ? (
-                <>
-                  {tr('inventory:quickUnknown')}{' '}
-                  <Link to={base}>{tr('inventory:quickCheck')}</Link>
-                </>
-              ) : (
-                localizedError(create.error)
-              )}
+              {tr('inventory:quickUnknown')}{' '}
+              <Link to={base}>{tr('inventory:quickCheck')}</Link>
             </Notice>
           )}
           {missing > 0 && (

@@ -89,6 +89,7 @@ export class InventoryController {
       actorId: request.actorId,
       householdId,
       name: requiredString(body?.name, 'Item name'),
+      illustrationKey: body?.illustrationKey,
       primaryUnit: requiredString(body?.primaryUnit, 'Primary unit'),
       trackingMode: body?.trackingMode as
         'QUANTITY' | 'FIVE_LEVEL' | 'PRESENCE_BACKUP' | undefined,

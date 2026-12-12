@@ -1,4 +1,6 @@
 {
+  "itemAdded": "Đã thêm {{name}}",
+  "addItemOutcomeUnknown": "Chưa rõ kết quả thêm món đồ. Món đồ có thể đã được lưu. Kiểm tra Kho đồ hoặc hoạt động trong Chi tiết món đồ trước khi thử lại.",
   "chooseItemUse": "Nhấn −1 trên dòng, hoặc mở mặt hàng để nhập số lượng khác.",
   "chooseItemRestock": "Chọn một món để nhập thêm.",
   "clearIntent": "Bỏ thao tác",

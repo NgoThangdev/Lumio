@@ -6,6 +6,8 @@ import householdsEn from './locales/en/households.json';
 import householdsVi from './locales/vi/households.json';
 import homeEn from './locales/en/home.json';
 import homeVi from './locales/vi/home.json';
+import mealsEn from './locales/en/meals.json';
+import mealsVi from './locales/vi/meals.json';
 import attentionEn from './locales/en/attention.json';
 import attentionVi from './locales/vi/attention.json';
 import inventoryEn from './locales/en/inventory.json';
@@ -27,6 +29,7 @@ export const resources = {
     auth: authEn,
     households: householdsEn,
     home: homeEn,
+    meals: mealsEn,
     attention: attentionEn,
     inventory: inventoryEn,
     'item-detail': itemDetailEn,
@@ -40,6 +43,7 @@ export const resources = {
     auth: authVi,
     households: householdsVi,
     home: homeVi,
+    meals: mealsVi,
     attention: attentionVi,
     inventory: inventoryVi,
     'item-detail': itemDetailVi,

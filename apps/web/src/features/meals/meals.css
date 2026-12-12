@@ -1,0 +1,343 @@
+.meals-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.meal-trip-picker,
+.meal-trip-picker fieldset,
+.meal-trip-picker label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.meal-trip-picker fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.meal-trip-picker a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.meal-trip-picker input,
+.meal-trip-picker select {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  min-height: 44px;
+}
+.meal-shortage-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.meal-shortage-checkbox input {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+
+.meal-editor,
+.meal-editor fieldset {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.meal-editor fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.meal-editor label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.meal-editor input {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+}
+.meal-editor .meal-checkbox {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 10px;
+}
+.meal-checkbox input {
+  flex: 0 0 22px;
+  width: 22px;
+  min-height: 22px;
+  height: 22px;
+  margin: 0;
+}
+.meal-recipe-choice {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.meal-detail {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.meal-detail summary,
+.meal-detail a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.meal-detail summary {
+  display: list-item;
+  padding: 12px 0;
+  cursor: pointer;
+}
+.meal-stock-list {
+  padding: 0;
+  list-style: none;
+}
+.meal-stock-list > li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.meal-stock-list dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+}
+.meal-stock-list dd {
+  margin: 0;
+}
+.meals-recipes {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+}
+.meals-recipe-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-height: 64px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.meals-recipe-row:hover {
+  background: var(--surface-hover);
+}
+.meals-empty {
+  padding: 24px 0;
+}
+
+.cook-sheet {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cook-sheet select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+}
+.cook-sheet summary {
+  min-height: 44px;
+  padding: 12px 0;
+  cursor: pointer;
+}
+.cook-sheet button {
+  white-space: normal;
+  max-width: 100%;
+}
+
+.recipe-editor form,
+.recipe-editor fieldset {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.recipe-editor fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.recipe-editor label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin-bottom: 0;
+}
+.recipe-editor input,
+.recipe-editor select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+.recipe-editor p {
+  overflow-wrap: anywhere;
+}
+.recipe-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.recipe-ingredients {
+  display: grid;
+  gap: 2px;
+}
+.recipe-ingredient-line {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) minmax(0, 92px) 44px;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+}
+.recipe-ingredient-line > .doodle {
+  width: 28px;
+  height: 28px;
+}
+.recipe-ingredient-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.25;
+}
+.recipe-ingredient-name small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.recipe-ingredient-line > button {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+.recipe-quantity {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.recipe-editor .recipe-quantity input {
+  width: 52px;
+  flex: 0 0 52px;
+  height: 44px;
+  margin: 0;
+  padding: 0 6px;
+}
+.recipe-quantity > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.recipe-needed {
+  font-size: 14px;
+}
+.recipe-ingredient-archived .recipe-ingredient-line > :not(button) {
+  opacity: 0.55;
+}
+.recipe-ingredient > p {
+  margin: 2px 0 8px;
+}
+.recipe-picker-list {
+  display: grid;
+  gap: 4px;
+}
+.recipe-picker-list .recipe-picker-item {
+  display: grid;
+  grid-template-columns: 24px 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  min-height: 48px;
+  cursor: pointer;
+}
+.recipe-picker-list .recipe-picker-item input {
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  margin: 0;
+  justify-self: center;
+}
+.recipe-picker-item .doodle {
+  width: 32px;
+  height: 32px;
+}
+.recipe-picker-item span {
+  overflow-wrap: anywhere;
+}
+.recipe-picker-list > button {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.recipe-inline-item {
+  margin-top: 12px;
+}
+.recipe-inline-item fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+.recipe-inline-item,
+.recipe-confirm {
+  background: var(--surface-soft);
+  border-radius: 17px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.meal-undo-actions {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.meal-undo-actions button,
+.recipe-actions button {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.recipe-editor .recipe-save {
+  width: 100%;
+  margin-top: 12px;
+}
+.recipe-secondary {
+  margin-top: 12px;
+}
+.recipe-secondary-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.recipe-secondary-row button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.recipe-secondary-row .recipe-delete:not(:disabled) {
+  color: var(--status-error-fg);
+  border-color: var(--status-error-fg);
+}
+.recipe-secondary .recipe-confirm {
+  margin-top: 12px;
+}

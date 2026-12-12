@@ -60,19 +60,38 @@ export function planOpenTransfer(
   };
 }
 
+export function isBatchUsableOn(
+  batch: Pick<UseBatch, 'quantity' | 'expiryDate' | 'openedUseByDate'>,
+  date: string,
+): boolean {
+  const expiry = effectiveExpiryDate(batch);
+  return (
+    batch.quantity.gt(0) &&
+    (!expiry || expiry.toISOString().slice(0, 10) >= date)
+  );
+}
+
+export function usableQuantityOn(
+  batches: readonly Pick<
+    UseBatch,
+    'quantity' | 'expiryDate' | 'openedUseByDate'
+  >[],
+  date: string,
+): Decimal {
+  return batches.reduce(
+    (sum, batch) =>
+      isBatchUsableOn(batch, date) ? sum.plus(batch.quantity) : sum,
+    new Prisma.Decimal(0),
+  );
+}
+
 export function eligibleBatches(
   batches: readonly UseBatch[],
   at: Date,
 ): UseBatch[] {
   const today = localCalendarDate(at);
   return batches
-    .filter((batch) => {
-      const expiry = effectiveExpiryDate(batch);
-      return (
-        batch.quantity.gt(0) &&
-        (!expiry || expiry.toISOString().slice(0, 10) >= today)
-      );
-    })
+    .filter((batch) => isBatchUsableOn(batch, today))
     .sort((left, right) => {
       const leftExpiry = effectiveExpiryDate(left);
       const rightExpiry = effectiveExpiryDate(right);
