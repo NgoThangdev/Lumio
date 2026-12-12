@@ -11,6 +11,7 @@ import { useSnackbar } from '@/shared/ui/Snackbar';
 import { recipesApi, type RecipeDetail } from './recipesApi';
 import { recipeError, type IngredientItem } from './recipeEditorHelpers';
 import { IngredientPickerSheet } from './IngredientPickerSheet';
+import { MealEditorSheet } from './MealEditorSheet';
 import './meals.css';
 
 type Row = {
@@ -81,6 +82,23 @@ function RecipeForm({
         quantity: v.quantity ?? '',
       })) ?? [],
   );
+  const [planning, setPlanning] = useState(false);
+  const [planUncertain, setPlanUncertain] = useState(false);
+  const [savedDraft] = useState(() =>
+    JSON.stringify({
+      name: recipe?.name ?? '',
+      servings: String(recipe?.servings ?? 1),
+      ingredients:
+        recipe?.ingredients.map((item) => [item.itemId, item.quantity ?? '']) ??
+        [],
+    }),
+  );
+  const dirty =
+    JSON.stringify({
+      name,
+      servings,
+      ingredients: rows.map((row) => [row.item.id, row.quantity]),
+    }) !== savedDraft;
   const [pickerOpen, setPickerOpen] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [confirmArchive, setConfirmArchive] = useState(false);
@@ -421,6 +439,34 @@ function RecipeForm({
           )}
         </fieldset>
       </form>
+      {recipe && (
+        <div className="recipe-actions">
+          <Button
+            type="button"
+            disabled={
+              dirty || busy || pickerOpen || confirmArchive || planUncertain
+            }
+            aria-describedby={dirty ? 'recipe-save-before-cook' : undefined}
+            onClick={() => setPlanning(true)}
+          >
+            {tr('meals:cookThisDish')}
+          </Button>
+          {dirty && (
+            <p id="recipe-save-before-cook">{tr('meals:saveBeforeCooking')}</p>
+          )}
+        </div>
+      )}
+      {planUncertain && (
+        <Notice kind="error">{tr('meals:mealCreateUnknown')}</Notice>
+      )}
+      {planning && recipe && (
+        <MealEditorSheet
+          householdId={householdId}
+          initialRecipe={recipe}
+          onClose={() => setPlanning(false)}
+          onUnknownCreate={() => setPlanUncertain(true)}
+        />
+      )}
       {pickerOpen && (
         <IngredientPickerSheet
           householdId={householdId}

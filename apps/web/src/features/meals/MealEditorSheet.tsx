@@ -6,6 +6,7 @@ import { keys } from '@/shared/api/keys';
 import { tr } from '@/shared/i18n';
 import { BottomSheet } from '@/shared/ui/BottomSheet';
 import { Button, Notice } from '@/shared/ui/primitives';
+import { useSnackbar } from '@/shared/ui/Snackbar';
 import { recipesApi } from './recipesApi';
 import { mealsApi, type MealDetail } from './mealsApi';
 import { mealDateWindow, mealError, normalizeMealSearch } from './mealHelpers';
@@ -13,23 +14,29 @@ import { mealDateWindow, mealError, normalizeMealSearch } from './mealHelpers';
 export function MealEditorSheet({
   householdId,
   meal,
+  initialRecipe,
   onClose,
   onUnknownCreate,
 }: {
   householdId: string;
   meal?: MealDetail;
+  initialRecipe?: { id: string; servings: number };
   onClose: () => void;
   onUnknownCreate?: () => void;
 }) {
   const client = useQueryClient();
   const navigate = useNavigate();
+  const { notify } = useSnackbar();
   const { today, lastDate } = mealDateWindow();
   const [date, setDate] = useState(
     meal && !meal.overdue ? meal.plannedDate : today,
   );
   const [selected, setSelected] = useState<Record<string, string>>(() =>
     Object.fromEntries(
-      meal?.dishes.map((dish) => [dish.recipeId, String(dish.servings)]) ?? [],
+      meal?.dishes.map((dish) => [dish.recipeId, String(dish.servings)]) ??
+        (initialRecipe
+          ? [[initialRecipe.id, String(initialRecipe.servings)]]
+          : []),
     ),
   );
   const [search, setSearch] = useState('');
@@ -57,6 +64,7 @@ export function MealEditorSheet({
     onSuccess: async (saved) => {
       client.setQueryData(keys.meal(householdId, saved.id), saved);
       await client.invalidateQueries({ queryKey: keys.meals(householdId) });
+      if (meal) notify({ kind: 'success', message: tr('meals:mealSaved') });
       onClose();
       if (!meal) void navigate(`/households/${householdId}/meals/${saved.id}`);
     },

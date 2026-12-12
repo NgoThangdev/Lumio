@@ -60,6 +60,18 @@ export function UpcomingMeals({
                   <strong>{formatDateOnly(meal.plannedDate)}</strong>
                   {meal.overdue && <span>{tr('meals:pastDate')}</span>}
                   <span>{meal.dishes.map((dish) => dish.name).join(', ')}</span>
+                  {meal.dishes.some((dish) => !!dish.cookedAt) &&
+                    meal.dishes.some((dish) => !dish.cookedAt) && (
+                      <span>
+                        {tr('meals:cookProgress', {
+                          cooked: formatNumber(
+                            meal.dishes.filter((dish) => !!dish.cookedAt)
+                              .length,
+                          ),
+                          total: formatNumber(meal.dishes.length),
+                        })}
+                      </span>
+                    )}
                   <span>
                     {meal.shortageCount > 0
                       ? tr('meals:ingredientsShort', {

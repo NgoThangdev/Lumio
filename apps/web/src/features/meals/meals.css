@@ -139,6 +139,26 @@
   padding: 24px 0;
 }
 
+.cook-sheet {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cook-sheet select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+}
+.cook-sheet summary {
+  min-height: 44px;
+  padding: 12px 0;
+  cursor: pointer;
+}
+.cook-sheet button {
+  white-space: normal;
+  max-width: 100%;
+}
+
 .recipe-editor form,
 .recipe-editor fieldset {
   display: grid;
@@ -280,4 +300,17 @@
   border-radius: 17px;
   padding: 12px;
   min-width: 0;
+}
+
+.meal-undo-actions {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.meal-undo-actions button,
+.recipe-actions button {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }

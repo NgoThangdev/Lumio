@@ -1,11 +1,18 @@
 import { api } from '@/shared/api/client';
-import type { TrackingMode } from '@/shared/api/types';
+import type { StockLevel, TrackingMode } from '@/shared/api/types';
 
 export type MealSummary = {
   id: string;
   plannedDate: string;
   overdue: boolean;
-  dishes: { recipeId: string; name: string; servings: number }[];
+  dishes: {
+    recipeId: string;
+    name: string;
+    servings: number;
+    cookedAt: string | null;
+    cookedByUserId: string | null;
+    cookId: string | null;
+  }[];
   shortageCount: number;
 };
 export type MealStockItem = {
@@ -31,6 +38,70 @@ export type MealDetail = Omit<MealSummary, 'shortageCount' | 'dishes'> & {
     cookedAt: string | null;
   })[];
   stockCheck: { checkDate: string; items: MealStockItem[] };
+  cooks: {
+    id: string;
+    cookedAt: string;
+    userId: string;
+    undoneAt: string | null;
+    undo: CookUndo;
+  }[];
+};
+export type CookUndo = {
+  eligible: boolean;
+  expiresAt: string | null;
+  reason: string | null;
+};
+export type CookPreviewItem = {
+  itemId: string;
+  name: string;
+  unit: string;
+  recipeQuantity: string | null;
+  dishes: { dishId: string; recipeId: string; name: string }[];
+} & (
+  | { trackingMode: 'QUANTITY'; usableToday: string }
+  | {
+      trackingMode: 'FIVE_LEVEL' | 'PRESENCE_BACKUP';
+      currentLevel: StockLevel | null;
+      isPresent: boolean;
+      backupCount: number;
+    }
+);
+export type CookPreview = {
+  items: CookPreviewItem[];
+  archivedItems: CookPreviewItem[];
+  undoable: boolean;
+  notUndoableItems: { itemId: string; name: string }[];
+};
+export type CookInput = {
+  dishIds: string[];
+  quantities: { itemId: string; quantity: string }[];
+  states?: (
+    { itemId: string; level: StockLevel } | { itemId: string; present: boolean }
+  )[];
+};
+export type CookResult = {
+  meal: MealDetail;
+  cookId: string;
+  items: {
+    itemId: string;
+    requested: string;
+    deducted: string;
+    shortfall: string;
+  }[];
+  undo: CookUndo;
+};
+export type UndoCookResult = {
+  meal: MealDetail;
+  cookId: string;
+  undoneAt: string;
+  alreadyUndone: boolean;
+  undos: {
+    undoId: string;
+    originalActionId: string;
+    actionKind: 'INVENTORY' | 'STATE';
+    itemId: string;
+    stockRevision: number;
+  }[];
 };
 export type MealInput = {
   plannedDate: string;
@@ -47,6 +118,25 @@ const base = (householdId: string) =>
 const path = (householdId: string, mealId: string) =>
   `${base(householdId)}/${encodeURIComponent(mealId)}`;
 export const mealsApi = {
+  cookPreview: (
+    householdId: string,
+    mealId: string,
+    dishIds: string[],
+    signal?: AbortSignal,
+  ) =>
+    api<CookPreview>(
+      `${path(householdId, mealId)}/cook-preview?${new URLSearchParams({ dishIds: dishIds.join(',') })}`,
+      'GET',
+      undefined,
+      { signal },
+    ),
+  cook: (householdId: string, mealId: string, input: CookInput) =>
+    api<CookResult>(`${path(householdId, mealId)}/cook`, 'POST', input),
+  undoCook: (householdId: string, mealId: string, cookId: string) =>
+    api<UndoCookResult>(
+      `${path(householdId, mealId)}/cooks/${encodeURIComponent(cookId)}/undo`,
+      'POST',
+    ),
   addShortages: (
     householdId: string,
     mealId: string,

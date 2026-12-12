@@ -142,7 +142,13 @@ test('plan two recipes, scale servings, and show server Missing and Enough group
   await expect(
     row.getByRole('checkbox', { name: rice.name, exact: true }),
   ).toBeChecked();
-  await expect(row.locator('dd')).toHaveText(['8 kg', '2 kg', '6 kg']);
+  await expect(row).toContainText(
+    vi.shortageSummary
+      .replace('{{shortage}}', '6')
+      .replace('{{unit}}', 'kg')
+      .replace('{{required}}', '8')
+      .replace('{{available}}', '2'),
+  );
   await page.locator('summary').filter({ hasText: vi.enoughGroup }).click();
   await expect(
     page.locator('details').getByRole('listitem').filter({ hasText: oil.name }),

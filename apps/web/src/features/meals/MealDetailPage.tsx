@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router';
 import { api, ApiError } from '@/shared/api/client';
 import type { TripSummary } from '@/features/shopping/shoppingTypes';
 import { keys } from '@/shared/api/keys';
 import { useHousehold } from '@/shared/household/HouseholdContext';
-import { formatDateOnly, formatNumber, tr } from '@/shared/i18n';
+import { formatDate, formatDateOnly, formatNumber, tr } from '@/shared/i18n';
 import { BottomSheet } from '@/shared/ui/BottomSheet';
 import { Button, Card, Notice } from '@/shared/ui/primitives';
 import { useSnackbar } from '@/shared/ui/Snackbar';
@@ -13,6 +13,9 @@ import { mealsApi, type MealStockItem } from './mealsApi';
 import { mealError } from './mealHelpers';
 import { MealEditorSheet } from './MealEditorSheet';
 import { ShortageTripSheet } from './ShortageTripSheet';
+import { CookSheet } from './CookSheet';
+import { compareCookDecimals, refreshCookCaches } from './cookHelpers';
+import { useUndoCook } from './useUndoCook';
 import './meals.css';
 
 export function MealDetailPage() {
@@ -38,6 +41,10 @@ function MealDetail({
   const navigate = useNavigate();
   const { notify } = useSnackbar();
   const [editing, setEditing] = useState(false);
+  const [cooking, setCooking] = useState(false);
+  const [cookMessage, setCookMessage] = useState('');
+  const undo = useUndoCook(householdId, mealId);
+  const [now, setNow] = useState(Date.now);
   const [cancelling, setCancelling] = useState(false);
   const [unchecked, setUnchecked] = useState<Set<string>>(() => new Set());
   const [shoppingItems, setShoppingItems] = useState<string[] | null>(null);
@@ -60,10 +67,30 @@ function MealDetail({
     onSuccess: async (meal) => {
       client.setQueryData(keys.meal(householdId, mealId), meal);
       await client.invalidateQueries({ queryKey: keys.meals(householdId) });
-      notify({ kind: 'success', message: tr('meals:mealCancelled') });
+      notify({
+        kind: 'success',
+        message: tr(
+          meal.status === 'COOKED' ? 'meals:mealEnded' : 'meals:mealCancelled',
+        ),
+      });
       void navigate(base);
     },
   });
+  const cooks = detail.data?.cooks;
+  useEffect(() => {
+    const deadlines = (cooks ?? [])
+      .filter(
+        (cook) => cook.undo.eligible && !cook.undoneAt && cook.undo.expiresAt,
+      )
+      .map((cook) => Date.parse(cook.undo.expiresAt!))
+      .filter((deadline) => deadline > Date.now());
+    if (!deadlines.length) return;
+    const timer = window.setTimeout(
+      () => setNow(Date.now()),
+      Math.max(0, Math.min(...deadlines) - Date.now()) + 1,
+    );
+    return () => window.clearTimeout(timer);
+  }, [cooks, now]);
   if (detail.isPending)
     return (
       <Card>
@@ -73,6 +100,8 @@ function MealDetail({
   if (detail.isError)
     return (
       <Card>
+        {cookMessage && <Notice kind="error">{cookMessage}</Notice>}
+        {undo.message && <Notice kind="error">{undo.message}</Notice>}
         <Notice kind="error">
           {detail.error instanceof ApiError &&
           detail.error.code === 'MEAL_NOT_FOUND'
@@ -96,6 +125,14 @@ function MealDetail({
     (item) => item.status === 'ITEM_ARCHIVED',
   );
   const planned = meal.status === 'PLANNED';
+  const partlyCooked = meal.dishes.some((dish) => !!dish.cookedAt);
+  const eligibleCooks = (meal.cooks ?? []).filter(
+    (cook) =>
+      cook.undo.eligible &&
+      !cook.undoneAt &&
+      cook.undo.expiresAt &&
+      Date.parse(cook.undo.expiresAt) > now,
+  );
   const selectedIds = missing
     .filter((item) => !item.inActiveTrip && !unchecked.has(item.itemId))
     .map((item) => item.itemId);
@@ -121,12 +158,37 @@ function MealDetail({
             <li key={dish.id}>
               {dish.name} —{' '}
               {tr('meals:servings', { value: formatNumber(dish.servings) })}
+              {dish.cookedAt && <strong> · {tr('meals:cookedStatus')}</strong>}
+              {!dish.cookedAt && meal.status === 'COOKED' && (
+                <strong> · {tr('meals:notCooked')}</strong>
+              )}
             </li>
           ))}
         </ul>
+        <div className="meal-undo-actions">
+          {eligibleCooks.map((cook) => (
+            <Button
+              key={cook.id}
+              variant="secondary"
+              disabled={undo.busy || undo.blocked.includes(cook.id)}
+              onClick={() => void undo.undoCook(householdId, mealId, cook.id)}
+            >
+              {tr('meals:undoThisCook')}:{' '}
+              {meal.dishes
+                .filter((dish) => dish.cookId === cook.id)
+                .map((dish) => dish.name)
+                .join(', ') || formatDate(cook.cookedAt)}
+            </Button>
+          ))}
+        </div>
         {planned && (
           <>
             <div className="recipe-actions">
+              {meal.dishes.some((dish) => !dish.cookedAt) && (
+                <Button onClick={() => setCooking(true)}>
+                  {tr('meals:cook')}
+                </Button>
+              )}
               {!meal.dishes.some((dish) => dish.cookedAt !== null) && (
                 <Button variant="secondary" onClick={() => setEditing(true)}>
                   {tr('meals:editMeal')}
@@ -139,7 +201,7 @@ function MealDetail({
                   setCancelling(true);
                 }}
               >
-                {tr('meals:cancelMeal')}
+                {tr(partlyCooked ? 'meals:endMeal' : 'meals:cancelMeal')}
               </Button>
             </div>
             {missing.length ? (
@@ -163,7 +225,13 @@ function MealDetail({
                 </Button>
               </section>
             ) : (
-              <p>{tr('meals:allIngredientsAvailable')}</p>
+              <p>
+                {tr(
+                  review.length
+                    ? 'meals:ingredientsNeedReview'
+                    : 'meals:allIngredientsAvailable',
+                )}
+              </p>
             )}
             {enough.length > 0 && (
               <details>
@@ -180,6 +248,51 @@ function MealDetail({
           </>
         )}
       </Card>
+      {cookMessage && <Notice kind="error">{cookMessage}</Notice>}
+      {undo.message && <Notice kind="error">{undo.message}</Notice>}
+      {cooking && (
+        <CookSheet
+          householdId={householdId}
+          meal={meal}
+          onClose={() => setCooking(false)}
+          onMessage={setCookMessage}
+          onUnknown={() => {
+            setCooking(false);
+            setCookMessage(tr('meals:cookUnknown'));
+            void refreshCookCaches(client, householdId);
+          }}
+          onSuccess={(result, changedState) => {
+            client.setQueryData(keys.meal(householdId, mealId), result.meal);
+            setCooking(false);
+            setCookMessage('');
+            const short = result.items.filter(
+              (item) => compareCookDecimals(item.shortfall, '0') > 0,
+            ).length;
+            const changed =
+              changedState ||
+              result.items.some(
+                (item) => compareCookDecimals(item.deducted, '0') > 0,
+              );
+            const message =
+              tr(changed ? 'meals:cookSaved' : 'meals:cookSavedNoStock') +
+              (short ? ` ${tr('meals:cookShortfall', { value: short })}` : '');
+            notify({
+              kind: 'success',
+              message,
+              ...(result.undo.eligible
+                ? {
+                    action: {
+                      label: tr('meals:cookUndo'),
+                      onClick: () =>
+                        void undo.undoCook(householdId, mealId, result.cookId),
+                    },
+                  }
+                : {}),
+            });
+            void refreshCookCaches(client, householdId);
+          }}
+        />
+      )}
       {createUncertain && (
         <Notice kind="error">
           {tr('meals:shortagesUnknown')}{' '}
@@ -226,7 +339,7 @@ function MealDetail({
       )}
       {cancelling && (
         <BottomSheet
-          title={tr('meals:cancelMeal')}
+          title={tr(partlyCooked ? 'meals:endMeal' : 'meals:cancelMeal')}
           onClose={() => {
             if (!cancel.isPending) setCancelling(false);
           }}
@@ -236,7 +349,7 @@ function MealDetail({
                 disabled={cancel.isPending}
                 onClick={() => cancel.mutate()}
               >
-                {tr('meals:confirmCancelMeal')}
+                {tr(partlyCooked ? 'meals:endMeal' : 'meals:confirmCancelMeal')}
               </Button>
               <Button
                 variant="secondary"
@@ -248,7 +361,24 @@ function MealDetail({
             </div>
           }
         >
-          <p>{tr('meals:cancelMealConfirm')}</p>
+          {partlyCooked ? (
+            <>
+              <p>
+                {tr('meals:endMealConfirm', {
+                  names: meal.dishes
+                    .filter((dish) => !dish.cookedAt)
+                    .map((dish) => dish.name)
+                    .join(', '),
+                })}
+              </p>
+              <p>{tr('meals:endMealKeepShopping')}</p>
+              {eligibleCooks.length > 0 && (
+                <p>{tr('meals:endMealUndoWarning')}</p>
+              )}
+            </>
+          ) : (
+            <p>{tr('meals:cancelMealConfirm')}</p>
+          )}
           {cancel.isError && (
             <Notice kind="error">{mealError(cancel.error)}</Notice>
           )}
@@ -336,6 +466,18 @@ function StockRows({
                 <p>{tr('meals:amountNotSet')}</p>
               ) : item.status === 'MISSING' && item.shortage === null ? (
                 <p>{tr('meals:stockOut')}</p>
+              ) : selection &&
+                item.shortage !== null &&
+                item.required !== null &&
+                item.available !== null ? (
+                <p>
+                  {tr('meals:shortageSummary', {
+                    shortage: formatNumber(item.shortage),
+                    unit: item.unit,
+                    required: formatNumber(item.required),
+                    available: formatNumber(item.available),
+                  })}
+                </p>
               ) : (
                 <dl>
                   {item.required !== null && (
