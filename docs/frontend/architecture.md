@@ -9,7 +9,7 @@ Contributor rules for the current frontend are in [frontend conventions](convent
 - `src/main.tsx` initializes React, TanStack Query, i18n, appearance, and service-worker registration.
 - `src/app/App.tsx` mounts the browser router, network banner, and session boundary. `SessionBoundary` verifies `/auth/me`, handles `lumio:session-expired`, and changes session state. `sessionCache.ts` clears user/household queries and mutations at session transitions. `AppRoutes` owns auth-aware route composition and signed-in return navigation; `RequireSignIn` preserves protected pathname, query, and hash.
 - `SignedInShell` owns the signed-in top bar. `app/household/HouseholdBoundary` verifies the requested household against the session's household list, redirects inaccessible IDs to `/households`, and supplies validated household context. `HouseholdShell` owns household navigation and the shared workspace heading. Features consume `useHousehold` from `shared/household/HouseholdContext.tsx`, not React Router outlet internals.
-- `src/features/` owns screen-specific UI and local form state: auth, households, Home, Inventory, Shopping, Settings, and aggregate Attention.
+- `src/features/` owns screen-specific UI and local form state: auth, households, Home, Inventory, Meals, Shopping, Settings, and aggregate Attention.
 - `src/shared/api/` owns same-origin `/api` calls, client response types, errors, and query keys. NestJS remains authoritative for FEFO, stock totals, risk, suggestions, permissions, and transactional mutations.
 - `src/shared/i18n/locales/{en,vi}/` contains JSON translations. Render API explanation codes through the FE translation map; do not derive business decisions from English reason strings.
 - `src/shared/ui/` contains presentation components and illustration mapping. `src/index.css` owns global resets, shared layout rules, themes, and semantic tokens; styles used only by a feature stay alongside that feature (currently `features/attention/attention.css`). See [design system](design-system.md).
@@ -24,7 +24,9 @@ Contributor rules for the current frontend are in [frontend conventions](convent
 | Item Detail    | `features/inventory/item-detail/` owns route data and identity, stock summary, assessment, history, management, lifecycle (Archive/Restore and Admin-only permanent deletion for eligible archived items), quantity/opened/state actions, Undo, and configuration. Action eligibility and stock rules remain server-sourced. |
 | Shopping       | `ShoppingPage` owns route composition and coordinates focused query/mutation hooks, draft state, and presentation modules. The stock-check panel and Quick Purchase remain separate flow owners within the Shopping feature.                                                                                                 |
 | Check Location | `features/inventory/location-check/` owns `LocationStockCheckPage` location route/query scope, API order, progress and navigation; cards compose stock summaries, decisions, correction forms, and the API-provided batch editor. The decision hook owns per-item drafts and revision-aware Confirm/Correct state.           |
-| Settings       | `SettingsPage` owns section order and household selection context. Account preferences, browser Push, appearance/language, offline status, sign-out, household name and defaults, household deletion and pending deletions, and catalog/category controls are composed from focused sections with their own scope and permissions. |
+| Households | `features/households/` owns the household list, invitations, the Household tab (`HouseholdManagePage`), and catalog management in `catalog/`. Household-scoped sections live in `features/settings/` and are composed here. |
+| Meals | `features/meals/` owns recipes, meal planning, the meal page, the shortage-to-trip sheet, and the cook sheet with whole-cook Undo. Required amounts, shortages, and deductions come from the API. |
+| Settings | `SettingsPage` owns personal settings only: appearance/language, notifications, browser Push, offline status, and sign-out. |
 
 These are code ownership boundaries, not new product or authorization rules. Prefer feature-local orchestration when refresh/error semantics differ; move code to `shared` only when multiple features use the same behavior with the same semantics.
 
@@ -35,10 +37,17 @@ These are code ownership boundaries, not new product or authorization rules. Pre
 | `/sign-in`, `/invite/:secret`                          | Authentication and invite acceptance        |
 | `/households`                                          | Household selection and creation            |
 | `/households/:householdId/home`                        | Home and server-prioritized attention       |
-| `/households/:householdId/members`                     | Members and invitations                     |
+| `/households/:householdId/manage` | Household tab: name, members, defaults, Danger zone |
+| `/households/:householdId/manage/catalog` | Categories, locations, and tags |
+| `/households/:householdId/members` | Redirects to `manage` |
 | `/households/:householdId/inventory`                   | Inventory list, filters, grouping, Add Item |
 | `/households/:householdId/inventory/:itemId`           | Item detail and stock actions               |
+| `/households/:householdId/inventory/quick-start` | Quick start from item templates |
 | `/households/:householdId/locations/:locationId/check` | Location stock check                        |
+| `/households/:householdId/meals` | Upcoming meals and saved recipes |
+| `/households/:householdId/meals/:mealId` | Meal stock check, shortages, cook, and Undo |
+| `/households/:householdId/meals/recipes/new` | Create a recipe |
+| `/households/:householdId/meals/recipes/:recipeId` | Edit a recipe |
 | `/households/:householdId/shopping`                    | Shopping trips                              |
 | `/households/:householdId/shopping/:tripId`            | Trip detail and checklist                   |
 | `/households/:householdId/shopping/quick-purchase`     | Quick Purchase                              |

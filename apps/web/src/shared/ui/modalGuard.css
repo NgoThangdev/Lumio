@@ -1,0 +1,4 @@
+html:has(dialog:modal),
+html:has(.inventory-add-panel.is-open) {
+  overflow: hidden;
+}

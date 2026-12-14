@@ -6,8 +6,11 @@ Household inventory app: stock with FEFO batches, five-level presence items, sho
 
 | Need | Read |
 | --- | --- |
+| Short product introduction | [docs/specs/product-overview.md](docs/specs/product-overview.md) |
 | Product behavior (authoritative) | [docs/specs/master-prompt.md](docs/specs/master-prompt.md) |
 | What Phase 1 includes | [docs/specs/phase-1-scope.md](docs/specs/phase-1-scope.md) |
+| Meals feature spec (added to Phase 1) | [docs/specs/meals-mvp.md](docs/specs/meals-mvp.md) |
+| Default catalog and starter items (source data, read by a test) | [docs/specs/p3-starter-templates.md](docs/specs/p3-starter-templates.md) |
 | Phase 1 todo, open questions | [docs/phase-1-todo.md](docs/phase-1-todo.md) |
 | API behavior per area | `apps/api/*_CONTRACT.md` (start with `AUTH_CONTRACT.md`, `INVENTORY_READ_CONTRACT.md`, `INVENTORY_ACTIONS_CONTRACT.md`) |
 | Frontend structure and rules | [docs/frontend/architecture.md](docs/frontend/architecture.md), [conventions.md](docs/frontend/conventions.md), [design-system.md](docs/frontend/design-system.md) |

@@ -57,6 +57,9 @@
 ## Out of Phase 1
 
 ### Meals & Meal Planning
+
+> Update 2026-12-11: the project owner explicitly brought a Meals MVP into scope (saved recipes, meals of several dishes, stock check, missing ingredients to the shopping list, cooking deducts stock with FEFO). See [meals-mvp.md](meals-mvp.md). The items below remain out of scope except where that document covers them.
+
 - Meals / Recipes
 - Meal planning
 - Saved recipes

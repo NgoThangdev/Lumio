@@ -1,48 +1,118 @@
 # Lumio Phase 1: việc còn lại và điểm chưa chắc
 
-> Cập nhật lần cuối 08/12/2026. Nguồn ban đầu là bản bàn giao từ phiên làm việc với Codex, đã đối chiếu với repo (HEAD `9831a4f`).
-> Khi xong hoặc đổi một mục thì cập nhật file này. Không tạo handoff mới.
-> Quy ước nhãn: **ĐÃ CHỐT** = chủ dự án đã đồng ý; **ĐỀ XUẤT** = chưa được duyệt, không tự làm; **KHÔNG CHẮC** = chưa đủ bằng chứng.
+> Sắp xếp lại ngày 12/12/2026, đối chiếu với source ở `a22d137`. Chi tiết từng đợt đã xong nằm trong lịch sử git của file này và trong các commit được ghi ở mục "Đã xong".
+> Xong hoặc đổi mục nào thì cập nhật file này.
+> Nhãn: **ĐÃ CHỐT** = chủ dự án đã đồng ý; **ĐỀ XUẤT** = chưa được duyệt, không tự làm; **KHÔNG CHẮC** = chưa đủ bằng chứng.
 
-Thứ tự nguồn khi cần quyết định: master prompt → `phase-1-scope.md` → contract và source. Các tài liệu slice cũ không chứng minh một chức năng vẫn còn thiếu.
+Thứ tự nguồn khi cần quyết định: master prompt → `phase-1-scope.md` → contract và source. "Có code" khác với "đã xác minh": hãy phân biệt có trong source, build qua, e2e qua, đã thử trên trình duyệt, đã xác minh trên production.
 
-## Hiện trạng
+Handoff đang chờ làm nằm ở `docs/handoffs/`. Merge xong thì chuyển phần còn nợ vào file này rồi xoá handoff.
 
-Source đã có các phần sau. Chi tiết xem các file `apps/api/*_CONTRACT.md`.
-- Nền tảng: auth, membership, invite, xoá household (xoá ngay hoặc chờ 7 ngày).
-- Tồn kho: catalog, Add Item, 3 tracking mode, FEFO, opened stock, Correct, Undo, archive/restore.
-- Dự đoán và cảnh báo: stock intelligence, Needs Attention.
-- Mua sắm: Shopping Trip, pre-shopping check, Skip/Move, Quick Purchase, Finish.
-- PWA và thông báo: PWA, notification preferences, Push.
+## 1. Việc dở của đợt này
 
-Việc "có code" khác với "đã xác minh". Hãy phân biệt: có trong source, build qua, e2e qua, đã thử trên trình duyệt, đã xác minh trên production.
+Thứ tự trong bảng là ĐỀ XUẤT. Cột trạng thái cho biết việc nào đã được duyệt.
 
-## Todo
+| Mã | Việc | Trạng thái |
+|---|---|---|
+| P20 | Nâng thời gian chờ khi nấu và hoàn tác bữa nhiều nguyên liệu. Hai thao tác này vẫn dùng mặc định 5 giây của Prisma | ĐÃ CHỐT, chờ giao BE: `docs/handoffs/p20-m3-be-timeout.md` |
+| P3b | Bản sửa `37370ed` (Bắt đầu nhanh giữ số đã nhập khi bỏ tick rồi tick lại món) chỉ có ở `feature/inventory-quick-use`. Nhánh hiện tại, `develop` và `main` đều chưa có. Dự kiến xung đột nhỏ ở `QuickStartScreen.tsx` | Chờ chủ dự án quyết cách gộp |
+| P15 | FE cho `illustrationKey`: chọn icon ở Thêm món và Chi tiết món, và cho Kho, Chi tiết món, Mua sắm, Bắt đầu nhanh dùng key này. Hiện chỉ các màn công thức đọc key, các màn khác vẫn đoán icon theo tên. BE đã xong `43eceee` | ĐÃ CHỐT hướng, chưa có handoff. Xem P19 trước khi đưa bộ icon cũ vào picker |
+| P20 | Danh sách "Bữa sắp nấu" vẫn ghi "Đủ nguyên liệu" khi bữa có món kho đã lưu trữ, vì API danh sách chưa trả số món cần xem lại (`reviewCount`) | ĐỀ XUẤT |
+| – | Thử tay trên điện thoại thật các phần ở mục 4 | Chưa làm |
+| – | Đưa `feature/add-popup-notifications` lên production. Có 4 migration chưa lên `main`: `add_item_illustration_key`, `add_recipes`, `add_meals`, `add_meal_cooks`. Thứ tự: chạy `neon-migrate`, deploy API, rồi mới deploy web | Chờ chủ dự án |
 
-`T01`–`T08` là **ĐỀ XUẤT** từ đợt audit refactor ngày 12/11/2026. Mới có T02 và T03 được duyệt làm.
+## 2. Làm tiếp theo: thông báo (P1)
 
-| Mã | Việc | Trạng thái | Phụ thuộc |
+Chủ dự án đã chốt quay lại P1 sau P20.
+
+| Mã | Việc | Trạng thái |
+|---|---|---|
+| P1 | Cảnh báo gần như không đến người dùng: production để `NOTIFICATION_AUTOMATION_ENABLED=false`, Push chưa thử trên máy thật | Việc tiếp theo, chưa bàn chi tiết |
+| T11 | Xác minh bản live: migration trên Neon, proxy `/api` và cookie trên Cloudflare, API và notification trên Render | Chưa kiểm tra live. Cần quyền vào các platform |
+| T13 | Thử Push từ đầu đến cuối trên thiết bị thật, rồi bật automation production có kiểm soát. Không tự bật | Phụ thuộc T11 và VAPID |
+
+## 3. Chờ chủ dự án quyết định
+
+| Mã | Việc | Ghi chú |
+|---|---|---|
+| P18 | Web tự deploy còn API deploy tay (`autoDeployTrigger: off`), dễ lệch phiên bản. Đã từng gây 404 `item-templates` | ĐỀ XUẤT: bật Auto-Deploy "On Commit" trên Render, kèm quy tắc chạy `neon-migrate` trước khi merge thay đổi schema |
+| P6 | Món Quantity tồn 0 rơi vào nhóm "Unlocated" dù đã chọn vị trí. Thẻ "Archived items" hiện cả khi trống | `INVENTORY_READ_CONTRACT.md` |
+| P7, T14 | Lẫn tiếng Anh khi chọn VI: `suggestedReason` đã lưu và một số lỗi HTTP | Cần chọn cách lưu lý do |
+| P8 | Chưa Undo được cho Restock, Open, Shopping và Use của món có theo dõi opened | `UNDO_CONTRACT.md` |
+| T16 | Phần polish chưa quyết: nhắc đi chợ, trigger cho household event, bấm thông báo mở quick action | |
+| T12 | Bật Render Cron để purge household. Chạy dry-run trước; `--execute` phải duyệt riêng | CLI đã có trong source. Phụ thuộc T11 |
+
+## 4. Chưa xác minh
+
+Đã có code và qua test tự động ở mức ghi trong commit, nhưng chưa thử tay trên điện thoại thật, trừ khi có ghi khác.
+
+- **Bữa ăn (P20):** toàn bộ M1–M3, giao diện tối, desktop, bàn phím điện thoại ở ô lượng. Chưa có test tự động cho việc mua xong chuyến rồi bữa chuyển sang đủ nguyên liệu.
+- **Nút dùng nhanh (P2):** thanh Undo, vuốt và chạm, 320px. `FIVE_LEVEL` và `PRESENCE_BACKUP` chưa có test.
+- **Bắt đầu nhanh (P3b):** món bị bỏ qua, lỗi 400, chưa rõ kết quả, giới hạn 30 món, món phải tự chọn category hoặc location. Panel đáy từng che một phần nút Present/Absent.
+- **Tab Nhà và danh mục (P13):** chuyển nhà ở trang lồng sâu, đăng nhập lại, xoá mục đang được dùng.
+- **Snackbar (P14):** các chỗ đã áp dụng ở đợt 1.
+- **Đổi tracking mode (T09):** form Admin trên Chi tiết món.
+- **Giao diện T17:** độ tương phản chưa đo bằng công cụ; Settings ở góc nhìn Member; xoá household thật.
+- **StockCheckPanel (T03):** chưa thử trên trình duyệt sau khi sửa.
+- **Acceptance (T10), nhánh chưa có test:**
+  - Tài khoản và mạng: invite, session hết hạn, offline, đăng ký Push.
+  - Mua sắm: món không theo số lượng, Move/carryover, snapshot gợi ý không rỗng, Finish gặp `LOCATION_REQUIRED`.
+  - Kiểm kho theo vị trí: lỗi 409, `BATCH_DETAIL_REQUIRED`, `STOCK_CHANGED`, nhiều vị trí, Confirm món theo mức, Correct món `PRESENCE_BACKUP`.
+
+## 5. Backlog, chờ phản hồi khi dùng thật
+
+| Mã | Mức | Việc |
+|---|---|---|
+| P17 | Trung bình | Shopping: số đã nhập có thể mất khi app refetch muộn. Hai test `shopping-purchase` và `shopping-finish-location` rớt chập chờn từ P4a, chưa rõ nguyên nhân |
+| P16 | Trung bình | Household tạo trước P3a không có catalog mặc định, nên Bắt đầu nhanh bắt chọn category và location cho từng món. Tạm thời tạo household mới |
+| P4b | Trung bình | Làm nhẹ luồng chuyến Draft: ẩn phần nhập theo batch, điền sẵn cửa hàng và ngày. Làm sau khi chủ dự án đi chợ thật với app |
+| P14 | Trung bình | Snackbar đợt 2: chuyển Undo của nút dùng nhanh sang snackbar, rà các Notice còn lại |
+| P5 | Trung bình | Không tick "đã mua" được khi offline. Ngoài yêu cầu Phase 1 |
+| T15 | Trung bình | Demo seed tái lập được theo master prompt §49. Không seed production |
+| P19 | Thấp | 65 icon cũ (giống style Flaticon) chưa rõ nguồn và giấy phép. Phải kiểm tra trước khi public picker |
+| P15 | Thấp | Vẽ lại 3 icon khó nhận: peanuts, rice-noodles, bean-sprouts |
+| P10 | Thấp | Home hiện tối đa 2 món Needs Attention, API trả tối đa 4 |
+| P12 | Thấp | Chỉ Admin đổi được tracking mode. Đây là chủ đích của T09 |
+| P20 | Thấp | Bữa ăn, phần để sau: danh sách bữa đã nấu, thêm nguyên liệu ngoài công thức khi nấu, gộp hoạt động của một lần nấu trên Home. Xem thêm "Ngoài phạm vi MVP" trong spec |
+| – | Thấp | Test API e2e `notification-dispatch` "blocks stale stock…" từng rớt một lần khi chạy song song (10/12). Theo dõi thêm |
+
+## 6. Kỹ thuật (ĐỀ XUẤT, chưa duyệt)
+
+Khuyến nghị đã ghi ngày 09/12: để T04–T06 sau khi Phase 1 đủ tính năng, làm từng service một, có review và API e2e trên DB test.
+
+| Mã | Việc |
+|---|---|
+| T08, P11 | Đo bundle (đang vượt 500 kB) rồi cân nhắc lazy-load route |
+| T04 | Tách `InventoryService` theo Use/Open/Restock/Create. Giữ transaction, lock, API |
+| T05 | Tách `ShoppingService` theo import/entry/Finish/archive. Giữ snapshot, Move, idempotency. Sau T04 |
+| T06 | Tách `HouseholdsService` theo access/settings/invite/deletion. Giữ gate pending và purge an toàn |
+| T07 | Thử chuẩn hoá contract FE–BE trên một flow rồi mới chọn shared types hay OpenAPI client. `packages/shared` đang trống, FE tự khai báo type |
+| J | Tách `index.css` (gần 4.000 dòng) có so pixel |
+| – | Bỏ track Prisma client đã generate, chỉ khi CI, build và deploy đều tự generate lại được |
+
+## 7. Đã xong
+
+| Mã | Việc | Commit | Tài liệu hiện hành |
 |---|---|---|---|
-| T01 | Chốt phạm vi đợt refactor đầu và làm baseline: xác minh branch, chạy unit test và e2e trên DB cách ly | Xong, đã merge `2d02b3c` (09/12/2026). Orca task `t01-isolated-test-db`: biến `TEST_DATABASE_URL` (DB tên kết thúc `_test`, chỉ localhost); `node apps/api/scripts/test-db.mjs prepare|reset`; API e2e có setup file guard; Playwright tự chạy API cổng 3100 và Vite 5174 trên DB test. Đã tạo `lumio_test`, migrate deploy 26/26. Baseline: API e2e 162/162 qua (27 file), Playwright 5/5 qua; `pg_stat_database` cho thấy ghi vào `lumio_test`. Thiếu `TEST_DATABASE_URL` thì Playwright từ chối. Root `.env` local đã thêm `TEST_DATABASE_URL` | – |
-| T02 | Phân loại tài liệu hiện hành và tài liệu lịch sử. Trích checklist acceptance còn giá trị, thêm index, rồi mới archive. Không xoá migration, contract, spec gốc | Xong, đã merge vào `develop` qua PR #10 (08/12/2026; `main` chưa có): đã xoá 9 doc slice/design lịch sử, chuyển checklist chưa thử sang T10 và quy tắc deep link sang `NOTIFICATIONS_CONTRACT.md`, sửa câu lỗi thời trong `AGENTS.md`, `conventions.md`, `design-system.md`; xoá code thừa (`DisabledPushTransport`, type `RecentActivity`, devDependency `source-map-support`). Thêm `INVENTORY_ACTIONS_CONTRACT.md` (config, Use, route state) và `AUTH_CONTRACT.md` (auth, tạo household, `/api/ready`) cho phần trước đây chỉ có trong doc lịch sử; bổ sung route và mục Settings trong `architecture.md`, health check và workflow migration trong `deployment.md`; thêm `README.md` gốc làm index | T01 |
-| T03 | Sửa cảnh báo React Effect / draft-state theo từng flow, không ghi đè input của người dùng | Xong trên nhánh `refactor/ui-updated` (09/12/2026), lint web còn 0 cảnh báo. BrowserPushSection merge ở `26ef4dd`. NotificationPreferences lấy lại diff của task Orca cũ (task đó dựa trên nhánh cũ nên đã bỏ). ShoppingPage chỉ lưu entry người dùng sửa, nên draft theo dữ liệu trip mới nhất; sửa luôn lỗi draft lấy từ cache cũ. StockCheckPanel reset theo revision lúc render. Đã thử trên trình duyệt headless: lưu preferences, nhập số lượng và Purchased (API lưu đúng). StockCheckPanel chưa thử trên trình duyệt | T01 |
-| T04 | Tách dần `InventoryService` theo Use/Open/Restock/Create. Giữ transaction, lock, order, API | ĐỀ XUẤT | T01, test FEFO và concurrency |
-| T05 | Tách dần `ShoppingService` theo import/entry/Finish/archive. Giữ snapshot, Move, idempotency | ĐỀ XUẤT | T01, T04 |
-| T06 | Tách `HouseholdsService` theo access/settings/invite/deletion. Giữ gate pending và purge an toàn | ĐỀ XUẤT | T01 |
-| T07 | Thử chuẩn hoá contract FE–BE trên một flow trước khi chọn shared types hay OpenAPI client (`packages/shared` đang trống) | ĐỀ XUẤT | T01, contract ổn định |
-| T08 | Đo bundle rồi cân nhắc lazy-load route. Không đổi chỉ vì có warning | ĐỀ XUẤT | T01 |
-| T09 | Cho phép đổi tracking mode sau khi đã tạo item. Cần quyết định nghiệp vụ cho từng hướng chuyển (batch, history, shopping) trước khi viết migration hay code | ĐÃ CHỐT nhu cầu và hướng xử lý (09/12/2026). Đã merge `9dc06ee` (Orca `--accept-reviewed`, vì run dừng `budget_exceeded` trước QA web và Opus review; đã review và chạy lại check bằng tay): `PUT /:itemId/tracking-mode`, form Admin trên Item Detail. API unit 215 qua, API e2e 163/163 và Playwright 5/5 qua trên `lumio_test`, build/lint qua; chưa thử trên trình duyệt. Đã bỏ thay đổi của worker làm check PENDING thành STALE sau mọi thao tác kho (đổi hành vi chung, không cần cho T09). Endpoint riêng, chỉ Admin, có `expectedStockRevision`, chạy trong một transaction; ghi `InventoryItemChange`, tăng `stockRevision` (Undo cũ hết hiệu lực, stock check thành STALE). QUANTITY → state mode: người dùng nhập trạng thái mới, batch đưa về 0 không tạo inventory action; bản ghi `InventoryItemChange` loại `MODE_CHANGE` lưu ảnh chụp batch trong `before` (hướng A, 09/12/2026, vì `InventoryActionType` không có loại correction và không đổi schema). State mode → QUANTITY: nhập số lượng, đơn vị, hạn dùng, location như Add Item (được đổi `primaryUnit`). FIVE_LEVEL → PRESENCE: EMPTY thành không có, mức khác thành có, giữ `backupCount`. PRESENCE → FIVE_LEVEL: người dùng chọn mức. Chặn khi item đang trong trip DRAFT/SHOPPING (trả `tripIds`); chặn khi item đã archive. Giữ cấu hình của mode cũ; dự đoán chỉ dùng lịch sử từ lúc đổi mode. `ITEM_LIFECYCLE_CONTRACT.md` vẫn ghi Edit không đổi mode | quyết định sản phẩm |
-| T10 | Hoàn thiện acceptance trên trình duyệt: auth/role, invite, offline, Push, Add Item expiry, Shopping Move, stock-check stale/batch/multi-location. Các nhánh chưa thử trong lượt acceptance 26/10/2026: role Admin/Member, invite và session hết hạn, offline, đăng ký Push, Shopping cho item không phải quantity, Move/carryover, snapshot gợi ý không rỗng, lỗi 409 thô của Check Location, `BATCH_DETAIL_REQUIRED`, cô lập nhiều location, sửa tồn kho từ Item Detail. Add Item: hạn dùng hiện trên form nhưng đọc lại thành null, chưa rõ mất ở đâu. Kiểm tra nhánh nào đã thử sau 26/10/2026. **09/12/2026:** thêm bộ Playwright mobile `apps/web/e2e` (Orca task `t10-playwright-acceptance`, đã merge `5e0430c`), chạy bằng `LUMIO_E2E_ALLOW_LOCAL=1 npx playwright test -c apps/web/playwright.config.ts`, mỗi lần chạy tạo fixture `e2e-<runId>` mới và không dọn. Kết quả 5/5 qua, hai lần liên tiếp, trên `lumio_local`: hạn dùng của Add Item giữ đúng qua API và Item Detail (lỗi null không tái hiện); Member không thấy Danger zone và ô sửa tên household, Admin thấy; Purchased lưu đúng số lượng; Confirm ở Location check bỏ trạng thái Pending. Còn lại: invite/session hết hạn, offline, Push, Shopping cho item không phải quantity, Move/carryover, snapshot gợi ý, 409 của Check Location, `BATCH_DETAIL_REQUIRED`, nhiều location. Phát hiện thêm: `AddItemForm.tsx:32` có câu tiếng Anh viết cứng ("Choose a category…") | Xong một phần | fixture, tài khoản thử |
-| T11 | Xác minh deploy live: migration trên Neon, proxy `/api` và cookie trên Cloudflare, API và notification trên Render | Xong một phần. Chưa có kiểm tra live | quyền truy cập platform |
-| T12 | Quyết định có bật Render Cron để purge household không. Chạy dry-run trước; cần duyệt riêng trước khi chạy `--execute` | Xong một phần. CLI có trong source | T11 |
-| T13 | Thử Push end-to-end trên thiết bị thật và bật automation production có kiểm soát. Không tự bật | Xong một phần | T11, VAPID |
-| T14 | Dịch `suggestedReason` của Shopping đã lưu và các thông báo lỗi HTTP còn tiếng Anh | Xong một phần | quyết định sản phẩm, T07 |
-| T15 | Demo seed tái lập được theo master prompt §49. Không seed production | Xong một phần | T01, DB riêng |
-| T16 | Phần polish chưa xác minh: shopping reminder, trigger cho household event, Undo cho Restock/Open/Shopping, bấm thông báo mở quick action, test FE tự động | Chưa quyết định | ưu tiên sản phẩm |
-| T17 | Rà UI/UX theo chuẩn (`web-design-guidelines`) và sửa từng màn, giữ phong cách kawaii/sage. Chi tiết ở mục T17 bên dưới | Task A–I đã xong trên nhánh `refactor/ui-updated` (09/12/2026), chưa merge `develop`. H–I đã thử trên trình duyệt headless; chưa thử trên điện thoại thật | – |
+| P20 | Bữa ăn: công thức, lên bữa, kiểm tra kho, mua phần thiếu, nấu và hoàn tác | M1 `55e4d8c` `e4918a6` `5f41aa1`; M2 `6aec683` `5add429`; M3 `40ccf79` `bac06d4` `a22d137` | `docs/specs/meals-mvp.md`, `MEALS_CONTRACT.md` |
+| P15 | `illustrationKey` ở BE và 56 icon mới (FE còn lại ở mục 1) | `43eceee` `cf32120` | `ADD_ITEM_CONTRACT.md` |
+| P14 | Snackbar dùng chung, đợt 1 | `ee8fa2c` | `docs/frontend/design-system.md` |
+| P13, P9 | Tab Nhà, bộ chuyển household, trang quản lý danh mục | `c51c597` `65ccdee` | `docs/frontend/design-system.md` |
+| P4a | Finish hiện tên món, viết lại chuỗi lộ chữ kỹ thuật | `45d65c6` | |
+| P3 | Catalog mặc định, Bắt đầu nhanh | `1ee6af1` `d7836f5` `c8c6df4` `175938a` | `docs/specs/p3-starter-templates.md` |
+| P2 | Nút dùng nhanh kèm Undo trên dòng Kho. Preset theo thói quen (§13) để sau | `782ece0` `da10783` | `docs/frontend/design-system.md` |
+| T01 | DB test riêng cho API e2e và Playwright | `2d02b3c` | `README.md` |
+| T02 | Dọn tài liệu lịch sử, bổ sung contract và README | PR #10 | `README.md` |
+| T03 | Hết cảnh báo React Effect ở web | `26ef4dd` và nhánh `refactor/ui-updated` | `docs/frontend/conventions.md` |
+| T09 | Đổi tracking mode của món đã tạo | `9dc06ee` | `ITEM_LIFECYCLE_CONTRACT.md` |
+| T10 | Bộ Playwright mobile (nhánh chưa thử ở mục 4) | `5e0430c` `d9bdfab` | `apps/web/e2e/README.md` |
+| T17 | Rà UI/UX theo `web-design-guidelines` | task A–I, `7ac4271` | `docs/frontend/design-system.md` |
 
-Đề xuất thứ tự: chủ dự án chọn T01–T02 làm đợt đầu. Không tự triển khai toàn bộ danh sách.
+## 8. KHÔNG CHẮC
 
+- Production: commit đang chạy trên Cloudflare và Render, migration cuối đã lên Neon, trạng thái Web Push. `docs/deployment.md` chỉ ghi nền tảng theo lời chủ dự án ngày 22/10/2026.
+- Các pain point P1–P13 được suy ra từ code và ảnh chụp ngày 09/12/2026, chưa có người dùng thật xác nhận. Cách kiểm chứng rẻ nhất: chủ dự án và người nhà dùng thật 1 tuần, ghi lại lúc nào bỏ qua không ghi.
+- `EPERM` của Vitest trong sandbox Codex rất có thể do sandbox, không phải do Lumio.
 ## Kế hoạch hoàn thiện Phase 1 (ĐÃ CHỐT 09/12/2026)
 
 Code giao Orca (worker Codex); phiên Claude chỉ triage, QA, review, chạy e2e/trình duyệt. Quyết định nghiệp vụ, production và xoá dữ liệu vẫn chờ chủ dự án.

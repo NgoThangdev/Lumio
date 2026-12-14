@@ -40,3 +40,47 @@ jobs:
           npm run lint -w @lumio/web
           npm run i18n:check -w @lumio/web
           npm run build -w @lumio/web
+
+  e2e:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      # Throwaway database on the runner; not a secret.
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/lumio_test
+      TEST_DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/lumio_test
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma Client
+        working-directory: apps/api
+        run: npx prisma generate
+
+      - name: Create test database and apply migrations
+        run: node apps/api/scripts/test-db.mjs prepare
+
+      - name: Run API e2e tests
+        run: npm run test:e2e -w @lumio/api
+
+      - name: Install Chrome
+        run: npx playwright install --with-deps chrome
+
+      - name: Run Playwright tests
+        run: npx playwright test -c apps/web/playwright.config.ts

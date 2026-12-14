@@ -135,6 +135,7 @@ export function MealEditorSheet({
   return (
     <BottomSheet
       title={tr(meal ? 'meals:editMeal' : 'meals:planMeal')}
+      fill
       onClose={() => {
         if (!save.isPending) onClose();
       }}
@@ -173,7 +174,7 @@ export function MealEditorSheet({
               {errors.date}
             </p>
           )}
-          <label>
+          <label className="bottom-sheet-search">
             {tr('meals:searchRecipes')}
             <input
               type="search"

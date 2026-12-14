@@ -1,17 +1,23 @@
+/* The dialog is a transparent box over the visible viewport; a press outside
+   the panel lands on the dialog itself and closes the sheet. */
 .bottom-sheet {
   position: fixed;
-  inset: auto 0 0;
+  inset: var(--sheet-top, 0px) 0 auto;
   width: min(100%, 640px);
   max-width: 100%;
-  max-height: 85dvh;
+  height: var(--sheet-viewport, 100dvh);
+  max-height: none;
   margin: 0 auto;
   padding: 0;
   border: 0;
-  border-radius: 24px 24px 0 0;
-  background: var(--surface);
+  background: transparent;
   color: var(--ink);
-  box-shadow: var(--shadow);
   overflow: hidden;
+}
+.bottom-sheet[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 .bottom-sheet::backdrop {
   background: var(--sheet-backdrop);
@@ -19,7 +25,26 @@
 .bottom-sheet-panel {
   display: flex;
   flex-direction: column;
-  max-height: 85dvh;
+  max-height: 85%;
+  border-radius: 24px 24px 0 0;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.bottom-sheet--fill .bottom-sheet-panel {
+  height: calc(100% - 30px);
+  max-height: none;
+}
+.bottom-sheet--fill .bottom-sheet-body {
+  flex: 1;
+}
+/* A search field that stays put while the results scroll. */
+.bottom-sheet-search {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-bottom: 8px;
+  background: var(--surface);
 }
 .bottom-sheet-header,
 .bottom-sheet-footer {
