@@ -5,6 +5,7 @@ import './index.css';
 import { App } from './app/App.tsx';
 import './shared/i18n';
 import { applyAppearance, readAppearanceChoice } from './shared/ui/appearance';
+import { installModalGuard } from './shared/ui/modalGuard';
 
 applyAppearance();
 const appearanceMedia = window.matchMedia('(prefers-color-scheme: dark)');
@@ -16,6 +17,8 @@ window.addEventListener('storage', () => applyAppearance());
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } },
 });
+
+installModalGuard();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

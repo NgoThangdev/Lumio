@@ -8,11 +8,14 @@ export function BottomSheet({
   title,
   children,
   footer,
+  fill = false,
   onClose,
 }: {
   title: string;
   children: ReactNode;
   footer?: ReactNode;
+  /** Keep a fixed height (30px below the top) whatever the content length. */
+  fill?: boolean;
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -27,10 +30,28 @@ export function BottomSheet({
       if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
     };
   }, []);
+  // Phone keyboards cover the page without resizing it, so follow the part of
+  // the screen that is still visible.
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const { style } = ref.current!;
+    const sync = () => {
+      style.setProperty('--sheet-top', `${viewport.offsetTop}px`);
+      style.setProperty('--sheet-viewport', `${viewport.height}px`);
+    };
+    sync();
+    viewport.addEventListener('resize', sync);
+    viewport.addEventListener('scroll', sync);
+    return () => {
+      viewport.removeEventListener('resize', sync);
+      viewport.removeEventListener('scroll', sync);
+    };
+  }, []);
   return (
     <dialog
       ref={ref}
-      className="bottom-sheet"
+      className={fill ? 'bottom-sheet bottom-sheet--fill' : 'bottom-sheet'}
       aria-labelledby={titleId}
       onCancel={(event) => {
         event.preventDefault();

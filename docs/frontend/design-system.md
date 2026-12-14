@@ -146,7 +146,16 @@ Mount `shared/ui/BottomSheet` conditionally outside any parent form. Pass a
 translated `title`, body `children`, optional `footer` actions, and `onClose`
 that unmounts it. The native modal dialog traps focus, closes on Escape or a
 backdrop click, and returns focus to its opener. Its body scrolls independently
-of the header and footer, with an 85dvh height limit and safe-area padding.
+of the header and footer, with safe-area padding. The sheet follows the visual
+viewport so the phone keyboard does not cover it. By default it is as tall as
+its content, up to 85% of the visible height; pass `fill` for searchable lists
+to keep it 30px below the top however short the results are, and put
+`bottom-sheet-search` on the search field so it stays put.
 The slide-up animation respects reduced motion. Use it for focused picker flows;
 keep selection and creation state in the feature component. Label every control
 and use explicit button types so picker actions cannot submit another form.
+
+`shared/ui/modalGuard` (installed once in `main.tsx`) stops the page behind any
+modal dialog from scrolling and keeps the field focused when a button is pressed
+with the phone keyboard open. A new overlay that is not a modal `<dialog>` has to
+be added to its selector.

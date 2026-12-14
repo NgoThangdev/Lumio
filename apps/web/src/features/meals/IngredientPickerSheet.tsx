@@ -49,6 +49,7 @@ export function IngredientPickerSheet({
   return (
     <BottomSheet
       title={tr('meals:pickerTitle')}
+      fill
       onClose={onClose}
       footer={
         <Button
@@ -60,7 +61,7 @@ export function IngredientPickerSheet({
         </Button>
       }
     >
-      <label>
+      <label className="bottom-sheet-search">
         {tr('meals:searchItems')}
         <input
           type="search"
