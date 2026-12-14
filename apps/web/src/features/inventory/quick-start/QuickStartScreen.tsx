@@ -33,6 +33,8 @@ function QuickStartForm({ householdId }: { householdId: string }) {
   const create = useBulkCreateItems(householdId);
   const sending = useRef(false);
   const [selections, setSelections] = useState(new Map<string, Selection>());
+  // Values the user entered, kept after unselect so reselecting restores them.
+  const [drafts, setDrafts] = useState(new Map<string, Selection>());
   const [result, setResult] = useState<BulkResult | null>(null);
   const base = `/households/${householdId}/inventory`;
   const rows = templates.data ?? [];
@@ -147,6 +149,7 @@ function QuickStartForm({ householdId }: { householdId: string }) {
                 });
                 setResult(value);
                 setSelections(new Map());
+                setDrafts(new Map());
               },
               onError: (error) => {
                 if (!isMutationOutcomeUnknown(error)) {
@@ -189,27 +192,33 @@ function QuickStartForm({ householdId }: { householdId: string }) {
                         );
                         if (next.has(template.key)) next.delete(template.key);
                         else if (next.size < 30)
-                          next.set(template.key, {
-                            categoryId: categoryOptions.some(
-                              (option) => option.id === template.categoryId,
-                            )
-                              ? template.categoryId!
-                              : '',
-                            locationId: locationOptions.some(
-                              (option) => option.id === template.locationId,
-                            )
-                              ? template.locationId!
-                              : '',
-                            initialStock: { ...template.defaultStart },
-                          });
+                          next.set(
+                            template.key,
+                            drafts.get(template.key) ?? {
+                              categoryId: categoryOptions.some(
+                                (option) => option.id === template.categoryId,
+                              )
+                                ? template.categoryId!
+                                : '',
+                              locationId: locationOptions.some(
+                                (option) => option.id === template.locationId,
+                              )
+                                ? template.locationId!
+                                : '',
+                              initialStock: { ...template.defaultStart },
+                            },
+                          );
                         return next;
                       })
                     }
-                    onChange={(value) =>
+                    onChange={(value) => {
                       setSelections((current) =>
                         new Map(current).set(template.key, value),
-                      )
-                    }
+                      );
+                      setDrafts((current) =>
+                        new Map(current).set(template.key, value),
+                      );
+                    }}
                   />
                 ))}
               </Card>
