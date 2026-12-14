@@ -22,7 +22,7 @@ The user-provided kawaii SVGs now replace the shared placeholder where a matchin
 
 - Item artwork lives in `apps/web/src/shared/assets/illustrations/inventories`; navigation artwork lives in `controls`. The existing `placeholder.svg` remains the fallback.
 - `shared/ui/Doodle.tsx` resolves these SVG URLs through Vite. `ItemVisual` selects a matching item illustration from the visible item name, including a small list of English and Vietnamese aliases. This is only a presentation heuristic, not an inventory category or backend field; unknown names use the placeholder.
-- Home attention cards, Inventory rows, Item Detail, Shopping items, and Quick Purchase share `ItemVisual` or the same item-name resolver. Home, Inventory, Shopping, and Households navigation use their corresponding controls SVGs.
+- Home attention cards, Inventory rows, Item Detail, Shopping items, and Quick Purchase share `ItemVisual` or the same item-name resolver. Household navigation tabs use their corresponding controls SVGs.
 - Add new artwork under the matching directory and update the alias list only when a filename needs another item name. Do not create icons in component code.
 - Import SVG URLs through Vite; never hardcode generated build filenames or local disk paths in screen components. Keep a square viewBox, transparent background, and no embedded text so artwork scales cleanly.
 - Decorative images use empty alt text; visible item names and navigation labels carry meaning. Keep status symbols and labels independent of the illustration.
@@ -36,15 +36,48 @@ The user-provided kawaii SVGs now replace the shared placeholder where a matchin
 - **Quick start:** group template rows under their household category names; templates without a matching category are in “Needs choosing”. Each row has an unchecked-by-default checkbox, item illustration via `ItemVisual`, name, tracking mode, and unit. Selecting a row reveals the mode-specific starting-stock editor seeded from the template: quantity and unit input, five level choices, or present/absent with backup count. When a selected template needs an existing category or location, show the catalog selector; missing required choices and invalid stock are explained and keep “Add N items” disabled. The selection counter and bulk action support up to 30 selected templates. The action stays disabled while data is loading, an error is present, or submission is pending. Success shows the added count, any skipped templates with translated reasons, and a link back to Inventory. A 400 displays the localized error while preserving selections. An unknown mutation outcome says it is unclear whether items saved and links to Inventory to check; it does not retry automatically. Keep checkbox, selector, editor, and action targets at least 44px and let rows and the footer wrap so the screen works at 320px without horizontal scrolling.
 - **Item Detail:** item name and illustration lead, followed immediately by the active item's daily actions on mobile and desktop. Quantity Use / Restock disclosures and applicable opened-stock actions stay together; forms expand only when needed. Five-level and presence/backup items show their mode-specific state actions and backup addition in the same position; Open refill appears only when the assessment recommends it. Current stock/state and assessment follow the actions. Batch breakdown and activity remain in a disclosure below them; Admin stock settings remain secondary and collapsed. Show a batch location name only when the detail response supplies one.
 - **Personal Settings:** the gear link opens `/settings`, which contains Appearance and language, Notifications, Push, Offline use, and Sign out. It has no household-specific sections.
-- **Household tab:** the fourth household navigation tab is **Household** and opens `/households/:h/manage`. It shows the household name and the signed-in user's API-provided role. Admins can edit the household name, see members and invitations, configure shopping defaults and inventory defaults, and use the Danger zone. Members see the name, role, and members list without edit controls, defaults, or Danger zone. Category inventory defaults remain in their current catalog section. The **Categories & locations** destination is planned for P13b and is not available yet.
+- **Household tab:** the fourth household navigation tab is **Household** and opens `/households/:h/manage`. It shows the household name and the signed-in user's API-provided role. Admins can edit the household name, see members and invitations, configure shopping defaults and inventory defaults, and use the Danger zone. Members see the name and role, without edit controls, defaults, or Danger zone; the member list API is Admin-only, so Members see an explanation instead of the list. Category inventory defaults live with each category in catalog management. **Categories & locations** opens [household catalog management](#household-catalog-management).
 - **Household switcher:** the top bar shows the open household name, or **Choose household** on pages without an open household. It opens the user's household list and switches to the selected household while preserving the current household tab when that route is valid; otherwise it opens Home. **Create / manage households** opens `/households`. The switcher supports keyboard use, closes with Escape, and its controls have at least 44px tap targets.
+- **Meals:** the Meals tab lists upcoming meals above saved recipes. A meal page groups the server stock check into missing, enough, and needs-review ingredients, adds missing ones to a shopping trip, and opens the cook sheet. Cooking, whole-cook Undo, and shortfalls follow the API; see [the Meals spec](../specs/meals-mvp.md) and [contract](../../apps/api/MEALS_CONTRACT.md).
 - **Auth, households, Shopping:** reuse the ivory canvas, warm surfaces, green actions, type scale, focus ring, and responsive spacing while retaining existing workflows.
 
-Primary navigation within a household is Home, Inventory, Shopping, and Household; personal Settings is the gear link in the top bar. The household list remains at `/households` and is available from the household switcher.
+Primary navigation within a household has five tabs: Home, Inventory, Meals, Shopping, and Household; personal Settings is the gear link in the top bar. The household list remains at `/households` and is available from the household switcher.
 
 Below 700px, the main content uses a single-column layout and shared navigation moves to the bottom with safe-area padding. Home keeps its two-column attention/quick-action card layout on phones. The top bar is sticky; it shows the tagline at the top and hides it only in the compact scrolled state. Main content reserves space for fixed navigation and scroll targets account for the sticky header. Quantity Use / Restock buttons share a row when closed and expand to full width for forms. Treat 320 and 390 CSS px as review widths. Touch targets should remain roughly 44 px or more. Inventory uses the queried read response for search, filtering, and location/category groups; named location groups and per-location stock come from the API.
 
-## Adding a screen or component
+## Household catalog management
+
+The Household page links to `/households/:householdId/manage/catalog` as
+**Categories & locations**. `CatalogManagePage` presents Categories, Locations
+and Tags as accessible tabs. The selected tab is stored in `?tab=`; a missing or
+invalid value is replaced with `categories`. Arrow keys, Home and End move focus
+and selection between tabs, and tab changes participate in browser history.
+`CatalogKindPanel` loads the selected catalog and shows distinct loading, error,
+empty and saved states.
+
+Admins can add entries and rename them through inline name forms. Drafts remain
+in the input on failure, and duplicate-name errors appear beside the affected
+input (`settings:catalogNameExists`). Categories and locations have a delete
+action with an inline confirmation; tags do not have a delete action. When a
+category is in use, its error is `settings:catalogCategoryInUse`: EN “In use by
+items or shopping trips, change the category of those items first”; VI “Đang
+được vật dụng hoặc chuyến mua sắm sử dụng, hãy đổi danh mục của các vật dụng đó
+trước”. API reference counts are displayed when provided. API rejections also
+refresh household and household-list data so the role is current. Offline-before-
+send errors and unknown mutation outcomes use the shared localized error copy;
+unknown outcomes also reload the catalog before retry decisions. Category Settings
+expands a `CategorySettingsPanel` with the shopping-section and inventory-default
+editors. Members see the same catalog names without add, rename, delete or
+category settings controls. These views use the household role returned by the
+API.
+
+The Add Item form retains inline category, location and tag creation. Admins
+also see the **Manage categories** link beside the category selector; Members do
+not. Use shared Button/Notice primitives, wrapping action rows, inputs that can
+shrink, and names that wrap anywhere. Controls are at least 44px tall. Keep the
+catalog usable at 320px without horizontal scrolling.
+
+## Shared patterns
 
 ### Submit feedback
 
@@ -87,6 +120,28 @@ may retain its result card alongside the success snackbar. Keep catalog conflict
 messages, including category-in-use errors, understandable. The P2 inventory
 quick-use Undo bar is not a snackbar adoption target.
 
+### Bottom sheet
+
+Mount `shared/ui/BottomSheet` conditionally outside any parent form. Pass a
+translated `title`, body `children`, optional `footer` actions, and `onClose`
+that unmounts it. The native modal dialog traps focus, closes on Escape or a
+backdrop click, and returns focus to its opener. Its body scrolls independently
+of the header and footer, with safe-area padding. The sheet follows the visual
+viewport so the phone keyboard does not cover it. By default it is as tall as
+its content, up to 85% of the visible height; pass `fill` for searchable lists
+to keep it 30px below the top however short the results are, and put
+`bottom-sheet-search` on the search field so it stays put.
+The slide-up animation respects reduced motion. Use it for focused picker flows;
+keep selection and creation state in the feature component. Label every control
+and use explicit button types so picker actions cannot submit another form.
+
+`shared/ui/modalGuard` (installed once in `main.tsx`) stops the page behind any
+modal dialog from scrolling and keeps the field focused when a button is pressed
+with the phone keyboard open. A new overlay that is not a modal `<dialog>` has to
+be added to its selector.
+
+## Adding a screen or component
+
 Follow master prompt section 3 (friendly, calm, mobile-first, low information density) and the user-approved Home / Inventory / Item Detail references. The images guide presentation; they do not establish API support for depicted actions.
 
 1. Reuse tokens, primitives and the shared illustration mapping. Do not introduce another palette, card radius, font family or icon set per feature. Write colors, shadows and overlays as `var(--token)`, not hex or `rgba` literals; add a token only when it is used in two or more places or needs its own dark-mode value, and define it in both the light `:root` and `:root[data-theme='dark']` blocks unless one value fits both themes.
@@ -107,55 +162,3 @@ Review UI changes with the project skill `.claude/skills/web-design-guidelines` 
 - The skill does not check color contrast or touch-target size. Check both in the browser against the rules above (44px targets, status text not carried by color alone).
 
 Atomic Design remains a composition guideline: primitives compose into feature sections and pages inside `app/features/shared`. No atoms/molecules folder hierarchy or additional UI dependency is required for this style.
-
-## Household catalog management
-
-The Household page links to `/households/:householdId/manage/catalog` as
-**Categories & locations**. `CatalogManagePage` presents Categories, Locations
-and Tags as accessible tabs. The selected tab is stored in `?tab=`; a missing or
-invalid value is replaced with `categories`. Arrow keys, Home and End move focus
-and selection between tabs, and tab changes participate in browser history.
-`CatalogKindPanel` loads the selected catalog and shows distinct loading, error,
-empty and saved states.
-
-Admins can add entries and rename them through inline name forms. Drafts remain
-in the input on failure, and duplicate-name errors appear beside the affected
-input (`settings:catalogNameExists`). Categories and locations have a delete
-action with an inline confirmation; tags do not have a delete action. When a
-category is in use, its error is `settings:catalogCategoryInUse`: EN “In use by
-items or shopping trips, change the category of those items first”; VI “Đang
-được vật dụng hoặc chuyến mua sắm sử dụng, hãy đổi danh mục của các vật dụng đó
-trước”. API reference counts are displayed when provided. API rejections also
-refresh household and household-list data so the role is current. Offline-before-
-send errors and unknown mutation outcomes use the shared localized error copy;
-unknown outcomes also reload the catalog before retry decisions. Category Settings
-expands a `CategorySettingsPanel` with the shopping-section and inventory-default
-editors. Members see the same catalog names without add, rename, delete or
-category settings controls. These views use the household role returned by the
-API.
-
-The Add Item form retains inline category, location and tag creation. Admins
-also see the **Manage categories** link beside the category selector; Members do
-not. Use shared Button/Notice primitives, wrapping action rows, inputs that can
-shrink, and names that wrap anywhere. Controls are at least 44px tall. Keep the
-catalog usable at 320px without horizontal scrolling.
-
-## Bottom sheet
-
-Mount `shared/ui/BottomSheet` conditionally outside any parent form. Pass a
-translated `title`, body `children`, optional `footer` actions, and `onClose`
-that unmounts it. The native modal dialog traps focus, closes on Escape or a
-backdrop click, and returns focus to its opener. Its body scrolls independently
-of the header and footer, with safe-area padding. The sheet follows the visual
-viewport so the phone keyboard does not cover it. By default it is as tall as
-its content, up to 85% of the visible height; pass `fill` for searchable lists
-to keep it 30px below the top however short the results are, and put
-`bottom-sheet-search` on the search field so it stays put.
-The slide-up animation respects reduced motion. Use it for focused picker flows;
-keep selection and creation state in the feature component. Label every control
-and use explicit button types so picker actions cannot submit another form.
-
-`shared/ui/modalGuard` (installed once in `main.tsx`) stops the page behind any
-modal dialog from scrolling and keeps the field focused when a button is pressed
-with the phone keyboard open. A new overlay that is not a modal `<dialog>` has to
-be added to its selector.
