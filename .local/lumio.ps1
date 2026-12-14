@@ -1,6 +1,6 @@
 param(
   [Parameter(Mandatory = $true, Position = 0)]
-  [ValidateSet('api', 'web', 'funnel')]
+  [ValidateSet('api', 'web', 'funnel', 'migrate')]
   [string]$Service
 )
 
@@ -129,6 +129,13 @@ switch ($Service) {
     $env:__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS = $hostname
     Write-Host 'Starting Lumio Vite on 127.0.0.1:5173. Press Ctrl+C to stop.'
     & npm.cmd run dev -w @lumio/web -- --host 127.0.0.1 --port 5173 --strictPort
+    exit $LASTEXITCODE
+  }
+  'migrate' {
+    Assert-LocalDatabase
+    Remove-Item Env:DATABASE_URL -ErrorAction SilentlyContinue
+    Write-Host 'Applying pending migrations to the local database.'
+    & npm.cmd run db:migrate -w @lumio/api
     exit $LASTEXITCODE
   }
   'funnel' {
