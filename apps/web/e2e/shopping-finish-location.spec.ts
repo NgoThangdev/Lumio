@@ -71,8 +71,12 @@ test('Shopping Finish names the item needing a location and recovers', async ({
     `Choose where to put ${item.name} to finish. Nothing has been added to stock yet.`,
   );
   await expect(finishPanel).not.toContainText(item.id);
+  // getByLabel cannot match exactly: the wrapping label's text includes the options.
   await finishPanel
-    .getByLabel(`Where to put ${item.name}`, { exact: true })
+    .getByRole('combobox', {
+      name: `Where to put ${item.name}`,
+      exact: true,
+    })
     .selectOption(household.location.id);
   // The existing recovery action saves the entry location, then retries Finish.
   await finishPanel

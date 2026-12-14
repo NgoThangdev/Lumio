@@ -100,9 +100,21 @@ export function ShoppingPage() {
     run,
   } = useShoppingActionFeedback(householdId);
 
-  function showTrip(next: Trip) {
+  function showTrip(next: Trip, path: string) {
     queryClient.setQueryData(keys.trip(householdId, next.id), next);
-    setDraftEdits({ tripId: next.id, entries: {} });
+    // Only the saved entry goes back to the server values; other unsaved input stays.
+    const savedEntryId = /\/entries\/([^/]+)$/.exec(path)?.[1];
+    setDraftEdits((current) => ({
+      tripId: next.id,
+      entries:
+        current.tripId === next.id
+          ? Object.fromEntries(
+              Object.entries(current.entries).filter(
+                ([entryId]) => entryId !== savedEntryId,
+              ),
+            )
+          : {},
+    }));
     void navigate(`${routeBase}/${next.id}`);
   }
 
