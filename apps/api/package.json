@@ -17,6 +17,9 @@
     "test:cov": "vitest run --coverage",
     "test:debug": "vitest --inspect-brk --no-file-parallelism",
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
+    "db:status": "prisma migrate status",
+    "db:migrate": "prisma migrate deploy",
+    "db:new": "prisma migrate dev --create-only",
     "prisma:validate": "prisma validate",
     "prisma:check": "prisma db execute --stdin"
   },

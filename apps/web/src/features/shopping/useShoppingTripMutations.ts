@@ -10,7 +10,7 @@ export function useShoppingTripMutations({
 }: {
   householdId: string;
   base: string;
-  onTripUpdated: (trip: Trip) => void;
+  onTripUpdated: (trip: Trip, path: string) => void;
 }) {
   const queryClient = useQueryClient();
   const createTrip = useMutation({
@@ -36,7 +36,8 @@ export function useShoppingTripMutations({
   });
 
   async function updateTrip(path: string, method: string, body?: object) {
-    onTripUpdated(await changeTrip.mutateAsync({ path, method, body }));
+    const next = await changeTrip.mutateAsync({ path, method, body });
+    onTripUpdated(next, path);
   }
 
   return { createTrip, updateTrip };
