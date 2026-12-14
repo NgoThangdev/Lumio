@@ -1,5 +1,6 @@
 const CACHE_PREFIX = 'lumio-shell-';
-const CACHE_NAME = `${CACHE_PREFIX}v2`;
+// The production build replaces the placeholder (see vite.config.ts).
+const CACHE_NAME = `${CACHE_PREFIX}__BUILD_ID__`;
 const SHELL_FILES = ['/', '/manifest.webmanifest', '/lumio-icon.svg'];
 
 function approvedAppUrl(value) {
@@ -208,10 +209,11 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response.ok)
-            void caches
-              .open(CACHE_NAME)
-              .then((cache) => cache.put('/', response.clone()));
+          if (response.ok) {
+            // Clone now: the page may consume the body before the cache opens.
+            const copy = response.clone();
+            void caches.open(CACHE_NAME).then((cache) => cache.put('/', copy));
+          }
           return response;
         })
         .catch(async () => await caches.match('/')),
@@ -224,10 +226,12 @@ self.addEventListener('fetch', (event) => {
         (cached) =>
           cached ??
           fetch(request).then((response) => {
-            if (response.ok)
+            if (response.ok) {
+              const copy = response.clone();
               void caches
                 .open(CACHE_NAME)
-                .then((cache) => cache.put(request, response.clone()));
+                .then((cache) => cache.put(request, copy));
+            }
             return response;
           }),
       ),
