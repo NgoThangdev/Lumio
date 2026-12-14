@@ -5,9 +5,12 @@
   min-width: 0;
 }
 .inventory-row.has-quick-use .item-identity strong {
+  display: -webkit-box;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 .inventory-row .inventory-quick-use {
   grid-column: 4;

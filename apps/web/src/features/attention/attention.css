@@ -76,7 +76,7 @@
   font-size: 12px;
 }
 .attention-assessment {
-  margin: -4px 0 0 75px;
+  margin: 0 0 0 75px;
   color: var(--muted);
 }
 .attention-assessment > summary {

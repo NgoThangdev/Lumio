@@ -188,6 +188,8 @@ const apiLabels: Record<string, TranslationKey> = {
   OK: 'common:ok',
   EXPIRING: 'common:expiry',
   OPENED: 'common:opened',
+  DRAFT: 'shopping:statusDraft',
+  SHOPPING: 'shopping:statusShopping',
   ACTIVE: 'common:active',
   EXPIRED: 'common:expired',
   REVOKED: 'common:revoked',

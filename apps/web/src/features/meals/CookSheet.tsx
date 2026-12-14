@@ -356,7 +356,7 @@ export function CookSheet({
               const zero = valid && compareCookDecimals(value, '0') === 0;
               const out = compareCookDecimals(item.usableToday, '0') === 0;
               return (
-                <div key={item.itemId}>
+                <div className="cook-quantity" key={item.itemId}>
                   <label>
                     {tr('meals:quantityFor', { name: item.name })}
                     <input

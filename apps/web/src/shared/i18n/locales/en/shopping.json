@@ -129,7 +129,7 @@
   "skippedMovedItems": "Skipped and moved items did not add stock.",
   "suggested": "Suggested {{quantity}} {{unit}}",
   "apiReturnedUnsupported": "Could not load the shopping section for",
-  "apiReturnedItems": "Could not load the items for this stock check. Try reloading the page.",
+  "apiReturnedItems": "Nothing needs checking before this trip.",
   "defaultShoppingDate": "The default shopping date could not be loaded:",
   "purchaseAddsBackups": "The purchase adds backups. It leaves the current level or presence unchanged.",
   "stockCheckLoad": "The stock check could not load:",
@@ -173,5 +173,7 @@
   "tripCreated": "Trip created.",
   "suggestedCycleHint": "Suggested from this household's {{days}}-day shopping cycle. You can change both fields.",
   "defaultsLoadFailed": "Shopping defaults could not be loaded: {{error}}. Enter the store and date yourself, or try loading the defaults again.",
-  "retryDefaultsButton": "Retry defaults"
+  "retryDefaultsButton": "Retry defaults",
+  "statusDraft": "Draft",
+  "statusShopping": "Shopping"
 }

@@ -80,13 +80,14 @@ export function SwipeReveal({
   }
 
   function blockNavigationAfterSwipe(event: ReactMouseEvent<HTMLDivElement>) {
-    if (!swipeConsumed.current) return;
     const target = event.target;
-    if (target instanceof Element && target.closest(targetSelector)) {
-      event.preventDefault();
-      event.stopPropagation();
-      swipeConsumed.current = false;
-    }
+    if (!(target instanceof Element) || !target.closest(targetSelector)) return;
+    // The click that ends a swipe is ignored; a later tap closes the row.
+    if (!swipeConsumed.current && !revealed) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (!swipeConsumed.current) setRevealed(false);
+    swipeConsumed.current = false;
   }
 
   function toggleActions() {
