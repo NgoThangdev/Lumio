@@ -27,7 +27,23 @@ function canScroll(from: Element, root: Element, dragY: number) {
   return false;
 }
 
+// Phone keyboards cover the page without resizing it. Expose the part that is
+// still visible so overlays can stay inside it.
+function followVisualViewport() {
+  const viewport = window.visualViewport;
+  if (!viewport) return;
+  const { style } = document.documentElement;
+  const sync = () => {
+    style.setProperty('--visual-top', `${viewport.offsetTop}px`);
+    style.setProperty('--visual-height', `${viewport.height}px`);
+  };
+  sync();
+  viewport.addEventListener('resize', sync);
+  viewport.addEventListener('scroll', sync);
+}
+
 export function installModalGuard() {
+  followVisualViewport();
   let startX = 0;
   let startY = 0;
   document.addEventListener(

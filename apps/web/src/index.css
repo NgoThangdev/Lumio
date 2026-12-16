@@ -2137,6 +2137,28 @@ details[open] > .action-summary .disclosure-arrow {
 .shopping-trip-swipe:first-of-type .shopping-plan-row {
   border-top: 0;
 }
+@media (max-width: 420px) {
+  .shopping-plan-row .item-visual {
+    width: 56px;
+    height: 56px;
+    flex-basis: 56px;
+  }
+  .shopping-plan-row {
+    gap: 10px;
+  }
+  .detail-intro .item-visual-large {
+    width: 84px;
+    height: 100px;
+    flex-basis: 84px;
+  }
+  .detail-title {
+    font-size: 26px;
+    letter-spacing: -0.5px;
+  }
+}
+.detail-title {
+  overflow-wrap: anywhere;
+}
 .archived-trips-link {
   display: inline-flex;
   align-items: center;
@@ -3390,7 +3412,8 @@ details[open] > .action-summary .disclosure-arrow {
   }
   .inventory-add-panel.is-open {
     position: fixed;
-    inset: 0;
+    inset: var(--visual-top, 0px) 0 auto;
+    height: var(--visual-height, 100dvh);
     z-index: 100;
     display: flex;
     align-items: center;
@@ -3401,9 +3424,7 @@ details[open] > .action-summary .disclosure-arrow {
   }
   .inventory-add-dialog-content {
     width: min(100%, 560px);
-    max-height: calc(
-      100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)
-    );
+    max-height: 100%;
     overflow-y: auto;
     overscroll-behavior: contain;
     scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom));
@@ -3793,6 +3814,10 @@ details[open] > .action-summary .disclosure-arrow {
   display: grid;
   width: var(--inventory-action-width);
   overflow: hidden;
+}
+.swipe-reveal[data-revealed='false'] > .swipe-reveal-actions {
+  visibility: hidden;
+  transition: visibility 0s 220ms;
 }
 .swipe-reveal-action-button {
   width: 100%;

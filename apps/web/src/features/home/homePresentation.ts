@@ -58,11 +58,12 @@ function activityChangeText(event: RecentActivityEvent) {
   if (!field) return '';
   const describe = (value: typeof change.before) => {
     const entry = value[field];
-    if (entry === undefined || entry === null) return 'not set';
+    if (entry === undefined || entry === null) return tr('home:valueNotSet');
     if (field === 'quantity')
       return `${formatNumber(String(entry))}${event.item?.primaryUnit ? ` ${event.item.primaryUnit}` : ''}`;
     if (field === 'currentLevel') return localizedEnum(String(entry));
-    if (field === 'isPresent') return entry ? 'present' : 'absent';
+    if (field === 'isPresent')
+      return tr(entry ? 'common:present' : 'common:absent');
     return `${formatNumber(Number(entry))} ${tr(entry === 1 ? 'common:backup' : 'common:backups2')}`;
   };
   const before = describe(change.before);

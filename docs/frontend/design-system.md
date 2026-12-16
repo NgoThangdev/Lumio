@@ -138,7 +138,9 @@ and use explicit button types so picker actions cannot submit another form.
 `shared/ui/modalGuard` (installed once in `main.tsx`) stops the page behind any
 modal dialog from scrolling and keeps the field focused when a button is pressed
 with the phone keyboard open. A new overlay that is not a modal `<dialog>` has to
-be added to its selector.
+be added to its selector. It also publishes `--visual-top` and
+`--visual-height`; other modal dialogs are centred in that area, and a custom
+overlay should use both so the phone keyboard does not cover it.
 
 ## Adding a screen or component
 

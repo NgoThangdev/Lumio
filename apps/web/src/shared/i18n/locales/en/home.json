@@ -42,5 +42,6 @@
   "shouldBuyItem": "{{count}} Should buy item",
   "shouldBuyItems": "{{count}} Should buy items",
   "attentionItem": "{{count}} item needs attention",
-  "attentionItems": "{{count}} items need attention"
+  "attentionItems": "{{count}} items need attention",
+  "valueNotSet": "not set"
 }
