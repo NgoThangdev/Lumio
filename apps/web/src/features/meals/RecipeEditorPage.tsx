@@ -249,12 +249,12 @@ function RecipeForm({
     return (
       <Card>
         <Notice kind="error">{tr('meals:notFound')}</Notice>
-        <Link to={listPath}>{tr('meals:backToRecipes')}</Link>
+        <Link className="min-h-11 inline-flex items-center" to={listPath}>{tr('meals:backToRecipes')}</Link>
       </Card>
     );
   return (
     <Card className="recipe-editor">
-      <Link to={listPath}>{tr('meals:backToRecipes')}</Link>
+      <Link className="min-h-11 inline-flex items-center" to={listPath}>{tr('meals:backToRecipes')}</Link>
       <h2>{tr(recipe ? 'meals:editRecipe' : 'meals:addRecipe')}</h2>
       <form autoComplete="off" ref={form} onSubmit={submit} noValidate>
         {errors.general && <Notice kind="error">{errors.general}</Notice>}

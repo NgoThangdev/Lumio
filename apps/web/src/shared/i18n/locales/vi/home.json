@@ -42,5 +42,6 @@
   "shouldBuyItem": "{{count}} mặt hàng nên mua",
   "shouldBuyItems": "{{count}} mặt hàng nên mua",
   "attentionItem": "{{count}} mặt hàng cần chú ý",
-  "attentionItems": "{{count}} mặt hàng cần chú ý"
+  "attentionItems": "{{count}} mặt hàng cần chú ý",
+  "valueNotSet": "chưa đặt"
 }

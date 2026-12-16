@@ -2,3 +2,11 @@ html:has(dialog:modal),
 html:has(.inventory-add-panel.is-open) {
   overflow: hidden;
 }
+
+/* Centre dialogs in the area above the keyboard. Bottom sheets do their own. */
+dialog:modal:not(.bottom-sheet) {
+  top: var(--visual-top, 0px);
+  bottom: calc(100% - var(--visual-top, 0px) - var(--visual-height, 100%));
+  max-height: calc(var(--visual-height, 100dvh) - 24px);
+  overflow-y: auto;
+}

@@ -143,6 +143,19 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+/* Amount and unit share a line; the hints sit underneath. */
+.cook-quantity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: 8px;
+}
+.cook-quantity > span {
+  padding-bottom: 12px;
+}
+.cook-quantity > div {
+  grid-column: 1 / -1;
+}
 .cook-sheet select {
   width: 100%;
   min-width: 0;

@@ -9,7 +9,14 @@
   margin-block: 1rem;
 }
 .catalog-tabs > button {
-  flex: 1 1 5rem;
+  flex: 1 1 0;
+  padding-inline: 8px;
+}
+.catalog-actions {
+  margin-top: 8px;
+}
+.catalog-actions > button {
+  padding-inline: 12px;
 }
 .catalog-page {
   min-width: 0;

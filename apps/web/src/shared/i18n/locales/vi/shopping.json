@@ -129,7 +129,7 @@
   "skippedMovedItems": "Các mặt hàng bị bỏ qua hoặc chuyển đi không làm tăng tồn kho.",
   "suggested": "Gợi ý {{quantity}} {{unit}}",
   "apiReturnedUnsupported": "Không tải được nhóm mua sắm cho",
-  "apiReturnedItems": "Không tải được các mặt hàng cho lần kiểm tra tồn kho này. Hãy thử tải lại trang.",
+  "apiReturnedItems": "Không có mặt hàng nào cần kiểm tra trước chuyến này.",
   "defaultShoppingDate": "Không thể tải ngày mua sắm mặc định:",
   "purchaseAddsBackups": "Giao dịch mua sẽ tăng hàng dự phòng nhưng không đổi mức hoặc trạng thái hiện diện hiện tại.",
   "stockCheckLoad": "Không thể tải dữ liệu kiểm tra tồn kho:",
@@ -173,5 +173,7 @@
   "tripCreated": "Đã tạo chuyến mua sắm.",
   "suggestedCycleHint": "Được gợi ý theo chu kỳ đi chợ {{days}} ngày của hộ gia đình. Bạn có thể sửa cả hai trường.",
   "defaultsLoadFailed": "Không thể tải tùy chọn mua sắm: {{error}}. Hãy tự nhập cửa hàng và ngày mua, hoặc thử tải lại tùy chọn mặc định.",
-  "retryDefaultsButton": "Thử lại"
+  "retryDefaultsButton": "Thử lại",
+  "statusDraft": "Nháp",
+  "statusShopping": "Đang mua"
 }
